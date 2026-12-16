@@ -7,9 +7,7 @@
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
 
-<meta name="theme-color" content="#0b1020">
-
-<title>Money HQ V8.0</title>
+<title>Money HQ V8.1</title>
 
 <style>
 * {
@@ -18,7 +16,7 @@ content="width=device-width,initial-scale=1">
 
 body {
   margin: 0;
-  padding: 14px;
+  padding: 15px;
   background: #0b1020;
   color: #f1f5ff;
   font-family: system-ui, -apple-system, sans-serif;
@@ -31,22 +29,12 @@ main {
 
 header {
   text-align: center;
-  padding: 22px 0;
+  padding: 20px;
 }
 
 h1 {
   color: #70f5c3;
   margin: 0;
-  font-size: 30px;
-}
-
-h2 {
-  font-size: 19px;
-  margin-top: 0;
-}
-
-h3 {
-  font-size: 16px;
 }
 
 .card {
@@ -57,6 +45,11 @@ h3 {
   margin-bottom: 15px;
 }
 
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
 .grid {
   display: grid;
   grid-template-columns:
@@ -65,7 +58,7 @@ h3 {
 }
 
 .stat {
-  font-size: 28px;
+  font-size: 27px;
   font-weight: bold;
   color: #70f5c3;
 }
@@ -105,7 +98,6 @@ input, textarea, select {
 
 textarea {
   min-height: 100px;
-  resize: vertical;
 }
 
 button {
@@ -149,8 +141,8 @@ select:focus-visible {
   background: #0a1324;
   border-radius: 12px;
   padding: 14px;
-  min-height: 220px;
-  max-height: 500px;
+  min-height: 200px;
+  max-height: 450px;
   overflow-y: auto;
 }
 
@@ -161,25 +153,24 @@ select:focus-visible {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.5;
-  font-size: 14px;
 }
 
 .message.user {
   background: #354563;
-  margin-left: 18px;
+  margin-left: 20px;
 }
 
 .message.ceo {
   background: #173e38;
-  margin-right: 18px;
+  margin-right: 20px;
 }
 
 .task {
   background: #0b1426;
   border: 1px solid #354563;
   border-radius: 12px;
-  padding: 13px;
-  margin-top: 10px;
+  padding: 14px;
+  margin-top: 12px;
 }
 
 .task-title {
@@ -189,26 +180,7 @@ select:focus-visible {
 .task-meta {
   font-size: 13px;
   color: #b5c2db;
-  margin-top: 6px;
-}
-
-.badge {
-  display: inline-block;
-  background: #354563;
-  border-radius: 20px;
-  padding: 5px 9px;
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-.activity {
-  padding: 10px 0;
-  border-bottom: 1px solid #354563;
-  font-size: 14px;
-}
-
-.activity:last-child {
-  border-bottom: none;
+  margin-top: 7px;
 }
 
 .output {
@@ -218,16 +190,22 @@ select:focus-visible {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.5;
-  max-height: 450px;
+  max-height: 400px;
   overflow-y: auto;
+  font-size: 14px;
+}
+
+.activity {
+  border-bottom: 1px solid #354563;
+  padding: 10px 0;
   font-size: 14px;
 }
 
 footer {
   text-align: center;
-  padding: 20px;
   color: #8290ac;
   font-size: 12px;
+  padding: 20px;
 }
 </style>
 </head>
@@ -261,13 +239,13 @@ footer {
 </section>
 
 <section class="card">
-  <p class="muted">Active Tasks</p>
-  <div class="stat" id="activeCount">0</div>
+  <p class="muted">Planned Tasks</p>
+  <div class="stat" id="plannedCount">0</div>
 </section>
 
 <section class="card">
-  <p class="muted">Approvals</p>
-  <div class="stat" id="approvalCount">0</div>
+  <p class="muted">Completed Tasks</p>
+  <div class="stat" id="completedCount">0</div>
 </section>
 
 </div>
@@ -306,21 +284,21 @@ Money HQ Access Password
 <h2>🧠 AI CEO</h2>
 
 <p class="muted">
-  Talk naturally to your company manager.
-  The CEO reads real company records before
-  answering.
+  Talk naturally to your CEO.
+  It reads company records before responding.
 </p>
 
 <div id="chat" class="chat" aria-live="polite">
 
-  <div class="message ceo">
-    🧠 CEO: Welcome to Money HQ, Nate.
+<div class="message ceo">
+  🧠 CEO: Welcome back, Nate.
 
-    I'm ready to help manage the company.
+  Our execution engine is ready.
 
-    Ask me about our priorities, projects,
-    assignments, or next steps.
-  </div>
+  We can create assignments,
+  execute internal tasks, and
+  track actual results.
+</div>
 
 </div>
 
@@ -330,146 +308,60 @@ Message your CEO
 
 <textarea
   id="ceoInput"
-  placeholder="CEO, what's our plan today?"
+  placeholder="CEO, what's our next priority?"
 ></textarea>
 
 <button id="sendCEO">
-  💬 Send to CEO
+  💬 Talk to CEO
 </button>
 
-<button id="companyBriefing" class="secondary">
-  📊 Request Company Briefing
+</section>
+
+<section class="card">
+
+<h2>🚀 CEO Execution Center</h2>
+
+<p class="muted">
+  Give the CEO a business goal.
+
+  It will create up to three internal
+  assignments and save them to D1.
+</p>
+
+<label for="companyGoal">
+Business Goal
+</label>
+
+<textarea id="companyGoal">Identify three legitimate zero-cost business opportunities Money HQ could realistically deliver, then evaluate which is strongest.</textarea>
+
+<button id="createPlan">
+  🧠 CEO: Create Assignments
+</button>
+
+<button id="runNext">
+  ▶️ Run Next Employee Task
+</button>
+
+<button id="runBatch" class="approve">
+  ⚡ Run Up to 3 Tasks
 </button>
 
 <p class="warning">
-  CEO messages provide recommendations.
-  Database changes require separate actions.
+  Each task may consume Gemini API quota.
+
+  Batch execution stops after a failure.
+  No external actions are authorized.
 </p>
 
-</section>
-
-<section class="card">
-
-<h2>🏢 Departments</h2>
-
-<div class="grid">
-
-<div class="task">
-  🔎 Research
-  <p class="muted">Opportunities</p>
-</div>
-
-<div class="task">
-  📊 Analysis
-  <p class="muted">Business evaluation</p>
-</div>
-
-<div class="task">
-  💻 Development
-  <p class="muted">Products and websites</p>
-</div>
-
-<div class="task">
-  🎨 Design
-  <p class="muted">Visual presentation</p>
-</div>
-
-<div class="task">
-  🧪 Quality
-  <p class="muted">Testing and review</p>
-</div>
-
-<div class="task">
-  📢 Marketing
-  <p class="muted">Promotion</p>
-</div>
-
-<div class="task">
-  🏪 Sales
-  <p class="muted">Storefront operations</p>
-</div>
-
-<div class="task">
-  ⚙️ Operations
-  <p class="muted">Company management</p>
-</div>
-
+<div id="executionOutput" class="output">
+  No execution yet.
 </div>
 
 </section>
 
 <section class="card">
 
-<h2>📁 Projects</h2>
-
-<label for="projectName">
-Project Name
-</label>
-
-<input
-  id="projectName"
-  placeholder="New business opportunity"
->
-
-<label for="projectDescription">
-Project Description
-</label>
-
-<textarea
-  id="projectDescription"
-  placeholder="What should this project accomplish?"
-></textarea>
-
-<button id="createProject">
-  ➕ Create Project
-</button>
-
-<div id="projectsList">
-  No projects loaded.
-</div>
-
-</section>
-
-<section class="card">
-
-<h2>📋 Task Board</h2>
-
-<label for="taskTitle">
-Task Title
-</label>
-
-<input
-  id="taskTitle"
-  placeholder="Research website development opportunities"
->
-
-<label for="taskDescription">
-Instructions
-</label>
-
-<textarea
-  id="taskDescription"
-  placeholder="Describe what the employee should accomplish."
-></textarea>
-
-<label for="department">
-Assign Department
-</label>
-
-<select id="department">
-  <option>Research</option>
-  <option>Analysis</option>
-  <option>Development</option>
-  <option>Design</option>
-  <option>Quality</option>
-  <option>Marketing</option>
-  <option>Sales</option>
-  <option>Operations</option>
-</select>
-
-<button id="createTask">
-  ➕ Assign Task
-</button>
+<h2>📋 Employee Task Board</h2>
 
 <div id="taskList">
   No tasks loaded.
@@ -479,86 +371,27 @@ Assign Department
 
 <section class="card">
 
+<h2>📁 Projects</h2>
+
+<div id="projectsList">
+  No projects loaded.
+</div>
+
+</section>
+
+<section class="card">
+
 <h2>✅ Approval Center</h2>
 
 <p class="muted">
-  Review decisions before important actions.
-  Approving currently records your decision
-  but does not publish or spend money.
+  Approvals record your decision.
+  They do not automatically publish,
+  spend money, or contact customers.
 </p>
 
 <div id="approvalsList">
   No approvals loaded.
 </div>
-
-</section>
-
-<section class="card">
-
-<h2>🤖 Specialist Agents</h2>
-
-<label for="agentRole">
-Choose Employee
-</label>
-
-<select id="agentRole">
-  <option value="hunter">
-    Opportunity Hunter
-  </option>
-
-  <option value="analyst">
-    Market Analyst
-  </option>
-
-  <option value="developer">
-    Product Developer
-  </option>
-
-  <option value="designer">
-    Product Designer
-  </option>
-
-  <option value="tester">
-    Quality Tester
-  </option>
-</select>
-
-<label for="agentMission">
-Assignment
-</label>
-
-<textarea
-  id="agentMission"
-  placeholder="Describe the assignment."
-></textarea>
-
-<button id="runAgent">
-  🤖 Run Selected Agent
-</button>
-
-<div id="agentOutput" class="output">
-  No agent report yet.
-</div>
-
-</section>
-
-<section class="card">
-
-<h2>🏪 Gumroad Connection</h2>
-
-<button id="checkGumroad" class="secondary">
-  Check Gumroad Store
-</button>
-
-<p id="gumroadStatus" class="status">
-  Not checked.
-</p>
-
-<p class="muted">
-  Existing Gumroad draft preserved.
-
-  Public publishing is disabled.
-</p>
 
 </section>
 
@@ -574,27 +407,28 @@ Assignment
 
 <section class="card">
 
-<h2>🛡️ Owner Controls</h2>
+<h2>🛡️ Safety Controls</h2>
 
-<p>✅ No automatic spending</p>
-<p>✅ No automatic publishing</p>
-<p>✅ No unauthorized client actions</p>
-<p>✅ Database-backed task history</p>
-<p>✅ Manual approval decisions</p>
-<p>✅ Gemini API key remains private</p>
+<p>✅ No automatic purchases</p>
+<p>✅ No automatic public publishing</p>
+<p>✅ No unauthorized customer outreach</p>
+<p>✅ D1 company memory</p>
+<p>✅ Recorded execution results</p>
+<p>✅ Conditional task claiming</p>
 
 <p class="warning">
-  V8.0 does not yet execute unattended jobs.
-  Scheduled operations require a later
-  Workflow integration.
+  This is controlled internal execution.
+
+  Background scheduling and external
+  tool execution are not enabled.
 </p>
 
 </section>
 
 <footer>
-  MONEY HQ V8.0
+  MONEY HQ V8.1
   <br>
-  AI Company Headquarters
+  CEO Execution Engine
   <br>
   Built for Nate
 </footer>
@@ -627,19 +461,17 @@ function setBusy(value) {
 
   for (const id of [
     "sendCEO",
-    "companyBriefing",
-    "createProject",
-    "createTask",
-    "runAgent",
-    "refresh",
-    "checkGumroad"
+    "createPlan",
+    "runNext",
+    "runBatch",
+    "refresh"
   ]) {
     $(id).disabled = value;
   }
 
   status(
     value
-      ? "● PROCESSING REQUEST"
+      ? "● EMPLOYEES WORKING"
       : "● SYSTEM READY"
   );
 }
@@ -680,7 +512,7 @@ async function api(payload) {
     );
   }
 
-  return data.result ?? data;
+  return data.result;
 }
 
 async function runSafely(task) {
@@ -717,70 +549,51 @@ function addMessage(role, text) {
     $("chat").scrollHeight;
 }
 
-async function sendCEO(message) {
-  if (!message.trim()) return;
+$("sendCEO").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const message =
+      $("ceoInput").value.trim();
 
-  await runSafely(async () => {
+    if (!message) return;
+
     addMessage("user", message);
 
     $("ceoInput").value = "";
 
-    const data = await api({
+    const result = await api({
       action: "ceo_chat",
       message
     });
 
-    addMessage("ceo", data.reply);
+    addMessage("ceo", result.reply);
 
     await refreshCompany();
-  });
-}
-
-$("sendCEO").addEventListener(
-  "click",
-  () => {
-    sendCEO($("ceoInput").value);
-  }
-);
-
-$("companyBriefing").addEventListener(
-  "click",
-  () => {
-    sendCEO(
-      "CEO, give me a briefing based on our " +
-      "actual company records. What is completed, " +
-      "planned, blocked, and awaiting approval?"
-    );
-  }
+  })
 );
 
 // ----------------------------------
-// COMPANY DATA
+// COMPANY SNAPSHOT
 // ----------------------------------
 
 async function refreshCompany() {
-  const data = await api({
+  company = await api({
     action: "company_snapshot"
   });
 
-  company = data;
-
-  renderProjects();
   renderTasks();
+  renderProjects();
   renderApprovals();
   renderActivity();
 
-  $("activeCount").textContent =
+  $("plannedCount").textContent =
     company.tasks.filter(
-      task =>
-        task.status === "planned" ||
-        task.status === "in_progress"
+      task => task.status === "planned"
     ).length;
 
-  $("approvalCount").textContent =
-    company.approvals.filter(
-      approval =>
-        approval.status === "pending"
+  $("completedCount").textContent =
+    company.tasks.filter(
+      task => task.status === "completed"
     ).length;
 }
 
@@ -790,71 +603,81 @@ $("refresh").addEventListener(
 );
 
 // ----------------------------------
-// PROJECTS
+// CEO PLANNING
 // ----------------------------------
 
-function renderProjects() {
-  const container = $("projectsList");
-
-  container.replaceChildren();
-
-  if (!company.projects.length) {
-    container.textContent = "No projects yet.";
-    return;
-  }
-
-  for (const project of company.projects) {
-    const card = document.createElement("div");
-
-    card.className = "task";
-
-    const title = document.createElement("div");
-
-    title.className = "task-title";
-    title.textContent = project.name;
-
-    const description =
-      document.createElement("p");
-
-    description.className = "muted";
-    description.textContent =
-      project.description;
-
-    const badge = document.createElement("span");
-
-    badge.className = "badge";
-    badge.textContent = project.status;
-
-    card.append(
-      title,
-      description,
-      badge
-    );
-
-    container.appendChild(card);
-  }
-}
-
-$("createProject").addEventListener(
+$("createPlan").addEventListener(
   "click",
   () => runSafely(async () => {
-    const name = $("projectName").value.trim();
+    const goal =
+      $("companyGoal").value.trim();
 
-    const description =
-      $("projectDescription").value.trim();
-
-    if (!name) {
-      throw new Error("Enter a project name.");
+    if (!goal) {
+      throw new Error(
+        "Enter a business goal."
+      );
     }
 
-    await api({
-      action: "create_project",
-      name,
-      description
+    $("executionOutput").textContent =
+      "CEO is creating assignments...";
+
+    const result = await api({
+      action: "ceo_plan",
+      goal
     });
 
-    $("projectName").value = "";
-    $("projectDescription").value = "";
+    $("executionOutput").textContent =
+      result.summary +
+      "\n\nTasks created: " +
+      result.tasksCreated +
+      "\nTasks executed: 0";
+
+    await refreshCompany();
+  })
+);
+
+// ----------------------------------
+// RUN NEXT TASK
+// ----------------------------------
+
+$("runNext").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    $("executionOutput").textContent =
+      "Running next employee task...";
+
+    const result = await api({
+      action: "run_next_task"
+    });
+
+    $("executionOutput").textContent =
+      JSON.stringify(result, null, 2);
+
+    await refreshCompany();
+  })
+);
+
+// ----------------------------------
+// RUN TASK BATCH
+// ----------------------------------
+
+$("runBatch").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    if (!confirm(
+      "Run up to three internal AI tasks? " +
+      "This will consume Gemini API requests."
+    )) return;
+
+    $("executionOutput").textContent =
+      "Executing employee assignments...";
+
+    const result = await api({
+      action: "run_task_batch"
+    });
+
+    $("executionOutput").textContent =
+      JSON.stringify(result, null, 2);
 
     await refreshCompany();
   })
@@ -884,6 +707,13 @@ function renderTasks() {
     title.className = "task-title";
     title.textContent = task.title;
 
+    const meta = document.createElement("div");
+
+    meta.className = "task-meta";
+
+    meta.textContent =
+      task.department + " | " + task.status;
+
     const description =
       document.createElement("p");
 
@@ -891,90 +721,86 @@ function renderTasks() {
     description.textContent =
       task.description;
 
-    const meta = document.createElement("div");
-
-    meta.className = "task-meta";
-    meta.textContent =
-      task.department + " | " + task.status;
-
-    const select = document.createElement("select");
-
-    for (const optionValue of [
-      "planned",
-      "in_progress",
-      "completed",
-      "blocked",
-      "awaiting_approval"
-    ]) {
-      const option =
-        document.createElement("option");
-
-      option.value = optionValue;
-
-      option.textContent =
-        optionValue.replaceAll("_", " ");
-
-      select.appendChild(option);
-    }
-
-    select.value = task.status;
-
-    const updateButton =
-      document.createElement("button");
-
-    updateButton.className = "secondary";
-    updateButton.textContent = "Update Status";
-
-    updateButton.addEventListener(
-      "click",
-      () => runSafely(async () => {
-        await api({
-          action: "update_task",
-          id: task.id,
-          status: select.value
-        });
-
-        await refreshCompany();
-      })
-    );
-
     card.append(
       title,
-      description,
       meta,
-      select,
-      updateButton
+      description
     );
+
+    if (task.result) {
+      const output =
+        document.createElement("div");
+
+      output.className = "output";
+      output.textContent = task.result;
+
+      card.appendChild(output);
+    }
+
+    if (task.status === "planned") {
+      const button =
+        document.createElement("button");
+
+      button.textContent = "▶️ Execute Task";
+
+      button.addEventListener(
+        "click",
+        () => runSafely(async () => {
+          const result = await api({
+            action: "execute_task",
+            id: task.id
+          });
+
+          $("executionOutput").textContent =
+            JSON.stringify(result, null, 2);
+
+          await refreshCompany();
+        })
+      );
+
+      card.appendChild(button);
+    }
 
     container.appendChild(card);
   }
 }
 
-$("createTask").addEventListener(
-  "click",
-  () => runSafely(async () => {
-    const title = $("taskTitle").value.trim();
+// ----------------------------------
+// PROJECTS
+// ----------------------------------
+
+function renderProjects() {
+  const container = $("projectsList");
+
+  container.replaceChildren();
+
+  if (!company.projects.length) {
+    container.textContent = "No projects.";
+    return;
+  }
+
+  for (const project of company.projects) {
+    const card = document.createElement("div");
+
+    card.className = "task";
+
+    const title = document.createElement("div");
+
+    title.className = "task-title";
+    title.textContent = project.name;
 
     const description =
-      $("taskDescription").value.trim();
+      document.createElement("p");
 
-    if (!title) {
-      throw new Error("Enter a task title.");
-    }
+    description.className = "muted";
+    description.textContent =
+      project.description;
 
-    await api({
-      action: "create_task",
-      title,
-      description,
-      department: $("department").value
-    });
+    card.append(title, description);
 
-    $("taskTitle").value = "";
-    $("taskDescription").value = "";
-
-    await refreshCompany();
-  })
-);
+    container.appendChild(card);
+  }
+}
 
 // ----------------------------------
 // APPROVALS
@@ -1008,99 +834,57 @@ function renderApprovals() {
     description.textContent =
       approval.description;
 
-    const badge = document.createElement("span");
+    const statusText =
+      document.createElement("p");
 
-    badge.className = "badge";
-    badge.textContent = approval.status;
+    statusText.className = "task-meta";
+    statusText.textContent =
+      approval.status;
 
     card.append(
       title,
       description,
-      badge
+      statusText
     );
 
     if (approval.status === "pending") {
-      const approve =
-        document.createElement("button");
+      for (const decision of [
+        "approved",
+        "rejected"
+      ]) {
+        const button =
+          document.createElement("button");
 
-      approve.className = "approve";
-      approve.textContent = "Approve";
+        button.className =
+          decision === "approved"
+            ? "approve"
+            : "danger";
 
-      const reject =
-        document.createElement("button");
+        button.textContent =
+          decision === "approved"
+            ? "✅ Approve"
+            : "❌ Reject";
 
-      reject.className = "danger";
-      reject.textContent = "Reject";
+        button.addEventListener(
+          "click",
+          () => runSafely(async () => {
+            await api({
+              action: "decide_approval",
+              id: approval.id,
+              decision
+            });
 
-      approve.addEventListener(
-        "click",
-        () => decide(approval.id, "approved")
-      );
+            await refreshCompany();
+          })
+        );
 
-      reject.addEventListener(
-        "click",
-        () => decide(approval.id, "rejected")
-      );
-
-      card.append(approve, reject);
+        card.appendChild(button);
+      }
     }
 
     container.appendChild(card);
   }
 }
-
-async function decide(id, decision) {
-  await runSafely(async () => {
-    if (!confirm(
-      "Record decision: " + decision + "?"
-    )) return;
-
-    const result = await api({
-      action: "decide_approval",
-      id,
-      decision
-    });
-
-    await refreshCompany();
-
-    alert(result.message);
-  });
-}
-
-// ----------------------------------
-// SPECIALIST AGENTS
-// ----------------------------------
-
-$("runAgent").addEventListener(
-  "click",
-  () => runSafely(async () => {
-    const role = $("agentRole").value;
-
-    const mission =
-      $("agentMission").value.trim();
-
-    if (!mission) {
-      throw new Error(
-        "Enter an agent assignment."
-      );
-    }
-
-    $("agentOutput").textContent =
-      "Running " + role + "...";
-
-    const data = await api({
-      action: "agent",
-      role,
-      mission,
-      context: ""
-    });
-
-    $("agentOutput").textContent =
-      data.report;
-
-    await refreshCompany();
-  })
-);
 
 // ----------------------------------
 // ACTIVITY
@@ -1113,7 +897,7 @@ function renderActivity() {
 
   if (!company.activity.length) {
     container.textContent =
-      "No company activity yet.";
+      "No activity yet.";
     return;
   }
 
@@ -1122,19 +906,19 @@ function renderActivity() {
 
     item.className = "activity";
 
-    const date = new Date(
-      event.created_at
-    ).toLocaleString();
-
     item.textContent =
-      date + "\n" + event.message;
+      new Date(
+        event.created_at
+      ).toLocaleString() +
+      "\n" +
+      event.message;
 
     container.appendChild(item);
   }
 }
 
 // ----------------------------------
-// CONNECTIONS
+// BACKEND STATUS
 // ----------------------------------
 
 $("checkBackend").addEventListener(
@@ -1158,27 +942,6 @@ $("checkBackend").addEventListener(
     }
   }
 );
-
-$("checkGumroad").addEventListener(
-  "click",
-  () => runSafely(async () => {
-    const data = await api({
-      action: "gumroad_test"
-    });
-
-    $("gumroadStatus").textContent =
-      "✅ Gumroad connected.\n" +
-      "Products returned: " +
-      data.productCount;
-  })
-);
-
-// ----------------------------------
-// INITIAL STATE
-// ----------------------------------
-
-$("connectionStatus").textContent =
-  "Enter password and refresh company data.";
 
 </script>
 
