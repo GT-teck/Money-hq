@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Money HQ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: system-ui, sans-serif;
+  background: #0b1020;
+  color: #ffffff;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #67f5bd;
+  margin-bottom: 5px;
+}
+
+h2 {
+  font-size: 19px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.card {
+  background: #192238;
+  padding: 18px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #33415e;
+}
+
+.stat {
+  font-size: 27px;
+  font-weight: bold;
+  color: #67f5bd;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  background: #0c1528;
+  color: white;
+  border: 1px solid #53617d;
+  border-radius: 10px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #586cff;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button.stop {
+  background: #a92e4d;
+}
+
+button.secondary {
+  background: #354561;
+}
+
+.status {
+  color: #67f5bd;
+  font-size: 14px;
+}
+
+.warning {
+  color: #ffcc79;
+  font-size: 14px;
+}
+
+.output {
+  background: #0b1426;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.agent {
+  padding: 12px;
+  border-bottom: 1px solid #354561;
+}
+
+.agent:last-child {
+  border-bottom: none;
+}
+
+small {
+  color: #abb8d3;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💸 MONEY HQ</h1>
+  <p>Nate's AI Business Command Center</p>
+  <span class="status" id="systemStatus">
+    ● READY
+  </span>
+</header>
+
+<section class="card">
+  <h2>💰 Business Overview</h2>
+
+  <p>Starting Capital</p>
+  <div class="stat">$0.00</div>
+
+  <p>Weekly Profit Goal</p>
+  <div class="stat">$100.00</div>
+
+  <p class="warning">
+    Spending is disabled.
+    No purchases or payments can be made.
+  </p>
+</section>
+
+<section class="card">
+  <h2>🔐 Gemini Connection</h2>
+
+  <p>
+    Connect your Google Gemini API key
+    to activate your AI agents.
+  </p>
+
+  <label for="apiKey">Gemini API Key</label>
+
+  <input
+    type="password"
+    id="apiKey"
+    placeholder="Paste your API key"
+    autocomplete="off"
+  >
+
+  <label for="model">Gemini Model</label>
+
+  <input
+    id="model"
+    value="gemini-2.5-flash-lite"
+    autocomplete="off"
+  >
+
+  <button
+    class="secondary"
+    id="clearKey"
+    type="button"
+  >
+    Clear API Key
+  </button>
+
+  <p class="warning">
+    Your key stays in this page's memory
+    until you close or reload it.
+    Never publish this page with a key inside.
+  </p>
+</section>
+
+<section class="card">
+  <h2>🤖 AI Workforce</h2>
+
+  <div class="agent">
+    🔎 Opportunity Hunter
+    <br>
+    <small>Researches business opportunities</small>
+  </div>
+
+  <div class="agent">
+    📊 Market Analyst
+    <br>
+    <small>Evaluates business opportunities</small>
+  </div>
+
+  <div class="agent">
+    🧠 Strategy Manager
+    <br>
+    <small>Coming later</small>
+  </div>
+
+  <div class="agent">
+    💻 Developer
+    <br>
+    <small>Coming later</small>
+  </div>
+
+  <div class="agent">
+    🧪 Quality Tester
+    <br>
+    <small>Coming later</small>
+  </div>
+
+  <div class="agent">
+    📢 Marketing Agent
+    <br>
+    <small>Coming later</small>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🎯 Agent Mission</h2>
+
+  <label for="mission">Business Focus</label>
+
+  <textarea id="mission">Find digital products that can realistically reach $100 per week in profit with $0 startup capital, primarily using an iPhone, and minimal customer interaction. Prioritize the Airbnb turnover cleaning kit idea.</textarea>
+
+  <button id="hunterButton" type="button">
+    🔎 Run Opportunity Hunter
+  </button>
+
+  <button id="analystButton" type="button">
+    📊 Run Market Analyst
+  </button>
+
+  <button
+    class="stop"
+    id="stopButton"
+    type="button"
+  >
+    🛑 Stop Current Request
+  </button>
+</section>
+
+<section class="card">
+  <h2>📋 Agent Results</h2>
+
+  <p id="requestStatus" class="status">
+    Waiting for instructions.
+  </p>
+
+  <div class="output" id="results">
+    No AI reports yet.
+  </div>
+
+  <button
+    class="secondary"
+    id="copyButton"
+    type="button"
+  >
+    Copy Latest Report
+  </button>
+</section>
+
+<section class="card">
+  <h2>🔒 Safety Rules</h2>
+
+  <p>✅ $0 starting budget</p>
+  <p>✅ No automatic spending</p>
+  <p>✅ No publishing without approval</p>
+  <p>✅ No payment account access</p>
+  <p>✅ AI results require verification</p>
+
+  <small>
+    Agents only generate reports when you press
+    their buttons. They cannot run overnight yet.
+  </small>
+</section>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let controller = null;
+let latestReport = "";
+let lastHunterReport = "";
+
+const roles = {
+  hunter: `
+You are Opportunity Hunter, Agent #1 of Money HQ.
+
+Your owner is Nate.
+
+Constraints:
+- $0 starting capital.
+- Target: $100 per week in profit.
+- Primarily uses an iPhone.
+- Minimal customer interaction.
+- No paid advertising.
+- No spending authorization.
+
+Your job:
+1. Identify three realistic business opportunities.
+2. Describe the customers and their problems.
+3. Suggest a zero-cost MVP for each.
+4. Explain how to test actual demand.
+5. Identify risks and competition.
+6. Recommend one opportunity.
+
+Separate facts from assumptions.
+Do not invent market research.
+Do not promise earnings.
+Do not claim to have searched the web.
+`,
+
+  analyst: `
+You are Market Analyst, Agent #2 of Money HQ.
+
+Your job is to critically evaluate the
+business opportunity provided.
+
+Constraints:
+- $0 starting capital.
+- $100 per week profit goal.
+- iPhone-first workflow.
+- Minimal customer interaction.
+- No paid advertising.
+
+Evaluate:
+1. Potential customer demand.
+2. Competition.
+3. Pricing and realistic fee assumptions.
+4. Difficulty of building the product.
+5. How customers could discover it.
+6. Biggest reasons it could fail.
+7. Free validation experiments.
+8. Whether the owner should proceed.
+
+Give a final decision:
+GO, MODIFY, or NO-GO.
+
+Do not invent market statistics.
+Do not claim to have searched the web.
+`
+};
+
+function setStatus(message) {
+  $("requestStatus").textContent = message;
+}
+
+function setBusy(busy) {
+  $("hunterButton").disabled = busy;
+  $("analystButton").disabled = busy;
+
+  $("systemStatus").textContent =
+    busy ? "● WORKING" : "● READY";
+}
+
+function getKey() {
+  return $("apiKey").value.trim();
+}
+
+async function runAgent(role) {
+  if (controller) {
+    setStatus("A request is already running.");
+    return;
+  }
+
+  const key = getKey();
+  const model = $("model").value.trim();
+  const mission = $("mission").value.trim();
+
+  if (!key) {
+    setStatus("Please enter your Gemini API key.");
+    return;
+  }
+
+  if (!model || !/^[a-zA-Z0-9._-]+$/.test(model)) {
+    setStatus("Enter a valid Gemini model name.");
+    return;
+  }
+
+  if (!mission) {
+    setStatus("Enter a business mission.");
+    return;
+  }
+
+  controller = new AbortController();
+  setBusy(true);
+
+  const isAnalyst = role === "analyst";
+
+  const context = isAnalyst
+    ? (
+        lastHunterReport
+          ? "\nPrevious Opportunity Hunter report:\n" +
+            lastHunterReport
+          : "\nNo Hunter report yet. Evaluate the mission directly."
+      )
+    : "";
+
+  const prompt =
+    roles[role] +
+    "\nCurrent mission:\n" +
+    mission +
+    context;
+
+  $("results").textContent = "Working on report...";
+
+  setStatus(
+    isAnalyst
+      ? "Market Analyst is evaluating..."
+      : "Opportunity Hunter is researching ideas..."
+  );
+
+  try {
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+        encodeURIComponent(model) +
+        ":generateContent",
+      {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { text: prompt }
+              ]
+            }
+          ],
+          generationConfig: {
+            maxOutputTokens: 2500
+          }
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error?.message ||
+        "Gemini returned error " + response.status
+      );
+    }
+
+    const report = (data.candidates || [])
+      .flatMap(candidate => candidate.content?.parts || [])
+      .map(part => part.text || "")
+      .join("\n")
+      .trim();
+
+    if (!report) {
+      throw new Error(
+        "No report was returned. Try another free-tier model."
+      );
+    }
+
+    latestReport = report;
+
+    if (!isAnalyst) {
+      lastHunterReport = report;
+    }
+
+    $("results").textContent = report;
+
+    setStatus(
+      isAnalyst
+        ? "Market Analyst finished."
+        : "Opportunity Hunter finished."
+    );
+
+  } catch (error) {
+    if (error.name === "AbortError") {
+      setStatus("Request stopped.");
+      $("results").textContent =
+        "The request was canceled.";
+    } else {
+      setStatus("Connection failed.");
+
+      $("results").textContent =
+        error.message +
+        "\n\nIf the browser reports a network error, " +
+        "local HTML security restrictions may be blocking " +
+        "the request. This version may need a secure backend.";
+    }
+
+  } finally {
+    controller = null;
+    setBusy(false);
+  }
+}
+
+$("hunterButton").addEventListener(
+  "click",
+  () => runAgent("hunter")
+);
+
+$("analystButton").addEventListener(
+  "click",
+  () => runAgent("analyst")
+);
+
+$("stopButton").addEventListener("click", () => {
+  if (controller) {
+    controller.abort();
+  } else {
+    setStatus("No active request to stop.");
+  }
+});
+
+$("clearKey").addEventListener("click", () => {
+  $("apiKey").value = "";
+  setStatus("API key cleared.");
+});
+
+$("copyButton").addEventListener("click", async () => {
+  if (!latestReport) {
+    setStatus("No report to copy yet.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(latestReport);
+    setStatus("Report copied.");
+  } catch {
+    setStatus(
+      "Clipboard unavailable. Select and copy the report manually."
+    );
+  }
+});
+</script>
+
+</body>
+</html>
