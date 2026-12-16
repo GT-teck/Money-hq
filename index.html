@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 
-<title>Money HQ</title>
+<title>Money HQ | AI Workforce</title>
 
 <style>
 * {
@@ -13,62 +14,86 @@
 
 body {
   margin: 0;
-  padding: 18px;
-  font-family: system-ui, sans-serif;
+  padding: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
   background: #0b1020;
-  color: #ffffff;
+  color: #f1f5ff;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
 }
 
 header {
   text-align: center;
-  margin-bottom: 25px;
+  padding: 20px 0;
 }
 
 h1 {
-  color: #67f5bd;
-  margin-bottom: 5px;
+  color: #70f5c3;
+  margin: 0;
+  font-size: 30px;
 }
 
 h2 {
   font-size: 19px;
+  margin-top: 0;
 }
 
 p {
   line-height: 1.5;
 }
 
+.subtitle {
+  color: #aab6d0;
+  font-size: 14px;
+}
+
 .card {
-  background: #192238;
+  background: #182238;
+  border: 1px solid #33415e;
   padding: 18px;
   border-radius: 16px;
-  margin-bottom: 16px;
-  border: 1px solid #33415e;
+  margin-bottom: 15px;
 }
 
 .stat {
-  font-size: 27px;
+  font-size: 28px;
   font-weight: bold;
-  color: #67f5bd;
+  color: #70f5c3;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stats .card {
+  text-align: center;
 }
 
 label {
   display: block;
   margin-top: 14px;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-input, textarea, select {
+input, textarea {
   width: 100%;
   padding: 13px;
-  background: #0c1528;
-  color: white;
-  border: 1px solid #53617d;
   border-radius: 10px;
-  font: inherit;
+  border: 1px solid #53617d;
+  background: #0b1426;
+  color: white;
+  font-size: 16px;
 }
 
 textarea {
-  min-height: 100px;
+  min-height: 125px;
   resize: vertical;
 }
 
@@ -76,9 +101,9 @@ button {
   width: 100%;
   padding: 14px;
   margin-top: 12px;
-  background: #586cff;
   border: none;
-  border-radius: 12px;
+  border-radius: 11px;
+  background: #596dff;
   color: white;
   font-size: 16px;
   font-weight: bold;
@@ -87,311 +112,387 @@ button {
 
 button:disabled {
   opacity: 0.5;
-}
-
-button.stop {
-  background: #a92e4d;
+  cursor: not-allowed;
 }
 
 button.secondary {
-  background: #354561;
+  background: #354563;
 }
 
-.status {
-  color: #67f5bd;
-  font-size: 14px;
-}
-
-.warning {
-  color: #ffcc79;
-  font-size: 14px;
-}
-
-.output {
-  background: #0b1426;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 15px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-  max-height: 500px;
-  overflow-y: auto;
+button.danger {
+  background: #ae3453;
 }
 
 .agent {
-  padding: 12px;
-  border-bottom: 1px solid #354561;
+  padding: 14px 0;
+  border-bottom: 1px solid #34425f;
 }
 
 .agent:last-child {
   border-bottom: none;
 }
 
+.agent-name {
+  font-weight: bold;
+}
+
+.agent-status {
+  font-size: 13px;
+  color: #aab6d0;
+  margin-top: 4px;
+}
+
+.status {
+  color: #70f5c3;
+  font-weight: 600;
+}
+
+.warning {
+  color: #ffd18a;
+  font-size: 13px;
+}
+
+.output {
+  background: #0a1324;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  max-height: 550px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
 small {
-  color: #abb8d3;
+  color: #aab6d0;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #8290ac;
+  font-size: 12px;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #70f5c3;
+  outline-offset: 2px;
 }
 </style>
 </head>
 
 <body>
 
+<div class="container">
+
 <header>
   <h1>💸 MONEY HQ</h1>
-  <p>Nate's AI Business Command Center</p>
-  <span class="status" id="systemStatus">
-    ● READY
-  </span>
+  <p class="subtitle">
+    Nate's AI Business Command Center
+  </p>
+
+  <p class="status" id="systemStatus">
+    ● SYSTEM READY
+  </p>
 </header>
 
+<div class="stats">
+
+  <section class="card">
+    <p>Starting Budget</p>
+    <div class="stat">$0</div>
+  </section>
+
+  <section class="card">
+    <p>Weekly Profit Goal</p>
+    <div class="stat">$100</div>
+  </section>
+
+</div>
+
 <section class="card">
-  <h2>💰 Business Overview</h2>
 
-  <p>Starting Capital</p>
-  <div class="stat">$0.00</div>
-
-  <p>Weekly Profit Goal</p>
-  <div class="stat">$100.00</div>
-
-  <p class="warning">
-    Spending is disabled.
-    No purchases or payments can be made.
-  </p>
-</section>
-
-<section class="card">
-  <h2>🔐 Gemini Connection</h2>
+  <h2>🔐 AI Connection</h2>
 
   <p>
-    Connect your Google Gemini API key
-    to activate your AI agents.
+    Money HQ connects to Gemini through
+    your private Cloudflare Worker.
   </p>
 
-  <label for="apiKey">Gemini API Key</label>
+  <label for="password">
+    Money HQ Access Password
+  </label>
 
   <input
     type="password"
-    id="apiKey"
-    placeholder="Paste your API key"
-    autocomplete="off"
-  >
-
-  <label for="model">Gemini Model</label>
-
-  <input
-    id="model"
-    value="gemini-2.5-flash-lite"
+    id="password"
+    placeholder="Enter your private password"
     autocomplete="off"
   >
 
   <button
     class="secondary"
-    id="clearKey"
+    id="testConnection"
     type="button"
   >
-    Clear API Key
+    🌐 Check Backend Status
   </button>
 
-  <p class="warning">
-    Your key stays in this page's memory
-    until you close or reload it.
-    Never publish this page with a key inside.
+  <p id="connectionStatus" class="status">
+    Backend not checked.
   </p>
+
+  <p class="warning">
+    Your Gemini API key is stored in Cloudflare,
+    not this website.
+    Your access password is not saved by this app.
+  </p>
+
 </section>
 
 <section class="card">
+
   <h2>🤖 AI Workforce</h2>
 
   <div class="agent">
-    🔎 Opportunity Hunter
-    <br>
-    <small>Researches business opportunities</small>
+    <div class="agent-name">
+      🔎 Opportunity Hunter
+    </div>
+    <div class="agent-status">
+      Finds digital-product opportunities
+    </div>
   </div>
 
   <div class="agent">
-    📊 Market Analyst
-    <br>
-    <small>Evaluates business opportunities</small>
+    <div class="agent-name">
+      📊 Market Analyst
+    </div>
+    <div class="agent-status">
+      Evaluates opportunities and risks
+    </div>
   </div>
 
   <div class="agent">
-    🧠 Strategy Manager
-    <br>
-    <small>Coming later</small>
+    <div class="agent-name">
+      🧠 Strategy Manager
+    </div>
+    <div class="agent-status">
+      Not connected yet
+    </div>
   </div>
 
   <div class="agent">
-    💻 Developer
-    <br>
-    <small>Coming later</small>
+    <div class="agent-name">
+      💻 Developer
+    </div>
+    <div class="agent-status">
+      Not connected yet
+    </div>
   </div>
 
   <div class="agent">
-    🧪 Quality Tester
-    <br>
-    <small>Coming later</small>
+    <div class="agent-name">
+      🧪 Quality Tester
+    </div>
+    <div class="agent-status">
+      Not connected yet
+    </div>
   </div>
 
   <div class="agent">
-    📢 Marketing Agent
-    <br>
-    <small>Coming later</small>
+    <div class="agent-name">
+      📢 Marketing Agent
+    </div>
+    <div class="agent-status">
+      Not connected yet
+    </div>
   </div>
+
 </section>
 
 <section class="card">
+
   <h2>🎯 Agent Mission</h2>
 
-  <label for="mission">Business Focus</label>
+  <label for="mission">
+    What should your agents work on?
+  </label>
 
-  <textarea id="mission">Find digital products that can realistically reach $100 per week in profit with $0 startup capital, primarily using an iPhone, and minimal customer interaction. Prioritize the Airbnb turnover cleaning kit idea.</textarea>
+  <textarea id="mission">Evaluate a $19 Airbnb turnover cleaning kit business. Starting capital is $0. The goal is $100 per week in profit. Prioritize iPhone-friendly work, minimal customer interaction, and free ways to validate demand.</textarea>
 
-  <button id="hunterButton" type="button">
+  <button id="runHunter" type="button">
     🔎 Run Opportunity Hunter
   </button>
 
-  <button id="analystButton" type="button">
+  <button id="runAnalyst" type="button">
     📊 Run Market Analyst
   </button>
 
   <button
-    class="stop"
-    id="stopButton"
+    class="danger"
+    id="stopAgent"
     type="button"
   >
     🛑 Stop Current Request
   </button>
+
 </section>
 
 <section class="card">
-  <h2>📋 Agent Results</h2>
 
-  <p id="requestStatus" class="status">
+  <h2>📋 Agent Reports</h2>
+
+  <p id="agentStatus" class="status">
     Waiting for instructions.
   </p>
 
-  <div class="output" id="results">
-    No AI reports yet.
+  <div class="output" id="output">
+    Your AI reports will appear here.
   </div>
 
   <button
     class="secondary"
-    id="copyButton"
+    id="copyReport"
     type="button"
   >
-    Copy Latest Report
+    📋 Copy Report
   </button>
+
 </section>
 
 <section class="card">
-  <h2>🔒 Safety Rules</h2>
 
-  <p>✅ $0 starting budget</p>
-  <p>✅ No automatic spending</p>
-  <p>✅ No publishing without approval</p>
+  <h2>🛡️ Safety Rules</h2>
+
+  <p>✅ No automatic purchases</p>
   <p>✅ No payment account access</p>
-  <p>✅ AI results require verification</p>
+  <p>✅ No automatic publishing</p>
+  <p>✅ No unattended agent activity</p>
+  <p>✅ AI recommendations require verification</p>
 
   <small>
-    Agents only generate reports when you press
-    their buttons. They cannot run overnight yet.
+    This is a manual AI workforce prototype.
+    It does not automatically earn money or
+    execute business transactions.
   </small>
+
 </section>
+
+<footer>
+  MONEY HQ • VERSION 2.0
+  <br>
+  Built for Nate
+</footer>
+
+</div>
 
 <script>
 "use strict";
 
+// Cloudflare Worker address
 const WORKER_URL =
   "https://money-hq-brain.m7rw7y7sfz.workers.dev";
 
+// Page elements
 const $ = id => document.getElementById(id);
 
-let activeRequest = null;
+// Application state
+let activeController = null;
 let latestReport = "";
 let hunterReport = "";
 
-// Create a private password input.
-// The password is not saved in browser storage.
-const passwordLabel = document.createElement("label");
-passwordLabel.textContent = "Money HQ Access Password";
-
-const passwordInput = document.createElement("input");
-passwordInput.type = "password";
-passwordInput.id = "hqPassword";
-passwordInput.placeholder = "Enter your private access password";
-passwordInput.autocomplete = "off";
-
-const mission = $("mission");
-
-mission.parentNode.insertBefore(
-  passwordLabel,
-  mission
-);
-
-mission.parentNode.insertBefore(
-  passwordInput,
-  mission
-);
-
-// Disable the old API-key field.
-// Gemini credentials now stay in Cloudflare.
-const oldKey = $("apiKey");
-
-if (oldKey) {
-  oldKey.value = "";
-  oldKey.disabled = true;
-  oldKey.placeholder = "Stored securely in Cloudflare";
+// Update agent status
+function setStatus(message) {
+  $("agentStatus").textContent = message;
 }
 
-const oldModel = $("model");
-
-if (oldModel) {
-  oldModel.disabled = true;
+// Update connection status
+function setConnectionStatus(message) {
+  $("connectionStatus").textContent = message;
 }
 
-function status(message) {
-  $("requestStatus").textContent = message;
-}
-
+// Enable or disable agent buttons
 function setBusy(busy) {
-  $("hunterButton").disabled = busy;
-  $("analystButton").disabled = busy;
+  $("runHunter").disabled = busy;
+  $("runAnalyst").disabled = busy;
 
-  $("systemStatus").textContent =
-    busy ? "● WORKING" : "● READY";
+  $("systemStatus").textContent = busy
+    ? "● AGENT WORKING"
+    : "● SYSTEM READY";
 }
 
+// Check whether the backend is online
+async function checkBackend() {
+  setConnectionStatus("Checking backend...");
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.message) {
+      setConnectionStatus(
+        "✅ Backend online: " + data.message
+      );
+    } else {
+      setConnectionStatus(
+        "⚠️ Backend responded unexpectedly."
+      );
+    }
+
+  } catch (error) {
+    setConnectionStatus(
+      "❌ Could not check backend. " +
+      "This may be a browser cross-origin restriction."
+    );
+  }
+}
+
+// Run an AI agent
 async function runAgent(role) {
-  if (activeRequest) {
-    status("An agent is already working.");
+  if (activeController) {
+    setStatus("An agent is already running.");
     return;
   }
 
-  const password = passwordInput.value;
-  const missionText = $("mission").value.trim();
+  const password = $("password").value;
+  const mission = $("mission").value.trim();
 
   if (!password) {
-    status("Enter your Money HQ access password.");
+    setStatus("⚠️ Enter your access password.");
     return;
   }
 
-  if (!missionText) {
-    status("Enter an agent mission.");
+  if (!mission) {
+    setStatus("⚠️ Enter a mission first.");
     return;
   }
 
-  activeRequest = new AbortController();
+  activeController = new AbortController();
 
   setBusy(true);
-  status("Connecting to Money HQ Brain...");
 
-  $("results").textContent =
-    "Waiting for Gemini's response...";
+  setStatus(
+    role === "hunter"
+      ? "🔎 Opportunity Hunter is working..."
+      : "📊 Market Analyst is working..."
+  );
+
+  $("output").textContent =
+    "Contacting Money HQ Brain...";
 
   try {
     const response = await fetch(WORKER_URL, {
       method: "POST",
-      signal: activeRequest.signal,
+
+      signal: activeController.signal,
 
       headers: {
         "Content-Type": "application/json",
@@ -400,7 +501,7 @@ async function runAgent(role) {
 
       body: JSON.stringify({
         role: role,
-        mission: missionText,
+        mission: mission,
         context:
           role === "analyst"
             ? hunterReport
@@ -408,16 +509,50 @@ async function runAgent(role) {
       })
     });
 
-    const data = await response.json();
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(
+        "Backend returned an unreadable response."
+      );
+    }
 
     if (!response.ok) {
+      let explanation = data.error ||
+        "Unknown backend error.";
+
+      if (response.status === 401) {
+        explanation =
+          "Incorrect Money HQ access password.";
+      }
+
+      if (response.status === 403) {
+        explanation =
+          "Cloudflare rejected the website origin.";
+      }
+
+      if (response.status === 503) {
+        explanation =
+          "Cloudflare secrets may be missing.";
+      }
+
+      if (response.status === 502) {
+        explanation =
+          "Gemini request failed. " +
+          "Check your model, API key, and free-tier limits.";
+      }
+
       throw new Error(
-        data.error || "Connection failed."
+        explanation + " (HTTP " + response.status + ")"
       );
     }
 
     if (!data.report) {
-      throw new Error("No report returned.");
+      throw new Error(
+        "The backend returned no AI report."
+      );
     }
 
     latestReport = data.report;
@@ -426,55 +561,72 @@ async function runAgent(role) {
       hunterReport = data.report;
     }
 
-    $("results").textContent = latestReport;
+    $("output").textContent = latestReport;
 
-    status(
+    setStatus(
       role === "hunter"
-        ? "Opportunity Hunter finished!"
-        : "Market Analyst finished!"
+        ? "✅ Opportunity Hunter finished!"
+        : "✅ Market Analyst finished!"
     );
 
   } catch (error) {
     if (error.name === "AbortError") {
-      status("Request canceled.");
+      setStatus("🛑 Request canceled.");
+
+      $("output").textContent =
+        "The current request was stopped.";
+
     } else {
-      status("Connection error.");
-      $("results").textContent =
-        error.message;
+      setStatus("❌ Connection error");
+
+      $("output").textContent =
+        "Error details:\n\n" +
+        error.message +
+        "\n\nIf this says Failed to fetch, " +
+        "the request may have been blocked " +
+        "before the backend returned a response. " +
+        "Check Cloudflare deployment, CORS, " +
+        "and network access.";
     }
 
   } finally {
-    activeRequest = null;
+    activeController = null;
     setBusy(false);
   }
 }
 
-$("hunterButton").addEventListener(
+// Button events
+$("testConnection").addEventListener(
+  "click",
+  checkBackend
+);
+
+$("runHunter").addEventListener(
   "click",
   () => runAgent("hunter")
 );
 
-$("analystButton").addEventListener(
+$("runAnalyst").addEventListener(
   "click",
   () => runAgent("analyst")
 );
 
-$("stopButton").addEventListener(
+$("stopAgent").addEventListener(
   "click",
   () => {
-    if (activeRequest) {
-      activeRequest.abort();
+    if (activeController) {
+      activeController.abort();
     } else {
-      status("No active request.");
+      setStatus("No active request.");
     }
   }
 );
 
-$("copyButton").addEventListener(
+$("copyReport").addEventListener(
   "click",
   async () => {
     if (!latestReport) {
-      status("No report to copy.");
+      setStatus("No report available.");
       return;
     }
 
@@ -483,22 +635,16 @@ $("copyButton").addEventListener(
         latestReport
       );
 
-      status("Report copied!");
+      setStatus("✅ Report copied!");
+
     } catch {
-      status("Select and copy the report manually.");
+      setStatus(
+        "Copy unavailable. Select the report manually."
+      );
     }
   }
 );
-
-$("clearKey").addEventListener(
-  "click",
-  () => {
-    passwordInput.value = "";
-    status("Access password cleared.");
-  }
-);
 </script>
-
 
 </body>
 </html>
