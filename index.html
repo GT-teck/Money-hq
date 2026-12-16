@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-
 <title>Money HQ | AI Workforce</title>
 
 <style>
@@ -58,12 +57,6 @@ p {
   margin-bottom: 15px;
 }
 
-.stat {
-  font-size: 28px;
-  font-weight: bold;
-  color: #70f5c3;
-}
-
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -74,12 +67,17 @@ p {
   text-align: center;
 }
 
+.stat {
+  font-size: 28px;
+  font-weight: bold;
+  color: #70f5c3;
+}
+
 label {
   display: block;
   margin-top: 14px;
   margin-bottom: 7px;
   font-weight: 600;
-  font-size: 14px;
 }
 
 input, textarea {
@@ -112,7 +110,6 @@ button {
 
 button:disabled {
   opacity: 0.5;
-  cursor: not-allowed;
 }
 
 button.secondary {
@@ -163,6 +160,23 @@ button.danger {
   max-height: 550px;
   overflow-y: auto;
   font-size: 14px;
+}
+
+.diagnostics {
+  background: #251c30;
+  border: 1px solid #a66b83;
+  color: #ffe0e8;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 small {
@@ -220,7 +234,7 @@ textarea:focus-visible {
 
   <p>
     Money HQ connects to Gemini through
-    your private Cloudflare Worker.
+    your Cloudflare Worker.
   </p>
 
   <label for="password">
@@ -230,7 +244,7 @@ textarea:focus-visible {
   <input
     type="password"
     id="password"
-    placeholder="Enter your private password"
+    placeholder="Enter your NEW private password"
     autocomplete="off"
   >
 
@@ -242,14 +256,14 @@ textarea:focus-visible {
     🌐 Check Backend Status
   </button>
 
-  <p id="connectionStatus" class="status">
+  <p id="connectionStatus" class="status"
+     aria-live="polite">
     Backend not checked.
   </p>
 
   <p class="warning">
-    Your Gemini API key is stored in Cloudflare,
-    not this website.
-    Your access password is not saved by this app.
+    Never share your password or Gemini API key.
+    Neither is saved by this website.
   </p>
 
 </section>
@@ -346,13 +360,20 @@ textarea:focus-visible {
 
   <h2>📋 Agent Reports</h2>
 
-  <p id="agentStatus" class="status">
+  <p id="agentStatus" class="status"
+     aria-live="polite">
     Waiting for instructions.
   </p>
 
   <div class="output" id="output">
     Your AI reports will appear here.
   </div>
+
+  <div
+    class="diagnostics"
+    id="diagnostics"
+    hidden
+  ></div>
 
   <button
     class="secondary"
@@ -372,18 +393,18 @@ textarea:focus-visible {
   <p>✅ No payment account access</p>
   <p>✅ No automatic publishing</p>
   <p>✅ No unattended agent activity</p>
-  <p>✅ AI recommendations require verification</p>
+  <p>✅ No billing required by this website</p>
 
   <small>
     This is a manual AI workforce prototype.
-    It does not automatically earn money or
-    execute business transactions.
+    It does not automatically generate income.
+    Keep your Gemini project on the free tier.
   </small>
 
 </section>
 
 <footer>
-  MONEY HQ • VERSION 2.0
+  MONEY HQ • VERSION 2.2
   <br>
   Built for Nate
 </footer>
@@ -393,29 +414,23 @@ textarea:focus-visible {
 <script>
 "use strict";
 
-// Cloudflare Worker address
 const WORKER_URL =
   "https://money-hq-brain.m7rw7y7sfz.workers.dev";
 
-// Page elements
 const $ = id => document.getElementById(id);
 
-// Application state
 let activeController = null;
 let latestReport = "";
 let hunterReport = "";
 
-// Update agent status
 function setStatus(message) {
   $("agentStatus").textContent = message;
 }
 
-// Update connection status
 function setConnectionStatus(message) {
   $("connectionStatus").textContent = message;
 }
 
-// Enable or disable agent buttons
 function setBusy(busy) {
   $("runHunter").disabled = busy;
   $("runAnalyst").disabled = busy;
@@ -425,7 +440,30 @@ function setBusy(busy) {
     : "● SYSTEM READY";
 }
 
-// Check whether the backend is online
+function showDiagnostics(data, httpStatus) {
+  const lines = [
+    "HTTP Status: " + httpStatus,
+    "Gemini Status: " +
+      (data.geminiStatus ?? "Not provided"),
+    "Reason: " +
+      (data.reason || "Not provided"),
+    "Explanation: " +
+      (data.explanation || "Not provided")
+  ];
+
+  if (data.details) {
+    lines.push("Additional details: " + data.details);
+  }
+
+  $("diagnostics").textContent = lines.join("\n\n");
+  $("diagnostics").hidden = false;
+}
+
+function clearDiagnostics() {
+  $("diagnostics").textContent = "";
+  $("diagnostics").hidden = true;
+}
+
 async function checkBackend() {
   setConnectionStatus("Checking backend...");
 
@@ -439,26 +477,28 @@ async function checkBackend() {
 
     if (response.ok && data.message) {
       setConnectionStatus(
-        "✅ Backend online: " + data.message
+        "✅ " + data.message +
+        (data.version
+          ? " Version: " + data.version
+          : "")
       );
     } else {
       setConnectionStatus(
-        "⚠️ Backend responded unexpectedly."
+        "⚠️ Unexpected backend response."
       );
     }
 
   } catch (error) {
     setConnectionStatus(
-      "❌ Could not check backend. " +
-      "This may be a browser cross-origin restriction."
+      "❌ Backend check failed: " +
+      error.message
     );
   }
 }
 
-// Run an AI agent
 async function runAgent(role) {
   if (activeController) {
-    setStatus("An agent is already running.");
+    setStatus("An agent is already working.");
     return;
   }
 
@@ -466,17 +506,18 @@ async function runAgent(role) {
   const mission = $("mission").value.trim();
 
   if (!password) {
-    setStatus("⚠️ Enter your access password.");
+    setStatus("Enter your access password.");
     return;
   }
 
   if (!mission) {
-    setStatus("⚠️ Enter a mission first.");
+    setStatus("Enter a mission first.");
     return;
   }
 
-  activeController = new AbortController();
+  clearDiagnostics();
 
+  activeController = new AbortController();
   setBusy(true);
 
   setStatus(
@@ -500,8 +541,8 @@ async function runAgent(role) {
       },
 
       body: JSON.stringify({
-        role: role,
-        mission: mission,
+        role,
+        mission,
         context:
           role === "analyst"
             ? hunterReport
@@ -515,43 +556,22 @@ async function runAgent(role) {
       data = await response.json();
     } catch {
       throw new Error(
-        "Backend returned an unreadable response."
+        "Backend returned unreadable JSON."
       );
     }
 
     if (!response.ok) {
-      let explanation = data.error ||
-        "Unknown backend error.";
-
-      if (response.status === 401) {
-        explanation =
-          "Incorrect Money HQ access password.";
-      }
-
-      if (response.status === 403) {
-        explanation =
-          "Cloudflare rejected the website origin.";
-      }
-
-      if (response.status === 503) {
-        explanation =
-          "Cloudflare secrets may be missing.";
-      }
-
-      if (response.status === 502) {
-        explanation =
-          "Gemini request failed. " +
-          "Check your model, API key, and free-tier limits.";
-      }
+      showDiagnostics(data, response.status);
 
       throw new Error(
-        explanation + " (HTTP " + response.status + ")"
+        data.error ||
+        "Backend request failed."
       );
     }
 
     if (!data.report) {
       throw new Error(
-        "The backend returned no AI report."
+        "Gemini returned no usable report."
       );
     }
 
@@ -574,19 +594,22 @@ async function runAgent(role) {
       setStatus("🛑 Request canceled.");
 
       $("output").textContent =
-        "The current request was stopped.";
+        "The request was stopped.";
 
     } else {
       setStatus("❌ Connection error");
 
       $("output").textContent =
-        "Error details:\n\n" +
-        error.message +
-        "\n\nIf this says Failed to fetch, " +
-        "the request may have been blocked " +
-        "before the backend returned a response. " +
-        "Check Cloudflare deployment, CORS, " +
-        "and network access.";
+        "Error: " + error.message;
+
+      if ($("diagnostics").hidden) {
+        $("diagnostics").textContent =
+          "The request failed before detailed " +
+          "diagnostics were available.\n\n" +
+          "Browser message: " + error.message;
+
+        $("diagnostics").hidden = false;
+      }
     }
 
   } finally {
@@ -595,7 +618,6 @@ async function runAgent(role) {
   }
 }
 
-// Button events
 $("testConnection").addEventListener(
   "click",
   checkBackend
