@@ -1,23 +1,1186 @@
-<!doctype html><html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>Money HQ V7.1</title><style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f3f6ff;font:16px system-ui,-apple-system,sans-serif;padding:16px}main{max-width:820px;margin:auto}header{text-align:center;padding:18px}h1{color:#78f1c4;margin:0}h2{font-size:19px;margin:0 0 12px}.card{background:#18243a;border:1px solid #364560;border-radius:16px;padding:18px;margin:14px 0}.muted{color:#b6c5df;font-size:14px;line-height:1.5}.warn{color:#ffd08c}.status{white-space:pre-wrap;overflow-wrap:anywhere;color:#79e8c2}label{display:block;margin:12px 0 5px;font-weight:600}input,textarea{display:block;width:100%;padding:12px;background:#0b1426;color:#fff;border:1px solid #64718b;border-radius:9px;font:inherit}textarea{min-height:110px}button{width:100%;padding:13px;margin:8px 0 0;background:#596dff;color:white;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#354563}button.good{background:#167e5b}button.danger{background:#9b3854}button:disabled{opacity:.45}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #79e8c2;outline-offset:2}.output{background:#0b1426;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:9px;max-height:290px;overflow:auto;font-size:13px;line-height:1.5}.preview{border:1px solid #637087;border-radius:14px;background:#fff;color:#142238;overflow:hidden}.cover{min-height:195px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;text-align:center}.cover strong{font-size:28px;line-height:1.15}.cover span{font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}.listing{padding:20px}.listing h3{margin:0;font-size:23px}.listing .price{font-size:24px;font-weight:800;margin:10px 0}.listing li{margin:8px 0}.badge{background:#e6f5f0;color:#076653;display:inline-block;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:700}small{color:#aebbd4}[hidden]{display:none!important}
-</style></head><body><main><header><h1>💸 MONEY HQ</h1><p>V7.1 • Design → Test → Preview → Review</p><p class="status" id="status" aria-live="polite">Ready</p></header>
-<section class="card"><h2>🔐 Connections</h2><label for="password">Money HQ access password</label><input type="password" id="password" autocomplete="off" placeholder="Never paste this into GitHub"><button class="secondary" id="check">Check backend</button><button class="secondary" id="gumtest">Check Gumroad</button><p class="muted">Credentials are not stored. Your Gemini and Gumroad tokens remain in Cloudflare.</p></section>
-<section class="card"><h2>🎯 Mission and agents</h2><label for="mission">Business mission</label><textarea id="mission">Create and evaluate a digital Airbnb turnover cleaning checklist for hosts and cleaners, with $0 startup spending and an iPhone-first workflow.</textarea><button id="hunter">🔎 Run Opportunity Hunter</button><button id="analyst">📊 Run Market Analyst</button><button id="developer">💻 Run Product Developer</button><button id="designer">🎨 Run Product Designer</button><button id="workflow">🚀 Run missing research, development and design</button><button class="danger" id="stop">🛑 Stop current request</button><p class="muted">The full workflow can consume several Gemini requests. Reuses locally saved results when available.</p></section>
-<section class="card"><h2>📋 Agent work</h2><label for="hunterOut">Hunter</label><div class="output" id="hunterOut">No report</div><label for="analystOut">Analyst</label><div class="output" id="analystOut">No report</div><label for="developerOut">Developer TSV</label><div class="output" id="developerOut">No checklist</div><label for="pasteTSV">Or paste an existing checklist here to save API quota</label><textarea id="pasteTSV" placeholder="Area [tab] Task [tab] Priority [tab] Notes"></textarea><button class="secondary" id="useTSV">Use pasted checklist</button></section>
-<section class="card"><h2>🎨 Designer output</h2><p class="muted">Designer creates listing copy, colors and a cover concept. This is a simulated storefront mockup, not the live Gumroad page.</p><div class="output" id="designOut">No design yet</div><label for="price">Proposed price (USD)</label><input id="price" type="number" min="0" max="100" step="0.01" value="15"><button id="qa">🧪 Run Quality Tester</button><div class="output" id="qaOut">No QA results yet</div></section>
-<section class="card"><h2>👀 Listing preview</h2><div id="preview" class="preview" hidden><div id="cover" class="cover"><span id="coverLabel"></span><strong id="coverTitle"></strong></div><div class="listing"><span class="badge">UNPUBLISHED MOCKUP</span><h3 id="listingTitle"></h3><p id="tagline"></p><p class="price" id="listingPrice"></p><p id="description"></p><ul id="bullets"></ul><p class="muted">Included file: airbnb-turnover-checklist.csv</p><button disabled>Buy now (preview only)</button></div></div><p class="warn">This is NOT a pixel-exact Gumroad preview. Verify Gumroad's actual product editor before publishing.</p><button class="good" id="approve" disabled>✅ Approve this design for draft preparation</button><button class="secondary" id="changes">🔄 Request changes (invalidate approval)</button></section>
-<section class="card"><h2>🏪 Gumroad draft</h2><p class="warn">Publishing is disabled. Your existing product's CSV is attached but still needs placement on a Gumroad Content page.</p><label for="draftId">Existing draft ID (if you already created one)</label><input id="draftId" placeholder="Paste existing ID, do not create duplicate"><button id="create">Create NEW unpublished draft (only if none exists)</button><button id="upload">Upload checklist to existing draft</button><p id="storeOut" class="status">No storefront operation performed.</p></section>
-<section class="card"><h2>💾 Local backup</h2><button class="secondary" id="backup">Export reports and design JSON</button><button class="danger" id="clear">Clear saved work</button><p class="muted">Saved work remains on this browser only; clearing website data can remove it. Never include private guest details.</p></section><footer><small>Money HQ V7.1 • $0 spending • No publishing</small></footer></main>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<meta name="theme-color" content="#0b1020">
+
+<title>Money HQ V8.0</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 14px;
+  background: #0b1020;
+  color: #f1f5ff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 22px 0;
+}
+
+h1 {
+  color: #70f5c3;
+  margin: 0;
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+.card {
+  background: #192238;
+  border: 1px solid #34425f;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  font-size: 28px;
+  font-weight: bold;
+  color: #70f5c3;
+}
+
+.muted {
+  color: #b5c2db;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.status {
+  color: #70f5c3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.warning {
+  color: #ffd18a;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #53617d;
+  border-radius: 10px;
+  background: #0b1426;
+  color: white;
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #596dff;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #354563;
+}
+
+button.approve {
+  background: #13845f;
+}
+
+button.danger {
+  background: #ae3453;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #70f5c3;
+  outline-offset: 2px;
+}
+
+.chat {
+  background: #0a1324;
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 220px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.message.user {
+  background: #354563;
+  margin-left: 18px;
+}
+
+.message.ceo {
+  background: #173e38;
+  margin-right: 18px;
+}
+
+.task {
+  background: #0b1426;
+  border: 1px solid #354563;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 10px;
+}
+
+.task-title {
+  font-weight: bold;
+}
+
+.task-meta {
+  font-size: 13px;
+  color: #b5c2db;
+  margin-top: 6px;
+}
+
+.badge {
+  display: inline-block;
+  background: #354563;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.activity {
+  padding: 10px 0;
+  border-bottom: 1px solid #354563;
+  font-size: 14px;
+}
+
+.activity:last-child {
+  border-bottom: none;
+}
+
+.output {
+  background: #0a1324;
+  border-radius: 10px;
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  max-height: 450px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #8290ac;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+  <h1>🏢 MONEY HQ</h1>
+
+  <p class="muted">
+    Nate's AI Company Headquarters
+  </p>
+
+  <p id="systemStatus" class="status">
+    ● SYSTEM READY
+  </p>
+</header>
+
+<div class="grid">
+
+<section class="card">
+  <p class="muted">Starting Budget</p>
+  <div class="stat">$0</div>
+</section>
+
+<section class="card">
+  <p class="muted">Weekly Goal</p>
+  <div class="stat">$100</div>
+</section>
+
+<section class="card">
+  <p class="muted">Active Tasks</p>
+  <div class="stat" id="activeCount">0</div>
+</section>
+
+<section class="card">
+  <p class="muted">Approvals</p>
+  <div class="stat" id="approvalCount">0</div>
+</section>
+
+</div>
+
+<section class="card">
+
+<h2>🔐 Company Connection</h2>
+
+<label for="password">
+Money HQ Access Password
+</label>
+
+<input
+  id="password"
+  type="password"
+  autocomplete="off"
+  placeholder="Enter your private password"
+>
+
+<button id="checkBackend" class="secondary">
+  🌐 Check Backend
+</button>
+
+<button id="refresh" class="secondary">
+  🔄 Refresh Company Data
+</button>
+
+<p id="connectionStatus" class="status">
+  Not checked.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>🧠 AI CEO</h2>
+
+<p class="muted">
+  Talk naturally to your company manager.
+  The CEO reads real company records before
+  answering.
+</p>
+
+<div id="chat" class="chat" aria-live="polite">
+
+  <div class="message ceo">
+    🧠 CEO: Welcome to Money HQ, Nate.
+
+    I'm ready to help manage the company.
+
+    Ask me about our priorities, projects,
+    assignments, or next steps.
+  </div>
+
+</div>
+
+<label for="ceoInput">
+Message your CEO
+</label>
+
+<textarea
+  id="ceoInput"
+  placeholder="CEO, what's our plan today?"
+></textarea>
+
+<button id="sendCEO">
+  💬 Send to CEO
+</button>
+
+<button id="companyBriefing" class="secondary">
+  📊 Request Company Briefing
+</button>
+
+<p class="warning">
+  CEO messages provide recommendations.
+  Database changes require separate actions.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>🏢 Departments</h2>
+
+<div class="grid">
+
+<div class="task">
+  🔎 Research
+  <p class="muted">Opportunities</p>
+</div>
+
+<div class="task">
+  📊 Analysis
+  <p class="muted">Business evaluation</p>
+</div>
+
+<div class="task">
+  💻 Development
+  <p class="muted">Products and websites</p>
+</div>
+
+<div class="task">
+  🎨 Design
+  <p class="muted">Visual presentation</p>
+</div>
+
+<div class="task">
+  🧪 Quality
+  <p class="muted">Testing and review</p>
+</div>
+
+<div class="task">
+  📢 Marketing
+  <p class="muted">Promotion</p>
+</div>
+
+<div class="task">
+  🏪 Sales
+  <p class="muted">Storefront operations</p>
+</div>
+
+<div class="task">
+  ⚙️ Operations
+  <p class="muted">Company management</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>📁 Projects</h2>
+
+<label for="projectName">
+Project Name
+</label>
+
+<input
+  id="projectName"
+  placeholder="New business opportunity"
+>
+
+<label for="projectDescription">
+Project Description
+</label>
+
+<textarea
+  id="projectDescription"
+  placeholder="What should this project accomplish?"
+></textarea>
+
+<button id="createProject">
+  ➕ Create Project
+</button>
+
+<div id="projectsList">
+  No projects loaded.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>📋 Task Board</h2>
+
+<label for="taskTitle">
+Task Title
+</label>
+
+<input
+  id="taskTitle"
+  placeholder="Research website development opportunities"
+>
+
+<label for="taskDescription">
+Instructions
+</label>
+
+<textarea
+  id="taskDescription"
+  placeholder="Describe what the employee should accomplish."
+></textarea>
+
+<label for="department">
+Assign Department
+</label>
+
+<select id="department">
+  <option>Research</option>
+  <option>Analysis</option>
+  <option>Development</option>
+  <option>Design</option>
+  <option>Quality</option>
+  <option>Marketing</option>
+  <option>Sales</option>
+  <option>Operations</option>
+</select>
+
+<button id="createTask">
+  ➕ Assign Task
+</button>
+
+<div id="taskList">
+  No tasks loaded.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>✅ Approval Center</h2>
+
+<p class="muted">
+  Review decisions before important actions.
+  Approving currently records your decision
+  but does not publish or spend money.
+</p>
+
+<div id="approvalsList">
+  No approvals loaded.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>🤖 Specialist Agents</h2>
+
+<label for="agentRole">
+Choose Employee
+</label>
+
+<select id="agentRole">
+  <option value="hunter">
+    Opportunity Hunter
+  </option>
+
+  <option value="analyst">
+    Market Analyst
+  </option>
+
+  <option value="developer">
+    Product Developer
+  </option>
+
+  <option value="designer">
+    Product Designer
+  </option>
+
+  <option value="tester">
+    Quality Tester
+  </option>
+</select>
+
+<label for="agentMission">
+Assignment
+</label>
+
+<textarea
+  id="agentMission"
+  placeholder="Describe the assignment."
+></textarea>
+
+<button id="runAgent">
+  🤖 Run Selected Agent
+</button>
+
+<div id="agentOutput" class="output">
+  No agent report yet.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>🏪 Gumroad Connection</h2>
+
+<button id="checkGumroad" class="secondary">
+  Check Gumroad Store
+</button>
+
+<p id="gumroadStatus" class="status">
+  Not checked.
+</p>
+
+<p class="muted">
+  Existing Gumroad draft preserved.
+
+  Public publishing is disabled.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>📝 Company Activity</h2>
+
+<div id="activityList">
+  No activity loaded.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>🛡️ Owner Controls</h2>
+
+<p>✅ No automatic spending</p>
+<p>✅ No automatic publishing</p>
+<p>✅ No unauthorized client actions</p>
+<p>✅ Database-backed task history</p>
+<p>✅ Manual approval decisions</p>
+<p>✅ Gemini API key remains private</p>
+
+<p class="warning">
+  V8.0 does not yet execute unattended jobs.
+  Scheduled operations require a later
+  Workflow integration.
+</p>
+
+</section>
+
+<footer>
+  MONEY HQ V8.0
+  <br>
+  AI Company Headquarters
+  <br>
+  Built for Nate
+</footer>
+
+</main>
+
 <script>
-'use strict';const WORKER_URL='https://money-hq-brain.m7rw7y7sfz.workers.dev',KEY='money_hq_v71',el=id=>document.getElementById(id);const initial={mission:el('mission').value,hunter:'',analyst:'',developer:'',design:null,qa:null,approved:false,draftId:'Rkn2U88AQIBwSa9jAz_JwA==',uploaded:true};let state;try{state={...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{state={...initial}}let busy=false,controller=null;
-function say(s){el('status').textContent=s}function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{say('Storage full. Export backup.')}}function render(){el('mission').value=state.mission;for(const r of ['hunter','analyst','developer'])el(r+'Out').textContent=state[r]||'No report';el('designOut').textContent=state.design?JSON.stringify(state.design,null,2):'No design';el('qaOut').textContent=state.qa?JSON.stringify(state.qa,null,2):'No QA results';el('draftId').value=state.draftId||'';el('approve').disabled=busy||!state.qa?.readyForPreview||!state.design;const d=state.design;el('preview').hidden=!d;if(d){el('cover').style.background=d.background;el('cover').style.color=d.accent;el('coverLabel').textContent=d.coverLabel;el('coverTitle').textContent=d.title;el('listingTitle').textContent=d.title;el('tagline').textContent=d.tagline;el('listingPrice').textContent='$'+(Number(el('price').value)||0).toFixed(2);el('description').textContent=d.description;el('bullets').replaceChildren(...d.bullets.map(b=>{const li=document.createElement('li');li.textContent=b;return li}));}}function setBusy(b){busy=b;for(const id of ['hunter','analyst','developer','designer','workflow','qa','create','upload','gumtest'])el(id).disabled=b;render()}
-async function api(payload){const password=el('password').value;if(!password)throw Error('Enter access password');controller=new AbortController();const response=await fetch(WORKER_URL,{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','X-Money-HQ-Password':password},body:JSON.stringify(payload)});const d=await response.json();if(!response.ok)throw Error(d.error||'HTTP '+response.status);return d}
-async function safe(fn){if(busy)return;setBusy(true);try{await fn()}catch(e){say(e.name==='AbortError'?'Request stopped':'❌ '+e.message)}finally{controller=null;setBusy(false)}}
-function invalidate(){state.qa=null;state.approved=false}async function agent(role){say('Running '+role+'...');const context=role==='analyst'?state.hunter:role==='developer'?state.hunter+'\n'+state.analyst:role==='designer'?state.developer+'\n'+state.analyst:'';const d=await api({action:'agent',role,mission:state.mission,context});if(role==='designer'){state.design=d.design;invalidate()}else{state[role]=d.report;if(role==='hunter'){state.analyst='';state.developer='';state.design=null;invalidate()}if(role==='analyst'){state.developer='';state.design=null;invalidate()}if(role==='developer'){state.design=null;invalidate()}}save();render();say('✅ '+role+' finished')}
-for(const r of ['hunter','analyst','developer','designer'])el(r).addEventListener('click',()=>safe(()=>agent(r)));el('workflow').addEventListener('click',()=>safe(async()=>{for(const r of ['hunter','analyst','developer','designer'])if(!(r==='designer'?state.design:state[r]))await agent(r);say('✅ Workflow ready for QA')}));el('stop').addEventListener('click',()=>{if(controller)controller.abort();else say('No active request')});
-el('useTSV').addEventListener('click',()=>{const v=el('pasteTSV').value.trim();if(!v)return say('Paste TSV first');state.developer=v;state.design=null;invalidate();save();render();say('Checklist saved. Run Designer next.')});
-el('qa').addEventListener('click',()=>safe(async()=>{const p=Math.round(Number(el('price').value)*100);const d=await api({action:'qa',tsv:state.developer,design:state.design,price:p});state.qa=d.result;state.approved=false;save();render();say(d.result.readyForPreview?'✅ QA checks passed for mockup. Content-page issue remains.':'⚠️ QA found problems.')}));el('price').addEventListener('input',()=>{invalidate();save();render()});el('approve').addEventListener('click',()=>{if(!state.qa?.readyForPreview)return say('Run QA first');state.approved=true;save();say('✅ Design approved for draft preparation only, not publication.')});el('changes').addEventListener('click',()=>{invalidate();save();render();say('Approval cleared. Run Designer again or edit the mission.')});
-el('check').addEventListener('click',async()=>{try{const r=await fetch(WORKER_URL,{cache:'no-store'}),d=await r.json();say('Backend version '+d.version)}catch(e){say('Backend check failed: '+e.message)}});el('gumtest').addEventListener('click',()=>safe(async()=>{const d=await api({action:'gumroad_test'});say('✅ Gumroad read connection: '+d.result.productCount+' products. Write access not tested.')}));
-el('draftId').addEventListener('change',()=>{state.draftId=el('draftId').value.trim();state.uploaded=false;save();say('Existing draft ID saved')});el('create').addEventListener('click',()=>safe(async()=>{if(!state.approved)throw Error('Approve design first');if(state.draftId)throw Error('Existing draft ID present. Do not create duplicate.');if(!confirm('Create ONE unpublished Gumroad draft?'))return;const d=await api({action:'gumroad_draft',name:state.design.title,description:state.design.description,price:Math.round(Number(el('price').value)*100)});state.draftId=d.result.id;save();render();el('storeOut').textContent='Draft created: '+state.draftId+' (unpublished)'}));el('upload').addEventListener('click',()=>safe(async()=>{if(!state.approved||!state.draftId||!state.developer)throw Error('Need approved design, draft ID and checklist');if(state.uploaded)throw Error('Upload already recorded; inspect Gumroad before retrying');if(!confirm('Attach checklist to this unpublished draft?'))return;const d=await api({action:'gumroad_upload',productId:state.draftId,tsv:state.developer});state.uploaded=!!d.result.attached;save();el('storeOut').textContent=d.result.warning||'Upload response received';say(state.uploaded?'File attached; Gumroad Content page still needs verification.':'Attachment unconfirmed.')}));
-el('mission').addEventListener('change',()=>{if(state.mission===el('mission').value)return;if(!confirm('Changing mission clears saved research and design. Continue?')){render();return}state={...initial,mission:el('mission').value,draftId:state.draftId,uploaded:state.uploaded};save();render()});el('backup').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:'7.1',savedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='money-hq-v7-1-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});el('clear').addEventListener('click',()=>{if(!confirm('Clear saved reports and design?'))return;state={...initial,draftId:state.draftId,uploaded:state.uploaded};save();render()});render();
-</script></body></html>
+"use strict";
+
+const WORKER_URL =
+  "https://money-hq-brain.m7rw7y7sfz.workers.dev";
+
+const $ = id => document.getElementById(id);
+
+let busy = false;
+
+let company = {
+  projects: [],
+  tasks: [],
+  activity: [],
+  approvals: []
+};
+
+function status(message) {
+  $("systemStatus").textContent = message;
+}
+
+function setBusy(value) {
+  busy = value;
+
+  for (const id of [
+    "sendCEO",
+    "companyBriefing",
+    "createProject",
+    "createTask",
+    "runAgent",
+    "refresh",
+    "checkGumroad"
+  ]) {
+    $(id).disabled = value;
+  }
+
+  status(
+    value
+      ? "● PROCESSING REQUEST"
+      : "● SYSTEM READY"
+  );
+}
+
+async function api(payload) {
+  const password = $("password").value;
+
+  if (!password) {
+    throw new Error(
+      "Enter your Money HQ password."
+    );
+  }
+
+  const response = await fetch(WORKER_URL, {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+      "X-Money-HQ-Password": password
+    },
+
+    body: JSON.stringify(payload)
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(
+      "Backend returned unreadable JSON."
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data.error || "Request failed."
+    );
+  }
+
+  return data.result ?? data;
+}
+
+async function runSafely(task) {
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+    await task();
+  } catch (error) {
+    status("❌ " + error.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+// ----------------------------------
+// CEO CHAT
+// ----------------------------------
+
+function addMessage(role, text) {
+  const message = document.createElement("div");
+
+  message.className =
+    "message " + role;
+
+  message.textContent =
+    (role === "ceo" ? "🧠 CEO: " : "👤 Nate: ") +
+    text;
+
+  $("chat").appendChild(message);
+
+  $("chat").scrollTop =
+    $("chat").scrollHeight;
+}
+
+async function sendCEO(message) {
+  if (!message.trim()) return;
+
+  await runSafely(async () => {
+    addMessage("user", message);
+
+    $("ceoInput").value = "";
+
+    const data = await api({
+      action: "ceo_chat",
+      message
+    });
+
+    addMessage("ceo", data.reply);
+
+    await refreshCompany();
+  });
+}
+
+$("sendCEO").addEventListener(
+  "click",
+  () => {
+    sendCEO($("ceoInput").value);
+  }
+);
+
+$("companyBriefing").addEventListener(
+  "click",
+  () => {
+    sendCEO(
+      "CEO, give me a briefing based on our " +
+      "actual company records. What is completed, " +
+      "planned, blocked, and awaiting approval?"
+    );
+  }
+);
+
+// ----------------------------------
+// COMPANY DATA
+// ----------------------------------
+
+async function refreshCompany() {
+  const data = await api({
+    action: "company_snapshot"
+  });
+
+  company = data;
+
+  renderProjects();
+  renderTasks();
+  renderApprovals();
+  renderActivity();
+
+  $("activeCount").textContent =
+    company.tasks.filter(
+      task =>
+        task.status === "planned" ||
+        task.status === "in_progress"
+    ).length;
+
+  $("approvalCount").textContent =
+    company.approvals.filter(
+      approval =>
+        approval.status === "pending"
+    ).length;
+}
+
+$("refresh").addEventListener(
+  "click",
+  () => runSafely(refreshCompany)
+);
+
+// ----------------------------------
+// PROJECTS
+// ----------------------------------
+
+function renderProjects() {
+  const container = $("projectsList");
+
+  container.replaceChildren();
+
+  if (!company.projects.length) {
+    container.textContent = "No projects yet.";
+    return;
+  }
+
+  for (const project of company.projects) {
+    const card = document.createElement("div");
+
+    card.className = "task";
+
+    const title = document.createElement("div");
+
+    title.className = "task-title";
+    title.textContent = project.name;
+
+    const description =
+      document.createElement("p");
+
+    description.className = "muted";
+    description.textContent =
+      project.description;
+
+    const badge = document.createElement("span");
+
+    badge.className = "badge";
+    badge.textContent = project.status;
+
+    card.append(
+      title,
+      description,
+      badge
+    );
+
+    container.appendChild(card);
+  }
+}
+
+$("createProject").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const name = $("projectName").value.trim();
+
+    const description =
+      $("projectDescription").value.trim();
+
+    if (!name) {
+      throw new Error("Enter a project name.");
+    }
+
+    await api({
+      action: "create_project",
+      name,
+      description
+    });
+
+    $("projectName").value = "";
+    $("projectDescription").value = "";
+
+    await refreshCompany();
+  })
+);
+
+// ----------------------------------
+// TASK BOARD
+// ----------------------------------
+
+function renderTasks() {
+  const container = $("taskList");
+
+  container.replaceChildren();
+
+  if (!company.tasks.length) {
+    container.textContent = "No tasks yet.";
+    return;
+  }
+
+  for (const task of company.tasks) {
+    const card = document.createElement("div");
+
+    card.className = "task";
+
+    const title = document.createElement("div");
+
+    title.className = "task-title";
+    title.textContent = task.title;
+
+    const description =
+      document.createElement("p");
+
+    description.className = "muted";
+    description.textContent =
+      task.description;
+
+    const meta = document.createElement("div");
+
+    meta.className = "task-meta";
+    meta.textContent =
+      task.department + " | " + task.status;
+
+    const select = document.createElement("select");
+
+    for (const optionValue of [
+      "planned",
+      "in_progress",
+      "completed",
+      "blocked",
+      "awaiting_approval"
+    ]) {
+      const option =
+        document.createElement("option");
+
+      option.value = optionValue;
+
+      option.textContent =
+        optionValue.replaceAll("_", " ");
+
+      select.appendChild(option);
+    }
+
+    select.value = task.status;
+
+    const updateButton =
+      document.createElement("button");
+
+    updateButton.className = "secondary";
+    updateButton.textContent = "Update Status";
+
+    updateButton.addEventListener(
+      "click",
+      () => runSafely(async () => {
+        await api({
+          action: "update_task",
+          id: task.id,
+          status: select.value
+        });
+
+        await refreshCompany();
+      })
+    );
+
+    card.append(
+      title,
+      description,
+      meta,
+      select,
+      updateButton
+    );
+
+    container.appendChild(card);
+  }
+}
+
+$("createTask").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const title = $("taskTitle").value.trim();
+
+    const description =
+      $("taskDescription").value.trim();
+
+    if (!title) {
+      throw new Error("Enter a task title.");
+    }
+
+    await api({
+      action: "create_task",
+      title,
+      description,
+      department: $("department").value
+    });
+
+    $("taskTitle").value = "";
+    $("taskDescription").value = "";
+
+    await refreshCompany();
+  })
+);
+
+// ----------------------------------
+// APPROVALS
+// ----------------------------------
+
+function renderApprovals() {
+  const container = $("approvalsList");
+
+  container.replaceChildren();
+
+  if (!company.approvals.length) {
+    container.textContent =
+      "No approval requests.";
+    return;
+  }
+
+  for (const approval of company.approvals) {
+    const card = document.createElement("div");
+
+    card.className = "task";
+
+    const title = document.createElement("div");
+
+    title.className = "task-title";
+    title.textContent = approval.title;
+
+    const description =
+      document.createElement("p");
+
+    description.className = "muted";
+    description.textContent =
+      approval.description;
+
+    const badge = document.createElement("span");
+
+    badge.className = "badge";
+    badge.textContent = approval.status;
+
+    card.append(
+      title,
+      description,
+      badge
+    );
+
+    if (approval.status === "pending") {
+      const approve =
+        document.createElement("button");
+
+      approve.className = "approve";
+      approve.textContent = "Approve";
+
+      const reject =
+        document.createElement("button");
+
+      reject.className = "danger";
+      reject.textContent = "Reject";
+
+      approve.addEventListener(
+        "click",
+        () => decide(approval.id, "approved")
+      );
+
+      reject.addEventListener(
+        "click",
+        () => decide(approval.id, "rejected")
+      );
+
+      card.append(approve, reject);
+    }
+
+    container.appendChild(card);
+  }
+}
+
+async function decide(id, decision) {
+  await runSafely(async () => {
+    if (!confirm(
+      "Record decision: " + decision + "?"
+    )) return;
+
+    const result = await api({
+      action: "decide_approval",
+      id,
+      decision
+    });
+
+    await refreshCompany();
+
+    alert(result.message);
+  });
+}
+
+// ----------------------------------
+// SPECIALIST AGENTS
+// ----------------------------------
+
+$("runAgent").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const role = $("agentRole").value;
+
+    const mission =
+      $("agentMission").value.trim();
+
+    if (!mission) {
+      throw new Error(
+        "Enter an agent assignment."
+      );
+    }
+
+    $("agentOutput").textContent =
+      "Running " + role + "...";
+
+    const data = await api({
+      action: "agent",
+      role,
+      mission,
+      context: ""
+    });
+
+    $("agentOutput").textContent =
+      data.report;
+
+    await refreshCompany();
+  })
+);
+
+// ----------------------------------
+// ACTIVITY
+// ----------------------------------
+
+function renderActivity() {
+  const container = $("activityList");
+
+  container.replaceChildren();
+
+  if (!company.activity.length) {
+    container.textContent =
+      "No company activity yet.";
+    return;
+  }
+
+  for (const event of company.activity) {
+    const item = document.createElement("div");
+
+    item.className = "activity";
+
+    const date = new Date(
+      event.created_at
+    ).toLocaleString();
+
+    item.textContent =
+      date + "\n" + event.message;
+
+    container.appendChild(item);
+  }
+}
+
+// ----------------------------------
+// CONNECTIONS
+// ----------------------------------
+
+$("checkBackend").addEventListener(
+  "click",
+  async () => {
+    try {
+      const response = await fetch(
+        WORKER_URL,
+        { cache: "no-store" }
+      );
+
+      const data = await response.json();
+
+      $("connectionStatus").textContent =
+        "✅ Backend online | Version " +
+        data.version;
+
+    } catch (error) {
+      $("connectionStatus").textContent =
+        "❌ " + error.message;
+    }
+  }
+);
+
+$("checkGumroad").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const data = await api({
+      action: "gumroad_test"
+    });
+
+    $("gumroadStatus").textContent =
+      "✅ Gumroad connected.\n" +
+      "Products returned: " +
+      data.productCount;
+  })
+);
+
+// ----------------------------------
+// INITIAL STATE
+// ----------------------------------
+
+$("connectionStatus").textContent =
+  "Enter password and refresh company data.";
+
+</script>
+
+</body>
+</html>
