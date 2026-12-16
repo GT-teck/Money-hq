@@ -5,7 +5,7 @@
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
 
-<title>Money HQ V6.0</title>
+<title>Money HQ V6.1</title>
 
 <style>
 * {
@@ -27,7 +27,7 @@ main {
 
 header {
   text-align: center;
-  padding: 22px 0;
+  padding: 20px 0;
 }
 
 h1 {
@@ -62,10 +62,8 @@ h2 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(140px,1fr)
-  );
+  grid-template-columns:
+    repeat(auto-fit,minmax(140px,1fr));
   gap: 12px;
 }
 
@@ -127,6 +125,7 @@ textarea:focus-visible {
 
 .status {
   color: #70f5c3;
+  line-height: 1.5;
 }
 
 .output {
@@ -169,6 +168,7 @@ footer {
   <p class="muted">
     Nate's AI Business Command Center
   </p>
+
   <p id="systemStatus" class="status">
     ● SYSTEM READY
   </p>
@@ -211,14 +211,43 @@ Money HQ Access Password
 🌐 Check Backend Status
 </button>
 
-<p id="backendStatus" class="status"
-aria-live="polite">
+<p id="backendStatus" class="status">
 Not checked.
 </p>
 
 <p class="muted">
 Your Gemini API key stays in Cloudflare.
-Your password is not saved by this website.
+Your password is not saved.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>⚡ Gemini Quota Manager</h2>
+
+<p id="quotaStatus" class="status">
+Checking saved quota status...
+</p>
+
+<p class="muted">
+Hydrogen will be skipped temporarily when
+Money HQ detects a daily quota error.
+
+Flash-Lite will be used when available.
+</p>
+
+<button
+  id="clearQuota"
+  class="secondary"
+  type="button"
+>
+🔄 Clear Saved Cooldown
+</button>
+
+<p class="warning">
+Clearing the cooldown does not reset
+Google's actual API quota.
 </p>
 
 </section>
@@ -232,8 +261,9 @@ Your password is not saved by this website.
 <p>💻 Product Developer</p>
 
 <p class="muted">
-Three connected AI roles.
-Each runs only when requested.
+Reports are saved locally on this iPhone
+so you can reuse them without spending
+additional API requests.
 </p>
 
 </section>
@@ -243,10 +273,10 @@ Each runs only when requested.
 <h2>🎯 Business Mission</h2>
 
 <label for="mission">
-What should your AI workforce build?
+What should your workforce build?
 </label>
 
-<textarea id="mission">Research and evaluate a $19 digital Airbnb turnover cleaning product. Starting capital is $0. Target $100 per week in profit. Build an iPhone-friendly Airbnb Turnover Cleaning Checklist that can be tested with potential customers.</textarea>
+<textarea id="mission">Research and evaluate a $19 digital Airbnb turnover cleaning product. Starting capital is $0. Target $100 per week in profit. Build an iPhone-friendly Airbnb Turnover Cleaning Checklist.</textarea>
 
 <button id="hunter" type="button">
 🔎 Run Opportunity Hunter
@@ -269,7 +299,7 @@ What should your AI workforce build?
   class="danger"
   type="button"
 >
-🛑 Stop Current Workflow
+🛑 Stop Current Request
 </button>
 
 <p id="progress" class="status"
@@ -281,35 +311,34 @@ Waiting for instructions.
 
 <section class="card">
 
-<h2>🔎 Opportunity Hunter Report</h2>
+<h2>🔎 Opportunity Hunter</h2>
 
 <div id="hunterOutput" class="output">
-No report yet.
+No saved report.
 </div>
 
 </section>
 
 <section class="card">
 
-<h2>📊 Market Analyst Report</h2>
+<h2>📊 Market Analyst</h2>
 
 <div id="analystOutput" class="output">
-No report yet.
+No saved report.
 </div>
 
 </section>
 
 <section class="card">
 
-<h2>💻 Product Developer Output</h2>
+<h2>💻 Product Developer</h2>
 
 <div id="developerOutput" class="output">
-No product created yet.
+No product created.
 </div>
 
 <p class="warning">
 Review the checklist before approving it.
-AI-generated instructions may contain mistakes.
 </p>
 
 <button
@@ -334,23 +363,52 @@ AI-generated instructions may contain mistakes.
 
 <section class="card">
 
-<h2>🛡️ Safety Controls</h2>
-
-<p>✅ No automatic spending</p>
-<p>✅ No payment account access</p>
-<p>✅ No automatic publishing</p>
-<p>✅ Product approval required</p>
-<p>✅ Manual workflow activation</p>
+<h2>💾 Saved Work</h2>
 
 <p class="muted">
-Approving a product only unlocks its download.
+Reports and product drafts are stored
+locally in this browser.
+
+Clearing Safari website data may erase them.
+</p>
+
+<button
+  id="exportBackup"
+  class="secondary"
+  type="button"
+>
+💾 Export Backup
+</button>
+
+<button
+  id="clearReports"
+  class="danger"
+  type="button"
+>
+🗑️ Clear Saved Reports
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🛡️ Safety Controls</h2>
+
+<p>✅ No automatic purchases</p>
+<p>✅ No payment account access</p>
+<p>✅ No automatic publishing</p>
+<p>✅ Manual workflow activation</p>
+<p>✅ Product approval required</p>
+
+<p class="muted">
+Approval only unlocks a download.
 It does not publish or sell anything.
 </p>
 
 </section>
 
 <footer>
-MONEY HQ V6.0 • BUILT FOR NATE
+MONEY HQ V6.1 • BUILT FOR NATE
 </footer>
 
 </main>
@@ -361,19 +419,105 @@ MONEY HQ V6.0 • BUILT FOR NATE
 const WORKER =
   "https://money-hq-brain.m7rw7y7sfz.workers.dev";
 
+const STORAGE_KEY = "money_hq_v61";
+
 const $ = id => document.getElementById(id);
+
+const defaultMission =
+  $("mission").value;
+
+function initialState() {
+  return {
+    mission: defaultMission,
+    hunter: "",
+    analyst: "",
+    developer: "",
+    approved: false,
+    hydrogenQuotaUntil: 0
+  };
+}
+
+let state;
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(STORAGE_KEY)
+  );
+
+  state = saved &&
+    typeof saved === "object"
+      ? { ...initialState(), ...saved }
+      : initialState();
+
+} catch {
+  state = initialState();
+}
 
 let controller = null;
 let busy = false;
 
-let hunterReport = "";
-let analystReport = "";
-let developerReport = "";
-
-let approved = false;
+function save() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(state)
+    );
+  } catch {
+    status(
+      "Storage unavailable. Export a backup."
+    );
+  }
+}
 
 function status(message) {
   $("progress").textContent = message;
+}
+
+function quotaActive() {
+  return (
+    Number(state.hydrogenQuotaUntil) >
+    Date.now()
+  );
+}
+
+function updateQuotaUI() {
+  if (quotaActive()) {
+    $("quotaStatus").textContent =
+      "⚠️ Hydrogen daily quota exhausted.\n" +
+      "Using Flash-Lite until approximately " +
+      new Date(
+        state.hydrogenQuotaUntil
+      ).toLocaleString();
+
+  } else {
+    state.hydrogenQuotaUntil = 0;
+
+    $("quotaStatus").textContent =
+      "✅ No active Hydrogen cooldown saved.";
+  }
+}
+
+function render() {
+  $("mission").value = state.mission;
+
+  $("hunterOutput").textContent =
+    state.hunter || "No saved report.";
+
+  $("analystOutput").textContent =
+    state.analyst || "No saved report.";
+
+  $("developerOutput").textContent =
+    state.developer || "No product created.";
+
+  $("approve").disabled =
+    !state.developer || busy;
+
+  $("download").disabled =
+    !state.developer ||
+    !state.approved ||
+    busy;
+
+  updateQuotaUI();
 }
 
 function setBusy(value) {
@@ -390,23 +534,13 @@ function setBusy(value) {
 
   $("systemStatus").textContent =
     value ? "● AI WORKING" : "● SYSTEM READY";
-}
 
-function resetApproval() {
-  approved = false;
-  $("approve").disabled = true;
-  $("download").disabled = true;
-}
-
-function clearProduct() {
-  developerReport = "";
-  $("developerOutput").textContent =
-    "No current product draft.";
-  resetApproval();
+  render();
 }
 
 async function checkBackend() {
-  $("backendStatus").textContent = "Checking...";
+  $("backendStatus").textContent =
+    "Checking...";
 
   try {
     const response = await fetch(WORKER, {
@@ -429,9 +563,20 @@ async function checkBackend() {
   }
 }
 
+function updateQuotaFromResponse(data) {
+  const until = Number(
+    data.hydrogenQuotaUntil || 0
+  );
+
+  if (until > Date.now()) {
+    state.hydrogenQuotaUntil = until;
+    save();
+    updateQuotaUI();
+  }
+}
+
 async function callAgent(role, context) {
   const password = $("password").value;
-  const mission = $("mission").value.trim();
 
   if (!password) {
     throw new Error(
@@ -439,7 +584,7 @@ async function callAgent(role, context) {
     );
   }
 
-  if (!mission) {
+  if (!state.mission.trim()) {
     throw new Error(
       "Enter a business mission."
     );
@@ -458,32 +603,78 @@ async function callAgent(role, context) {
 
     body: JSON.stringify({
       role,
-      mission,
-      context
+      mission: state.mission,
+      context,
+      skipHydrogen: quotaActive()
     })
   });
 
   const data = await response.json();
 
-  if (!response.ok) {
-    const details = [
-      data.error || "Request failed",
-      data.reason || "",
-      data.explanation || "",
-      "Gemini status: " +
-        (data.geminiStatus || "unknown")
-    ];
+  updateQuotaFromResponse(data);
 
+  if (!response.ok) {
     throw new Error(
-      details.filter(Boolean).join("\n")
+      [
+        data.error || "Request failed",
+        data.reason || "",
+        data.explanation || "",
+        "Gemini status: " +
+          (data.geminiStatus || "unknown")
+      ].filter(Boolean).join("\n")
     );
   }
 
   if (!data.report) {
-    throw new Error("Agent returned no report.");
+    throw new Error(
+      "Agent returned no report."
+    );
   }
 
   return data.report;
+}
+
+async function executeRole(role) {
+  status("🤖 Running " + role + "...");
+
+  let context = "";
+
+  if (role === "analyst") {
+    context = state.hunter;
+  }
+
+  if (role === "developer") {
+    context =
+      "Opportunity Hunter:\n" +
+      state.hunter +
+      "\n\nMarket Analyst:\n" +
+      state.analyst;
+  }
+
+  const report = await callAgent(
+    role,
+    context
+  );
+
+  state[role] = report;
+
+  if (role === "hunter") {
+    state.analyst = "";
+    state.developer = "";
+    state.approved = false;
+  }
+
+  if (role === "analyst") {
+    state.developer = "";
+    state.approved = false;
+  }
+
+  if (role === "developer") {
+    state.approved = false;
+  }
+
+  save();
+  render();
 }
 
 async function runRole(role) {
@@ -493,7 +684,10 @@ async function runRole(role) {
 
   try {
     await executeRole(role);
-    status("✅ " + role + " finished.");
+
+    status(
+      "✅ " + role + " finished and saved."
+    );
 
   } catch (error) {
     status(
@@ -508,76 +702,35 @@ async function runRole(role) {
   }
 }
 
-async function executeRole(role) {
-  status("🤖 Running " + role + "...");
-
-  let context = "";
-
-  if (role === "analyst") {
-    context = hunterReport;
-  }
-
-  if (role === "developer") {
-    context =
-      "Opportunity Hunter:\n" +
-      hunterReport +
-      "\n\nMarket Analyst:\n" +
-      analystReport;
-  }
-
-  const report = await callAgent(role, context);
-
-  if (role === "hunter") {
-    hunterReport = report;
-
-    // Older analysis and products no longer
-    // match the latest research.
-    analystReport = "";
-    $("analystOutput").textContent =
-      "Run Market Analyst for this research.";
-
-    clearProduct();
-
-    $("hunterOutput").textContent = report;
-  }
-
-  if (role === "analyst") {
-    analystReport = report;
-
-    clearProduct();
-
-    $("analystOutput").textContent = report;
-  }
-
-  if (role === "developer") {
-    developerReport = report;
-
-    resetApproval();
-
-    $("developerOutput").textContent = report;
-    $("approve").disabled = false;
-  }
-}
-
 async function runWorkflow() {
   if (busy) return;
 
   setBusy(true);
 
   try {
-    await executeRole("hunter");
-    await executeRole("analyst");
-    await executeRole("developer");
+    // Reuse completed reports.
+    if (!state.hunter) {
+      await executeRole("hunter");
+    }
+
+    if (!state.analyst) {
+      await executeRole("analyst");
+    }
+
+    if (!state.developer) {
+      await executeRole("developer");
+    }
 
     status(
-      "✅ Workflow finished! Review your product."
+      "✅ Workflow finished. " +
+      "Saved work was reused."
     );
 
   } catch (error) {
     status(
       error.name === "AbortError"
         ? "🛑 Workflow stopped."
-        : "❌ Workflow stopped: " + error.message
+        : "❌ " + error.message
     );
 
   } finally {
@@ -589,19 +742,20 @@ async function runWorkflow() {
 function csvEscape(value) {
   let text = String(value).trim();
 
-  // Prevent spreadsheet formula execution.
   if (/^[=+\-@\t\r]/.test(text)) {
     text = "'" + text;
   }
 
-  return '"' + text.replace(/"/g, '""') + '"';
+  return '"' +
+    text.replace(/"/g, '""') +
+    '"';
 }
 
 function buildCSV(tsv) {
   const rows = tsv.trim().split(/\r?\n/);
 
-  const parsed = rows.map(row =>
-    row.split("\t")
+  const parsed = rows.map(
+    row => row.split("\t")
   );
 
   if (
@@ -609,10 +763,15 @@ function buildCSV(tsv) {
     parsed.length > 31 ||
     parsed[0].join("|") !==
       "Area|Task|Priority|Notes" ||
-    parsed.some(row => row.length !== 4)
+    parsed.some(row => row.length !== 4) ||
+    parsed.slice(1).some(row =>
+      !["High", "Medium", "Low"].includes(
+        row[2].trim()
+      )
+    )
   ) {
     throw new Error(
-      "Checklist format is invalid. Regenerate it."
+      "Checklist format is invalid."
     );
   }
 
@@ -622,19 +781,27 @@ function buildCSV(tsv) {
 }
 
 function downloadProduct() {
-  if (!approved || !developerReport) return;
+  if (
+    !state.approved ||
+    !state.developer
+  ) return;
 
   try {
-    const csv = buildCSV(developerReport);
+    const csv = buildCSV(
+      state.developer
+    );
 
     const blob = new Blob(
       ["\uFEFF" + csv],
-      { type: "text/csv;charset=utf-8" }
+      {
+        type: "text/csv;charset=utf-8"
+      }
     );
 
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
+
     link.href = url;
     link.download =
       "airbnb-turnover-checklist.csv";
@@ -647,12 +814,46 @@ function downloadProduct() {
       URL.revokeObjectURL(url);
     }, 1000);
 
-    status("📦 Checklist download started.");
+    status("📦 Download started.");
 
   } catch (error) {
     status("❌ " + error.message);
   }
 }
+
+function exportBackup() {
+  const backup = {
+    version: "6.1",
+    exportedAt: new Date().toISOString(),
+    ...state
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "money-hq-backup.json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
+  status("💾 Backup downloaded.");
+}
+
+// ----------------------------------
+// BUTTON EVENTS
+// ----------------------------------
 
 $("checkBackend").addEventListener(
   "click",
@@ -684,7 +885,7 @@ $("stop").addEventListener(
   () => {
     if (controller) {
       controller.abort();
-      status("Stopping current request...");
+      status("Stopping request...");
     } else {
       status("No active request.");
     }
@@ -694,13 +895,14 @@ $("stop").addEventListener(
 $("approve").addEventListener(
   "click",
   () => {
-    if (!developerReport || busy) return;
+    if (!state.developer || busy) return;
 
-    approved = true;
-    $("download").disabled = false;
+    state.approved = true;
+    save();
+    render();
 
     status(
-      "✅ Draft approved for download only."
+      "✅ Product approved for download only."
     );
   }
 );
@@ -710,21 +912,70 @@ $("download").addEventListener(
   downloadProduct
 );
 
+$("clearQuota").addEventListener(
+  "click",
+  () => {
+    state.hydrogenQuotaUntil = 0;
+    save();
+    render();
+
+    status(
+      "Saved cooldown cleared. " +
+      "Google's actual quota is unchanged."
+    );
+  }
+);
+
+$("exportBackup").addEventListener(
+  "click",
+  exportBackup
+);
+
+$("clearReports").addEventListener(
+  "click",
+  () => {
+    if (!confirm(
+      "Delete saved reports and product drafts?"
+    )) return;
+
+    state.hunter = "";
+    state.analyst = "";
+    state.developer = "";
+    state.approved = false;
+
+    save();
+    render();
+
+    status("Saved reports cleared.");
+  }
+);
+
 $("mission").addEventListener(
   "input",
   () => {
-    hunterReport = "";
-    analystReport = "";
+    const newMission = $("mission").value;
 
-    $("hunterOutput").textContent =
-      "Mission changed. Run research again.";
+    if (newMission === state.mission) return;
 
-    $("analystOutput").textContent =
-      "Waiting for new research.";
+    state.mission = newMission;
 
-    clearProduct();
+    // Previous reports may no longer match
+    // the new mission.
+    state.hunter = "";
+    state.analyst = "";
+    state.developer = "";
+    state.approved = false;
+
+    save();
+    render();
+
+    status(
+      "Mission changed. Previous reports cleared."
+    );
   }
 );
+
+render();
 </script>
 
 </body>
