@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
 
-<title>Money HQ V6.1</title>
+<title>Money HQ V7.0</title>
 
 <style>
 * {
@@ -15,9 +16,9 @@ content="width=device-width,initial-scale=1">
 body {
   margin: 0;
   padding: 16px;
-  font-family: system-ui, -apple-system, sans-serif;
   background: #0b1020;
   color: #f1f5ff;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 main {
@@ -35,11 +36,6 @@ h1 {
   margin: 0;
 }
 
-h2 {
-  font-size: 19px;
-  margin-top: 0;
-}
-
 .card {
   background: #192238;
   border: 1px solid #34425f;
@@ -48,23 +44,26 @@ h2 {
   margin-bottom: 15px;
 }
 
+h2 {
+  margin-top: 0;
+  font-size: 19px;
+}
+
 .muted {
   color: #aebbd4;
   font-size: 14px;
   line-height: 1.5;
 }
 
-.stat {
-  font-size: 27px;
+.status {
   color: #70f5c3;
-  font-weight: bold;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit,minmax(140px,1fr));
-  gap: 12px;
+.warning {
+  color: #ffd18a;
+  font-size: 14px;
 }
 
 label {
@@ -103,17 +102,16 @@ button.secondary {
   background: #354563;
 }
 
-button.danger {
-  background: #ae3453;
-}
-
 button.approve {
   background: #13845f;
 }
 
+button.danger {
+  background: #ae3453;
+}
+
 button:disabled {
   opacity: 0.45;
-  cursor: not-allowed;
 }
 
 button:focus-visible,
@@ -121,11 +119,6 @@ input:focus-visible,
 textarea:focus-visible {
   outline: 3px solid #70f5c3;
   outline-offset: 2px;
-}
-
-.status {
-  color: #70f5c3;
-  line-height: 1.5;
 }
 
 .output {
@@ -136,25 +129,16 @@ textarea:focus-visible {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.6;
-  max-height: 450px;
+  max-height: 400px;
   overflow-y: auto;
   font-size: 14px;
 }
 
-.warning {
-  color: #ffd18a;
-  font-size: 14px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
 footer {
   text-align: center;
+  padding: 20px;
   color: #aebbd4;
   font-size: 12px;
-  padding: 20px;
 }
 </style>
 </head>
@@ -168,29 +152,23 @@ footer {
   <p class="muted">
     Nate's AI Business Command Center
   </p>
-
   <p id="systemStatus" class="status">
     ● SYSTEM READY
   </p>
 </header>
 
-<div class="grid">
-
 <section class="card">
-  <p class="muted">Starting Budget</p>
-  <div class="stat">$0</div>
+  <h2>💰 Business Goals</h2>
+  <p>Starting budget: <strong>$0</strong></p>
+  <p>Weekly profit target: <strong>$100</strong></p>
+  <p class="muted">
+    No automatic spending or public publishing.
+  </p>
 </section>
 
 <section class="card">
-  <p class="muted">Weekly Profit Goal</p>
-  <div class="stat">$100</div>
-</section>
 
-</div>
-
-<section class="card">
-
-<h2>🔐 AI Connection</h2>
+<h2>🔐 Connections</h2>
 
 <label for="password">
 Money HQ Access Password
@@ -208,46 +186,21 @@ Money HQ Access Password
   class="secondary"
   type="button"
 >
-🌐 Check Backend Status
+🌐 Check Money HQ Brain
 </button>
 
-<p id="backendStatus" class="status">
-Not checked.
-</p>
-
-<p class="muted">
-Your Gemini API key stays in Cloudflare.
-Your password is not saved.
-</p>
-
-</section>
-
-<section class="card">
-
-<h2>⚡ Gemini Quota Manager</h2>
-
-<p id="quotaStatus" class="status">
-Checking saved quota status...
-</p>
-
-<p class="muted">
-Hydrogen will be skipped temporarily when
-Money HQ detects a daily quota error.
-
-Flash-Lite will be used when available.
-</p>
-
 <button
-  id="clearQuota"
+  id="checkGumroad"
   class="secondary"
   type="button"
 >
-🔄 Clear Saved Cooldown
+🏪 Check Gumroad Connection
 </button>
 
-<p class="warning">
-Clearing the cooldown does not reset
-Google's actual API quota.
+<p id="connectionStatus"
+class="status"
+aria-live="polite">
+Connections not checked.
 </p>
 
 </section>
@@ -259,11 +212,11 @@ Google's actual API quota.
 <p>🔎 Opportunity Hunter</p>
 <p>📊 Market Analyst</p>
 <p>💻 Product Developer</p>
+<p>🏪 Store Manager</p>
 
 <p class="muted">
-Reports are saved locally on this iPhone
-so you can reuse them without spending
-additional API requests.
+Store Manager currently supports connection
+testing, unpublished drafts, and file uploads.
 </p>
 
 </section>
@@ -272,11 +225,9 @@ additional API requests.
 
 <h2>🎯 Business Mission</h2>
 
-<label for="mission">
-What should your workforce build?
-</label>
+<label for="mission">Agent mission</label>
 
-<textarea id="mission">Research and evaluate a $19 digital Airbnb turnover cleaning product. Starting capital is $0. Target $100 per week in profit. Build an iPhone-friendly Airbnb Turnover Cleaning Checklist.</textarea>
+<textarea id="mission">Research, evaluate, and develop a digital Airbnb turnover cleaning product. Starting budget is $0. Weekly profit goal is $100. Prioritize iPhone-friendly digital products and minimal customer interaction.</textarea>
 
 <button id="hunter" type="button">
 🔎 Run Opportunity Hunter
@@ -302,7 +253,8 @@ What should your workforce build?
 🛑 Stop Current Request
 </button>
 
-<p id="progress" class="status"
+<p id="progress"
+class="status"
 aria-live="polite">
 Waiting for instructions.
 </p>
@@ -314,7 +266,7 @@ Waiting for instructions.
 <h2>🔎 Opportunity Hunter</h2>
 
 <div id="hunterOutput" class="output">
-No saved report.
+No report yet.
 </div>
 
 </section>
@@ -324,7 +276,7 @@ No saved report.
 <h2>📊 Market Analyst</h2>
 
 <div id="analystOutput" class="output">
-No saved report.
+No report yet.
 </div>
 
 </section>
@@ -334,30 +286,81 @@ No saved report.
 <h2>💻 Product Developer</h2>
 
 <div id="developerOutput" class="output">
-No product created.
+No product draft yet.
 </div>
 
-<p class="warning">
-Review the checklist before approving it.
-</p>
-
 <button
-  id="approve"
+  id="approveProduct"
   class="approve"
   type="button"
-  disabled
 >
 ✅ Approve Product Draft
 </button>
 
+<p class="warning">
+Approval is for preparing an unpublished
+store listing only.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>🏪 Gumroad Store Manager</h2>
+
+<label for="productName">
+Product name
+</label>
+
+<input
+  id="productName"
+  value="Airbnb Turnover Cleaning Checklist"
+  maxlength="120"
+>
+
+<label for="productDescription">
+Product description
+</label>
+
+<textarea id="productDescription">An editable digital checklist for Airbnb and short-term rental cleaning turnovers. Includes room-by-room cleaning tasks, priorities, and notes. Designed for Excel and Google Sheets.</textarea>
+
+<label for="productPrice">
+Price in USD
+</label>
+
+<input
+  id="productPrice"
+  type="number"
+  min="0"
+  max="100"
+  step="0.01"
+  value="15.00"
+>
+
 <button
-  id="download"
+  id="createDraft"
+  type="button"
+>
+📝 Create Unpublished Gumroad Draft
+</button>
+
+<button
+  id="uploadProduct"
   class="secondary"
   type="button"
-  disabled
 >
-📦 Download Checklist CSV
+📦 Upload Checklist to Draft
 </button>
+
+<p id="storeStatus"
+class="status"
+aria-live="polite">
+No Gumroad draft created.
+</p>
+
+<p class="warning">
+Public publishing is disabled in V7.0.
+</p>
 
 </section>
 
@@ -366,10 +369,8 @@ Review the checklist before approving it.
 <h2>💾 Saved Work</h2>
 
 <p class="muted">
-Reports and product drafts are stored
-locally in this browser.
-
-Clearing Safari website data may erase them.
+Reports and draft IDs are saved locally
+in this browser. Your password is not saved.
 </p>
 
 <button
@@ -380,14 +381,6 @@ Clearing Safari website data may erase them.
 💾 Export Backup
 </button>
 
-<button
-  id="clearReports"
-  class="danger"
-  type="button"
->
-🗑️ Clear Saved Reports
-</button>
-
 </section>
 
 <section class="card">
@@ -396,19 +389,19 @@ Clearing Safari website data may erase them.
 
 <p>✅ No automatic purchases</p>
 <p>✅ No payment account access</p>
-<p>✅ No automatic publishing</p>
+<p>✅ No public publishing</p>
+<p>✅ Owner approval before draft creation</p>
 <p>✅ Manual workflow activation</p>
-<p>✅ Product approval required</p>
 
 <p class="muted">
-Approval only unlocks a download.
-It does not publish or sell anything.
+This is a testing version. It does not
+automatically attract customers or earn revenue.
 </p>
 
 </section>
 
 <footer>
-MONEY HQ V6.1 • BUILT FOR NATE
+MONEY HQ V7.0 • BUILT FOR NATE
 </footer>
 
 </main>
@@ -419,21 +412,20 @@ MONEY HQ V6.1 • BUILT FOR NATE
 const WORKER =
   "https://money-hq-brain.m7rw7y7sfz.workers.dev";
 
-const STORAGE_KEY = "money_hq_v61";
+const STORAGE_KEY = "money_hq_v70";
 
 const $ = id => document.getElementById(id);
 
-const defaultMission =
-  $("mission").value;
-
-function initialState() {
+function defaultState() {
   return {
-    mission: defaultMission,
+    mission: $("mission").value,
     hunter: "",
     analyst: "",
     developer: "",
     approved: false,
-    hydrogenQuotaUntil: 0
+    productId: "",
+    productName: "",
+    uploaded: false
   };
 }
 
@@ -446,11 +438,11 @@ try {
 
   state = saved &&
     typeof saved === "object"
-      ? { ...initialState(), ...saved }
-      : initialState();
+      ? { ...defaultState(), ...saved }
+      : defaultState();
 
 } catch {
-  state = initialState();
+  state = defaultState();
 }
 
 let controller = null;
@@ -463,9 +455,7 @@ function save() {
       JSON.stringify(state)
     );
   } catch {
-    status(
-      "Storage unavailable. Export a backup."
-    );
+    status("Local storage unavailable.");
   }
 }
 
@@ -473,51 +463,29 @@ function status(message) {
   $("progress").textContent = message;
 }
 
-function quotaActive() {
-  return (
-    Number(state.hydrogenQuotaUntil) >
-    Date.now()
-  );
-}
-
-function updateQuotaUI() {
-  if (quotaActive()) {
-    $("quotaStatus").textContent =
-      "⚠️ Hydrogen daily quota exhausted.\n" +
-      "Using Flash-Lite until approximately " +
-      new Date(
-        state.hydrogenQuotaUntil
-      ).toLocaleString();
-
-  } else {
-    state.hydrogenQuotaUntil = 0;
-
-    $("quotaStatus").textContent =
-      "✅ No active Hydrogen cooldown saved.";
-  }
+function storeStatus(message) {
+  $("storeStatus").textContent = message;
 }
 
 function render() {
   $("mission").value = state.mission;
 
   $("hunterOutput").textContent =
-    state.hunter || "No saved report.";
+    state.hunter || "No report yet.";
 
   $("analystOutput").textContent =
-    state.analyst || "No saved report.";
+    state.analyst || "No report yet.";
 
   $("developerOutput").textContent =
-    state.developer || "No product created.";
+    state.developer || "No product draft yet.";
 
-  $("approve").disabled =
-    !state.developer || busy;
-
-  $("download").disabled =
-    !state.developer ||
-    !state.approved ||
-    busy;
-
-  updateQuotaUI();
+  if (state.productId) {
+    storeStatus(
+      "Draft ID: " + state.productId +
+      "\nFile uploaded: " +
+      (state.uploaded ? "Yes" : "No")
+    );
+  }
 }
 
 function setBusy(value) {
@@ -527,55 +495,18 @@ function setBusy(value) {
     "hunter",
     "analyst",
     "developer",
-    "runAll"
+    "runAll",
+    "createDraft",
+    "uploadProduct"
   ]) {
     $(id).disabled = value;
   }
 
   $("systemStatus").textContent =
-    value ? "● AI WORKING" : "● SYSTEM READY";
-
-  render();
+    value ? "● WORKING" : "● SYSTEM READY";
 }
 
-async function checkBackend() {
-  $("backendStatus").textContent =
-    "Checking...";
-
-  try {
-    const response = await fetch(WORKER, {
-      cache: "no-store"
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error("Backend error");
-    }
-
-    $("backendStatus").textContent =
-      "✅ Online • Version " +
-      (data.version || "unknown");
-
-  } catch (error) {
-    $("backendStatus").textContent =
-      "❌ " + error.message;
-  }
-}
-
-function updateQuotaFromResponse(data) {
-  const until = Number(
-    data.hydrogenQuotaUntil || 0
-  );
-
-  if (until > Date.now()) {
-    state.hydrogenQuotaUntil = until;
-    save();
-    updateQuotaUI();
-  }
-}
-
-async function callAgent(role, context) {
+async function api(payload) {
   const password = $("password").value;
 
   if (!password) {
@@ -584,58 +515,102 @@ async function callAgent(role, context) {
     );
   }
 
-  if (!state.mission.trim()) {
-    throw new Error(
-      "Enter a business mission."
-    );
-  }
-
   controller = new AbortController();
 
   const response = await fetch(WORKER, {
     method: "POST",
     signal: controller.signal,
-
     headers: {
       "Content-Type": "application/json",
       "X-Money-HQ-Password": password
     },
-
-    body: JSON.stringify({
-      role,
-      mission: state.mission,
-      context,
-      skipHydrogen: quotaActive()
-    })
+    body: JSON.stringify(payload)
   });
 
-  const data = await response.json();
+  let data;
 
-  updateQuotaFromResponse(data);
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(
+      "Backend returned unreadable JSON."
+    );
+  }
 
   if (!response.ok) {
     throw new Error(
       [
         data.error || "Request failed",
         data.reason || "",
-        data.explanation || "",
-        "Gemini status: " +
-          (data.geminiStatus || "unknown")
+        data.explanation || ""
       ].filter(Boolean).join("\n")
     );
   }
 
-  if (!data.report) {
-    throw new Error(
-      "Agent returned no report."
-    );
-  }
+  return data;
+}
 
-  return data.report;
+async function runSafely(task) {
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+    await task();
+  } catch (error) {
+    const message =
+      error.name === "AbortError"
+        ? "Request stopped."
+        : error.message;
+
+    status("❌ " + message);
+  } finally {
+    controller = null;
+    setBusy(false);
+  }
+}
+
+async function checkBackend() {
+  $("connectionStatus").textContent =
+    "Checking backend...";
+
+  try {
+    const response = await fetch(WORKER, {
+      cache: "no-store"
+    });
+
+    const data = await response.json();
+
+    $("connectionStatus").textContent =
+      "✅ Money HQ Brain V" +
+      data.version;
+
+  } catch (error) {
+    $("connectionStatus").textContent =
+      "❌ " + error.message;
+  }
+}
+
+async function checkGumroad() {
+  await runSafely(async () => {
+    status("Checking Gumroad...");
+
+    const data = await api({
+      action: "gumroad_test"
+    });
+
+    $("connectionStatus").textContent =
+      "✅ Gumroad authenticated.\n" +
+      "Products returned: " +
+      data.result.productCount +
+      "\nWrite access not yet verified.";
+
+    status("Gumroad connection test finished.");
+  });
 }
 
 async function executeRole(role) {
-  status("🤖 Running " + role + "...");
+  status("Running " + role + "...");
 
   let context = "";
 
@@ -645,70 +620,48 @@ async function executeRole(role) {
 
   if (role === "developer") {
     context =
-      "Opportunity Hunter:\n" +
+      "Hunter:\n" +
       state.hunter +
-      "\n\nMarket Analyst:\n" +
+      "\n\nAnalyst:\n" +
       state.analyst;
   }
 
-  const report = await callAgent(
+  const data = await api({
+    action: "agent",
     role,
+    mission: state.mission,
     context
-  );
+  });
 
-  state[role] = report;
+  state[role] = data.report;
 
   if (role === "hunter") {
     state.analyst = "";
     state.developer = "";
-    state.approved = false;
   }
 
   if (role === "analyst") {
     state.developer = "";
-    state.approved = false;
   }
 
   if (role === "developer") {
     state.approved = false;
+    state.productId = "";
+    state.uploaded = false;
   }
 
   save();
   render();
+
+  status("✅ " + role + " finished.");
 }
 
-async function runRole(role) {
-  if (busy) return;
-
-  setBusy(true);
-
-  try {
-    await executeRole(role);
-
-    status(
-      "✅ " + role + " finished and saved."
-    );
-
-  } catch (error) {
-    status(
-      error.name === "AbortError"
-        ? "🛑 Request stopped."
-        : "❌ " + error.message
-    );
-
-  } finally {
-    controller = null;
-    setBusy(false);
-  }
+function runRole(role) {
+  return runSafely(() => executeRole(role));
 }
 
 async function runWorkflow() {
-  if (busy) return;
-
-  setBusy(true);
-
-  try {
-    // Reuse completed reports.
+  await runSafely(async () => {
     if (!state.hunter) {
       await executeRole("hunter");
     }
@@ -721,122 +674,133 @@ async function runWorkflow() {
       await executeRole("developer");
     }
 
+    status("✅ AI workflow completed.");
+  });
+}
+
+async function createDraft() {
+  await runSafely(async () => {
+    if (!state.approved) {
+      throw new Error(
+        "Approve the product draft first."
+      );
+    }
+
+    if (!state.developer) {
+      throw new Error(
+        "Generate a checklist before creating a listing."
+      );
+    }
+
+    if (state.productId) {
+      throw new Error(
+        "A draft already exists. Do not create duplicates."
+      );
+    }
+
+    const price = Number(
+      $("productPrice").value
+    );
+
+    if (
+      !Number.isFinite(price) ||
+      price < 0 ||
+      price > 100
+    ) {
+      throw new Error("Enter a valid price.");
+    }
+
+    status("Creating unpublished Gumroad draft...");
+
+    const data = await api({
+      action: "gumroad_draft",
+      name: $("productName").value,
+      description:
+        $("productDescription").value,
+      price: Math.round(price * 100)
+    });
+
+    if (data.result.published) {
+      throw new Error(
+        "Unexpected published state. Check Gumroad."
+      );
+    }
+
+    state.productId = data.result.id;
+    state.productName = data.result.name;
+    state.uploaded = false;
+
+    save();
+    render();
+
+    status("✅ Unpublished draft created.");
+  });
+}
+
+async function uploadProduct() {
+  await runSafely(async () => {
+    if (!state.approved) {
+      throw new Error(
+        "Approve the product draft first."
+      );
+    }
+
+    if (!state.productId) {
+      throw new Error(
+        "Create a Gumroad draft first."
+      );
+    }
+
+    if (!state.developer) {
+      throw new Error(
+        "No checklist is available."
+      );
+    }
+
+    if (state.uploaded) {
+      throw new Error(
+        "This draft already has an uploaded file."
+      );
+    }
+
+    status("Uploading checklist to Gumroad...");
+
+    const data = await api({
+      action: "gumroad_upload",
+      productId: state.productId,
+      tsv: state.developer
+    });
+
+    if (!data.result.attached) {
+      throw new Error(
+        "Gumroad did not confirm the attachment."
+      );
+    }
+
+    state.uploaded = true;
+
+    save();
+    render();
+
     status(
-      "✅ Workflow finished. " +
-      "Saved work was reused."
+      "✅ Checklist attached to unpublished draft."
     );
-
-  } catch (error) {
-    status(
-      error.name === "AbortError"
-        ? "🛑 Workflow stopped."
-        : "❌ " + error.message
-    );
-
-  } finally {
-    controller = null;
-    setBusy(false);
-  }
-}
-
-function csvEscape(value) {
-  let text = String(value).trim();
-
-  if (/^[=+\-@\t\r]/.test(text)) {
-    text = "'" + text;
-  }
-
-  return '"' +
-    text.replace(/"/g, '""') +
-    '"';
-}
-
-function buildCSV(tsv) {
-  const rows = tsv.trim().split(/\r?\n/);
-
-  const parsed = rows.map(
-    row => row.split("\t")
-  );
-
-  if (
-    parsed.length < 21 ||
-    parsed.length > 31 ||
-    parsed[0].join("|") !==
-      "Area|Task|Priority|Notes" ||
-    parsed.some(row => row.length !== 4) ||
-    parsed.slice(1).some(row =>
-      !["High", "Medium", "Low"].includes(
-        row[2].trim()
-      )
-    )
-  ) {
-    throw new Error(
-      "Checklist format is invalid."
-    );
-  }
-
-  return parsed.map(row =>
-    row.map(csvEscape).join(",")
-  ).join("\r\n");
-}
-
-function downloadProduct() {
-  if (
-    !state.approved ||
-    !state.developer
-  ) return;
-
-  try {
-    const csv = buildCSV(
-      state.developer
-    );
-
-    const blob = new Blob(
-      ["\uFEFF" + csv],
-      {
-        type: "text/csv;charset=utf-8"
-      }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download =
-      "airbnb-turnover-checklist.csv";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 1000);
-
-    status("📦 Download started.");
-
-  } catch (error) {
-    status("❌ " + error.message);
-  }
+  });
 }
 
 function exportBackup() {
-  const backup = {
-    version: "6.1",
-    exportedAt: new Date().toISOString(),
-    ...state
-  };
-
   const blob = new Blob(
-    [JSON.stringify(backup, null, 2)],
+    [JSON.stringify({
+      version: "7.0",
+      exportedAt: new Date().toISOString(),
+      ...state
+    }, null, 2)],
     { type: "application/json" }
   );
 
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
-
   link.href = url;
   link.download = "money-hq-backup.json";
 
@@ -848,7 +812,7 @@ function exportBackup() {
     URL.revokeObjectURL(url);
   }, 1000);
 
-  status("💾 Backup downloaded.");
+  status("Backup downloaded.");
 }
 
 // ----------------------------------
@@ -858,6 +822,11 @@ function exportBackup() {
 $("checkBackend").addEventListener(
   "click",
   checkBackend
+);
+
+$("checkGumroad").addEventListener(
+  "click",
+  checkGumroad
 );
 
 $("hunter").addEventListener(
@@ -885,45 +854,37 @@ $("stop").addEventListener(
   () => {
     if (controller) {
       controller.abort();
-      status("Stopping request...");
     } else {
       status("No active request.");
     }
   }
 );
 
-$("approve").addEventListener(
+$("approveProduct").addEventListener(
   "click",
   () => {
-    if (!state.developer || busy) return;
+    if (!state.developer) {
+      status("Generate a product first.");
+      return;
+    }
 
     state.approved = true;
     save();
-    render();
 
     status(
-      "✅ Product approved for download only."
+      "✅ Product approved for unpublished draft preparation."
     );
   }
 );
 
-$("download").addEventListener(
+$("createDraft").addEventListener(
   "click",
-  downloadProduct
+  createDraft
 );
 
-$("clearQuota").addEventListener(
+$("uploadProduct").addEventListener(
   "click",
-  () => {
-    state.hydrogenQuotaUntil = 0;
-    save();
-    render();
-
-    status(
-      "Saved cooldown cleared. " +
-      "Google's actual quota is unchanged."
-    );
-  }
+  uploadProduct
 );
 
 $("exportBackup").addEventListener(
@@ -931,36 +892,15 @@ $("exportBackup").addEventListener(
   exportBackup
 );
 
-$("clearReports").addEventListener(
-  "click",
-  () => {
-    if (!confirm(
-      "Delete saved reports and product drafts?"
-    )) return;
-
-    state.hunter = "";
-    state.analyst = "";
-    state.developer = "";
-    state.approved = false;
-
-    save();
-    render();
-
-    status("Saved reports cleared.");
-  }
-);
-
 $("mission").addEventListener(
-  "input",
+  "change",
   () => {
-    const newMission = $("mission").value;
+    const newMission =
+      $("mission").value.trim();
 
     if (newMission === state.mission) return;
 
     state.mission = newMission;
-
-    // Previous reports may no longer match
-    // the new mission.
     state.hunter = "";
     state.analyst = "";
     state.developer = "";
@@ -970,7 +910,7 @@ $("mission").addEventListener(
     render();
 
     status(
-      "Mission changed. Previous reports cleared."
+      "Mission changed. Previous AI reports cleared."
     );
   }
 );
