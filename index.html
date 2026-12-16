@@ -301,72 +301,55 @@ small {
 <script>
 "use strict";
 
+const WORKER_URL =
+  "https://money-hq-brain.m7rw7y7sfz.workers.dev";
+
 const $ = id => document.getElementById(id);
 
-let controller = null;
+let activeRequest = null;
 let latestReport = "";
-let lastHunterReport = "";
+let hunterReport = "";
 
-const roles = {
-  hunter: `
-You are Opportunity Hunter, Agent #1 of Money HQ.
+// Create a private password input.
+// The password is not saved in browser storage.
+const passwordLabel = document.createElement("label");
+passwordLabel.textContent = "Money HQ Access Password";
 
-Your owner is Nate.
+const passwordInput = document.createElement("input");
+passwordInput.type = "password";
+passwordInput.id = "hqPassword";
+passwordInput.placeholder = "Enter your private access password";
+passwordInput.autocomplete = "off";
 
-Constraints:
-- $0 starting capital.
-- Target: $100 per week in profit.
-- Primarily uses an iPhone.
-- Minimal customer interaction.
-- No paid advertising.
-- No spending authorization.
+const mission = $("mission");
 
-Your job:
-1. Identify three realistic business opportunities.
-2. Describe the customers and their problems.
-3. Suggest a zero-cost MVP for each.
-4. Explain how to test actual demand.
-5. Identify risks and competition.
-6. Recommend one opportunity.
+mission.parentNode.insertBefore(
+  passwordLabel,
+  mission
+);
 
-Separate facts from assumptions.
-Do not invent market research.
-Do not promise earnings.
-Do not claim to have searched the web.
-`,
+mission.parentNode.insertBefore(
+  passwordInput,
+  mission
+);
 
-  analyst: `
-You are Market Analyst, Agent #2 of Money HQ.
+// Disable the old API-key field.
+// Gemini credentials now stay in Cloudflare.
+const oldKey = $("apiKey");
 
-Your job is to critically evaluate the
-business opportunity provided.
+if (oldKey) {
+  oldKey.value = "";
+  oldKey.disabled = true;
+  oldKey.placeholder = "Stored securely in Cloudflare";
+}
 
-Constraints:
-- $0 starting capital.
-- $100 per week profit goal.
-- iPhone-first workflow.
-- Minimal customer interaction.
-- No paid advertising.
+const oldModel = $("model");
 
-Evaluate:
-1. Potential customer demand.
-2. Competition.
-3. Pricing and realistic fee assumptions.
-4. Difficulty of building the product.
-5. How customers could discover it.
-6. Biggest reasons it could fail.
-7. Free validation experiments.
-8. Whether the owner should proceed.
+if (oldModel) {
+  oldModel.disabled = true;
+}
 
-Give a final decision:
-GO, MODIFY, or NO-GO.
-
-Do not invent market statistics.
-Do not claim to have searched the web.
-`
-};
-
-function setStatus(message) {
+function status(message) {
   $("requestStatus").textContent = message;
 }
 
@@ -378,142 +361,90 @@ function setBusy(busy) {
     busy ? "● WORKING" : "● READY";
 }
 
-function getKey() {
-  return $("apiKey").value.trim();
-}
-
 async function runAgent(role) {
-  if (controller) {
-    setStatus("A request is already running.");
+  if (activeRequest) {
+    status("An agent is already working.");
     return;
   }
 
-  const key = getKey();
-  const model = $("model").value.trim();
-  const mission = $("mission").value.trim();
+  const password = passwordInput.value;
+  const missionText = $("mission").value.trim();
 
-  if (!key) {
-    setStatus("Please enter your Gemini API key.");
+  if (!password) {
+    status("Enter your Money HQ access password.");
     return;
   }
 
-  if (!model || !/^[a-zA-Z0-9._-]+$/.test(model)) {
-    setStatus("Enter a valid Gemini model name.");
+  if (!missionText) {
+    status("Enter an agent mission.");
     return;
   }
 
-  if (!mission) {
-    setStatus("Enter a business mission.");
-    return;
-  }
+  activeRequest = new AbortController();
 
-  controller = new AbortController();
   setBusy(true);
+  status("Connecting to Money HQ Brain...");
 
-  const isAnalyst = role === "analyst";
-
-  const context = isAnalyst
-    ? (
-        lastHunterReport
-          ? "\nPrevious Opportunity Hunter report:\n" +
-            lastHunterReport
-          : "\nNo Hunter report yet. Evaluate the mission directly."
-      )
-    : "";
-
-  const prompt =
-    roles[role] +
-    "\nCurrent mission:\n" +
-    mission +
-    context;
-
-  $("results").textContent = "Working on report...";
-
-  setStatus(
-    isAnalyst
-      ? "Market Analyst is evaluating..."
-      : "Opportunity Hunter is researching ideas..."
-  );
+  $("results").textContent =
+    "Waiting for Gemini's response...";
 
   try {
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" +
-        encodeURIComponent(model) +
-        ":generateContent",
-      {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": key
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                { text: prompt }
-              ]
-            }
-          ],
-          generationConfig: {
-            maxOutputTokens: 2500
-          }
-        })
-      }
-    );
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      signal: activeRequest.signal,
+
+      headers: {
+        "Content-Type": "application/json",
+        "X-Money-HQ-Password": password
+      },
+
+      body: JSON.stringify({
+        role: role,
+        mission: missionText,
+        context:
+          role === "analyst"
+            ? hunterReport
+            : ""
+      })
+    });
 
     const data = await response.json();
 
     if (!response.ok) {
       throw new Error(
-        data.error?.message ||
-        "Gemini returned error " + response.status
+        data.error || "Connection failed."
       );
     }
 
-    const report = (data.candidates || [])
-      .flatMap(candidate => candidate.content?.parts || [])
-      .map(part => part.text || "")
-      .join("\n")
-      .trim();
-
-    if (!report) {
-      throw new Error(
-        "No report was returned. Try another free-tier model."
-      );
+    if (!data.report) {
+      throw new Error("No report returned.");
     }
 
-    latestReport = report;
+    latestReport = data.report;
 
-    if (!isAnalyst) {
-      lastHunterReport = report;
+    if (role === "hunter") {
+      hunterReport = data.report;
     }
 
-    $("results").textContent = report;
+    $("results").textContent = latestReport;
 
-    setStatus(
-      isAnalyst
-        ? "Market Analyst finished."
-        : "Opportunity Hunter finished."
+    status(
+      role === "hunter"
+        ? "Opportunity Hunter finished!"
+        : "Market Analyst finished!"
     );
 
   } catch (error) {
     if (error.name === "AbortError") {
-      setStatus("Request stopped.");
-      $("results").textContent =
-        "The request was canceled.";
+      status("Request canceled.");
     } else {
-      setStatus("Connection failed.");
-
+      status("Connection error.");
       $("results").textContent =
-        error.message +
-        "\n\nIf the browser reports a network error, " +
-        "local HTML security restrictions may be blocking " +
-        "the request. This version may need a secure backend.";
+        error.message;
     }
 
   } finally {
-    controller = null;
+    activeRequest = null;
     setBusy(false);
   }
 }
@@ -528,35 +459,46 @@ $("analystButton").addEventListener(
   () => runAgent("analyst")
 );
 
-$("stopButton").addEventListener("click", () => {
-  if (controller) {
-    controller.abort();
-  } else {
-    setStatus("No active request to stop.");
+$("stopButton").addEventListener(
+  "click",
+  () => {
+    if (activeRequest) {
+      activeRequest.abort();
+    } else {
+      status("No active request.");
+    }
   }
-});
+);
 
-$("clearKey").addEventListener("click", () => {
-  $("apiKey").value = "";
-  setStatus("API key cleared.");
-});
+$("copyButton").addEventListener(
+  "click",
+  async () => {
+    if (!latestReport) {
+      status("No report to copy.");
+      return;
+    }
 
-$("copyButton").addEventListener("click", async () => {
-  if (!latestReport) {
-    setStatus("No report to copy yet.");
-    return;
+    try {
+      await navigator.clipboard.writeText(
+        latestReport
+      );
+
+      status("Report copied!");
+    } catch {
+      status("Select and copy the report manually.");
+    }
   }
+);
 
-  try {
-    await navigator.clipboard.writeText(latestReport);
-    setStatus("Report copied.");
-  } catch {
-    setStatus(
-      "Clipboard unavailable. Select and copy the report manually."
-    );
+$("clearKey").addEventListener(
+  "click",
+  () => {
+    passwordInput.value = "";
+    status("Access password cleared.");
   }
-});
+);
 </script>
+
 
 </body>
 </html>
