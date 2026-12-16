@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<title>Money HQ | AI Workforce</title>
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Money HQ V6.0</title>
 
 <style>
 * {
@@ -19,20 +20,19 @@ body {
   color: #f1f5ff;
 }
 
-.container {
-  max-width: 800px;
+main {
+  max-width: 850px;
   margin: auto;
 }
 
 header {
   text-align: center;
-  padding: 20px 0;
+  padding: 22px 0;
 }
 
 h1 {
   color: #70f5c3;
   margin: 0;
-  font-size: 30px;
 }
 
 h2 {
@@ -40,76 +40,65 @@ h2 {
   margin-top: 0;
 }
 
-p {
-  line-height: 1.5;
-}
-
-.subtitle {
-  color: #aab6d0;
-  font-size: 14px;
-}
-
 .card {
-  background: #182238;
-  border: 1px solid #33415e;
-  padding: 18px;
+  background: #192238;
+  border: 1px solid #34425f;
   border-radius: 16px;
+  padding: 18px;
   margin-bottom: 15px;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stats .card {
-  text-align: center;
+.muted {
+  color: #aebbd4;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .stat {
-  font-size: 28px;
-  font-weight: bold;
+  font-size: 27px;
   color: #70f5c3;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(140px,1fr)
+  );
+  gap: 12px;
 }
 
 label {
   display: block;
-  margin-top: 14px;
-  margin-bottom: 7px;
-  font-weight: 600;
+  margin: 12px 0 6px;
 }
 
 input, textarea {
   width: 100%;
   padding: 13px;
-  border-radius: 10px;
   border: 1px solid #53617d;
+  border-radius: 10px;
   background: #0b1426;
   color: white;
-  font-size: 16px;
+  font: inherit;
 }
 
 textarea {
-  min-height: 125px;
-  resize: vertical;
+  min-height: 110px;
 }
 
 button {
   width: 100%;
   padding: 14px;
-  margin-top: 12px;
+  margin-top: 10px;
   border: none;
   border-radius: 11px;
   background: #596dff;
   color: white;
-  font-size: 16px;
+  font: inherit;
   font-weight: bold;
   cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.5;
 }
 
 button.secondary {
@@ -120,74 +109,13 @@ button.danger {
   background: #ae3453;
 }
 
-.agent {
-  padding: 14px 0;
-  border-bottom: 1px solid #34425f;
+button.approve {
+  background: #13845f;
 }
 
-.agent:last-child {
-  border-bottom: none;
-}
-
-.agent-name {
-  font-weight: bold;
-}
-
-.agent-status {
-  font-size: 13px;
-  color: #aab6d0;
-  margin-top: 4px;
-}
-
-.status {
-  color: #70f5c3;
-  font-weight: 600;
-}
-
-.warning {
-  color: #ffd18a;
-  font-size: 13px;
-}
-
-.output {
-  background: #0a1324;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 15px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-  max-height: 550px;
-  overflow-y: auto;
-  font-size: 14px;
-}
-
-.diagnostics {
-  background: #251c30;
-  border: 1px solid #a66b83;
-  color: #ffe0e8;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 12px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-  font-size: 14px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-small {
-  color: #aab6d0;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #8290ac;
-  font-size: 12px;
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 button:focus-visible,
@@ -196,474 +124,605 @@ textarea:focus-visible {
   outline: 3px solid #70f5c3;
   outline-offset: 2px;
 }
+
+.status {
+  color: #70f5c3;
+}
+
+.output {
+  background: #0a1324;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  max-height: 450px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.warning {
+  color: #ffd18a;
+  font-size: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  color: #aebbd4;
+  font-size: 12px;
+  padding: 20px;
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<main>
 
 <header>
   <h1>💸 MONEY HQ</h1>
-  <p class="subtitle">
+  <p class="muted">
     Nate's AI Business Command Center
   </p>
-
-  <p class="status" id="systemStatus">
+  <p id="systemStatus" class="status">
     ● SYSTEM READY
   </p>
 </header>
 
-<div class="stats">
+<div class="grid">
 
-  <section class="card">
-    <p>Starting Budget</p>
-    <div class="stat">$0</div>
-  </section>
+<section class="card">
+  <p class="muted">Starting Budget</p>
+  <div class="stat">$0</div>
+</section>
 
-  <section class="card">
-    <p>Weekly Profit Goal</p>
-    <div class="stat">$100</div>
-  </section>
+<section class="card">
+  <p class="muted">Weekly Profit Goal</p>
+  <div class="stat">$100</div>
+</section>
 
 </div>
 
 <section class="card">
 
-  <h2>🔐 AI Connection</h2>
+<h2>🔐 AI Connection</h2>
 
-  <p>
-    Money HQ connects to Gemini through
-    your Cloudflare Worker.
-  </p>
+<label for="password">
+Money HQ Access Password
+</label>
 
-  <label for="password">
-    Money HQ Access Password
-  </label>
+<input
+  id="password"
+  type="password"
+  placeholder="Enter your private password"
+  autocomplete="off"
+>
 
-  <input
-    type="password"
-    id="password"
-    placeholder="Enter your NEW private password"
-    autocomplete="off"
-  >
+<button
+  id="checkBackend"
+  class="secondary"
+  type="button"
+>
+🌐 Check Backend Status
+</button>
 
-  <button
-    class="secondary"
-    id="testConnection"
-    type="button"
-  >
-    🌐 Check Backend Status
-  </button>
+<p id="backendStatus" class="status"
+aria-live="polite">
+Not checked.
+</p>
 
-  <p id="connectionStatus" class="status"
-     aria-live="polite">
-    Backend not checked.
-  </p>
-
-  <p class="warning">
-    Never share your password or Gemini API key.
-    Neither is saved by this website.
-  </p>
+<p class="muted">
+Your Gemini API key stays in Cloudflare.
+Your password is not saved by this website.
+</p>
 
 </section>
 
 <section class="card">
 
-  <h2>🤖 AI Workforce</h2>
+<h2>🤖 AI Workforce</h2>
 
-  <div class="agent">
-    <div class="agent-name">
-      🔎 Opportunity Hunter
-    </div>
-    <div class="agent-status">
-      Finds digital-product opportunities
-    </div>
-  </div>
+<p>🔎 Opportunity Hunter</p>
+<p>📊 Market Analyst</p>
+<p>💻 Product Developer</p>
 
-  <div class="agent">
-    <div class="agent-name">
-      📊 Market Analyst
-    </div>
-    <div class="agent-status">
-      Evaluates opportunities and risks
-    </div>
-  </div>
-
-  <div class="agent">
-    <div class="agent-name">
-      🧠 Strategy Manager
-    </div>
-    <div class="agent-status">
-      Not connected yet
-    </div>
-  </div>
-
-  <div class="agent">
-    <div class="agent-name">
-      💻 Developer
-    </div>
-    <div class="agent-status">
-      Not connected yet
-    </div>
-  </div>
-
-  <div class="agent">
-    <div class="agent-name">
-      🧪 Quality Tester
-    </div>
-    <div class="agent-status">
-      Not connected yet
-    </div>
-  </div>
-
-  <div class="agent">
-    <div class="agent-name">
-      📢 Marketing Agent
-    </div>
-    <div class="agent-status">
-      Not connected yet
-    </div>
-  </div>
+<p class="muted">
+Three connected AI roles.
+Each runs only when requested.
+</p>
 
 </section>
 
 <section class="card">
 
-  <h2>🎯 Agent Mission</h2>
+<h2>🎯 Business Mission</h2>
 
-  <label for="mission">
-    What should your agents work on?
-  </label>
+<label for="mission">
+What should your AI workforce build?
+</label>
 
-  <textarea id="mission">Evaluate a $19 Airbnb turnover cleaning kit business. Starting capital is $0. The goal is $100 per week in profit. Prioritize iPhone-friendly work, minimal customer interaction, and free ways to validate demand.</textarea>
+<textarea id="mission">Research and evaluate a $19 digital Airbnb turnover cleaning product. Starting capital is $0. Target $100 per week in profit. Build an iPhone-friendly Airbnb Turnover Cleaning Checklist that can be tested with potential customers.</textarea>
 
-  <button id="runHunter" type="button">
-    🔎 Run Opportunity Hunter
-  </button>
+<button id="hunter" type="button">
+🔎 Run Opportunity Hunter
+</button>
 
-  <button id="runAnalyst" type="button">
-    📊 Run Market Analyst
-  </button>
+<button id="analyst" type="button">
+📊 Run Market Analyst
+</button>
 
-  <button
-    class="danger"
-    id="stopAgent"
-    type="button"
-  >
-    🛑 Stop Current Request
-  </button>
+<button id="developer" type="button">
+💻 Run Product Developer
+</button>
 
-</section>
+<button id="runAll" type="button">
+🚀 Run Full AI Workflow
+</button>
 
-<section class="card">
+<button
+  id="stop"
+  class="danger"
+  type="button"
+>
+🛑 Stop Current Workflow
+</button>
 
-  <h2>📋 Agent Reports</h2>
-
-  <p id="agentStatus" class="status"
-     aria-live="polite">
-    Waiting for instructions.
-  </p>
-
-  <div class="output" id="output">
-    Your AI reports will appear here.
-  </div>
-
-  <div
-    class="diagnostics"
-    id="diagnostics"
-    hidden
-  ></div>
-
-  <button
-    class="secondary"
-    id="copyReport"
-    type="button"
-  >
-    📋 Copy Report
-  </button>
+<p id="progress" class="status"
+aria-live="polite">
+Waiting for instructions.
+</p>
 
 </section>
 
 <section class="card">
 
-  <h2>🛡️ Safety Rules</h2>
+<h2>🔎 Opportunity Hunter Report</h2>
 
-  <p>✅ No automatic purchases</p>
-  <p>✅ No payment account access</p>
-  <p>✅ No automatic publishing</p>
-  <p>✅ No unattended agent activity</p>
-  <p>✅ No billing required by this website</p>
+<div id="hunterOutput" class="output">
+No report yet.
+</div>
 
-  <small>
-    This is a manual AI workforce prototype.
-    It does not automatically generate income.
-    Keep your Gemini project on the free tier.
-  </small>
+</section>
+
+<section class="card">
+
+<h2>📊 Market Analyst Report</h2>
+
+<div id="analystOutput" class="output">
+No report yet.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>💻 Product Developer Output</h2>
+
+<div id="developerOutput" class="output">
+No product created yet.
+</div>
+
+<p class="warning">
+Review the checklist before approving it.
+AI-generated instructions may contain mistakes.
+</p>
+
+<button
+  id="approve"
+  class="approve"
+  type="button"
+  disabled
+>
+✅ Approve Product Draft
+</button>
+
+<button
+  id="download"
+  class="secondary"
+  type="button"
+  disabled
+>
+📦 Download Checklist CSV
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🛡️ Safety Controls</h2>
+
+<p>✅ No automatic spending</p>
+<p>✅ No payment account access</p>
+<p>✅ No automatic publishing</p>
+<p>✅ Product approval required</p>
+<p>✅ Manual workflow activation</p>
+
+<p class="muted">
+Approving a product only unlocks its download.
+It does not publish or sell anything.
+</p>
 
 </section>
 
 <footer>
-  MONEY HQ • VERSION 2.2
-  <br>
-  Built for Nate
+MONEY HQ V6.0 • BUILT FOR NATE
 </footer>
 
-</div>
+</main>
 
 <script>
 "use strict";
 
-const WORKER_URL =
+const WORKER =
   "https://money-hq-brain.m7rw7y7sfz.workers.dev";
 
 const $ = id => document.getElementById(id);
 
-let activeController = null;
-let latestReport = "";
+let controller = null;
+let busy = false;
+
 let hunterReport = "";
+let analystReport = "";
+let developerReport = "";
 
-function setStatus(message) {
-  $("agentStatus").textContent = message;
+let approved = false;
+
+function status(message) {
+  $("progress").textContent = message;
 }
 
-function setConnectionStatus(message) {
-  $("connectionStatus").textContent = message;
-}
+function setBusy(value) {
+  busy = value;
 
-function setBusy(busy) {
-  $("runHunter").disabled = busy;
-  $("runAnalyst").disabled = busy;
-
-  $("systemStatus").textContent = busy
-    ? "● AGENT WORKING"
-    : "● SYSTEM READY";
-}
-
-function showDiagnostics(data, httpStatus) {
-  const lines = [
-    "HTTP Status: " + httpStatus,
-    "Gemini Status: " +
-      (data.geminiStatus ?? "Not provided"),
-    "Reason: " +
-      (data.reason || "Not provided"),
-    "Explanation: " +
-      (data.explanation || "Not provided")
-  ];
-
-  if (data.details) {
-    lines.push("Additional details: " + data.details);
+  for (const id of [
+    "hunter",
+    "analyst",
+    "developer",
+    "runAll"
+  ]) {
+    $(id).disabled = value;
   }
 
-  $("diagnostics").textContent = lines.join("\n\n");
-  $("diagnostics").hidden = false;
+  $("systemStatus").textContent =
+    value ? "● AI WORKING" : "● SYSTEM READY";
 }
 
-function clearDiagnostics() {
-  $("diagnostics").textContent = "";
-  $("diagnostics").hidden = true;
+function resetApproval() {
+  approved = false;
+  $("approve").disabled = true;
+  $("download").disabled = true;
+}
+
+function clearProduct() {
+  developerReport = "";
+  $("developerOutput").textContent =
+    "No current product draft.";
+  resetApproval();
 }
 
 async function checkBackend() {
-  setConnectionStatus("Checking backend...");
+  $("backendStatus").textContent = "Checking...";
 
   try {
-    const response = await fetch(WORKER_URL, {
-      method: "GET",
+    const response = await fetch(WORKER, {
       cache: "no-store"
     });
 
     const data = await response.json();
 
-    if (response.ok && data.message) {
-      setConnectionStatus(
-        "✅ " + data.message +
-        (data.version
-          ? " Version: " + data.version
-          : "")
-      );
-    } else {
-      setConnectionStatus(
-        "⚠️ Unexpected backend response."
-      );
+    if (!response.ok) {
+      throw new Error("Backend error");
     }
 
+    $("backendStatus").textContent =
+      "✅ Online • Version " +
+      (data.version || "unknown");
+
   } catch (error) {
-    setConnectionStatus(
-      "❌ Backend check failed: " +
-      error.message
-    );
+    $("backendStatus").textContent =
+      "❌ " + error.message;
   }
 }
 
-async function runAgent(role) {
-  if (activeController) {
-    setStatus("An agent is already working.");
-    return;
-  }
-
+async function callAgent(role, context) {
   const password = $("password").value;
   const mission = $("mission").value.trim();
 
   if (!password) {
-    setStatus("Enter your access password.");
-    return;
+    throw new Error(
+      "Enter your Money HQ access password."
+    );
   }
 
   if (!mission) {
-    setStatus("Enter a mission first.");
-    return;
+    throw new Error(
+      "Enter a business mission."
+    );
   }
 
-  clearDiagnostics();
+  controller = new AbortController();
 
-  activeController = new AbortController();
+  const response = await fetch(WORKER, {
+    method: "POST",
+    signal: controller.signal,
+
+    headers: {
+      "Content-Type": "application/json",
+      "X-Money-HQ-Password": password
+    },
+
+    body: JSON.stringify({
+      role,
+      mission,
+      context
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    const details = [
+      data.error || "Request failed",
+      data.reason || "",
+      data.explanation || "",
+      "Gemini status: " +
+        (data.geminiStatus || "unknown")
+    ];
+
+    throw new Error(
+      details.filter(Boolean).join("\n")
+    );
+  }
+
+  if (!data.report) {
+    throw new Error("Agent returned no report.");
+  }
+
+  return data.report;
+}
+
+async function runRole(role) {
+  if (busy) return;
+
   setBusy(true);
 
-  setStatus(
-    role === "hunter"
-      ? "🔎 Opportunity Hunter is working..."
-      : "📊 Market Analyst is working..."
-  );
-
-  $("output").textContent =
-    "Contacting Money HQ Brain...";
-
   try {
-    const response = await fetch(WORKER_URL, {
-      method: "POST",
-
-      signal: activeController.signal,
-
-      headers: {
-        "Content-Type": "application/json",
-        "X-Money-HQ-Password": password
-      },
-
-      body: JSON.stringify({
-        role,
-        mission,
-        context:
-          role === "analyst"
-            ? hunterReport
-            : ""
-      })
-    });
-
-    let data;
-
-    try {
-      data = await response.json();
-    } catch {
-      throw new Error(
-        "Backend returned unreadable JSON."
-      );
-    }
-
-    if (!response.ok) {
-      showDiagnostics(data, response.status);
-
-      throw new Error(
-        data.error ||
-        "Backend request failed."
-      );
-    }
-
-    if (!data.report) {
-      throw new Error(
-        "Gemini returned no usable report."
-      );
-    }
-
-    latestReport = data.report;
-
-    if (role === "hunter") {
-      hunterReport = data.report;
-    }
-
-    $("output").textContent = latestReport;
-
-    setStatus(
-      role === "hunter"
-        ? "✅ Opportunity Hunter finished!"
-        : "✅ Market Analyst finished!"
-    );
+    await executeRole(role);
+    status("✅ " + role + " finished.");
 
   } catch (error) {
-    if (error.name === "AbortError") {
-      setStatus("🛑 Request canceled.");
-
-      $("output").textContent =
-        "The request was stopped.";
-
-    } else {
-      setStatus("❌ Connection error");
-
-      $("output").textContent =
-        "Error: " + error.message;
-
-      if ($("diagnostics").hidden) {
-        $("diagnostics").textContent =
-          "The request failed before detailed " +
-          "diagnostics were available.\n\n" +
-          "Browser message: " + error.message;
-
-        $("diagnostics").hidden = false;
-      }
-    }
+    status(
+      error.name === "AbortError"
+        ? "🛑 Request stopped."
+        : "❌ " + error.message
+    );
 
   } finally {
-    activeController = null;
+    controller = null;
     setBusy(false);
   }
 }
 
-$("testConnection").addEventListener(
+async function executeRole(role) {
+  status("🤖 Running " + role + "...");
+
+  let context = "";
+
+  if (role === "analyst") {
+    context = hunterReport;
+  }
+
+  if (role === "developer") {
+    context =
+      "Opportunity Hunter:\n" +
+      hunterReport +
+      "\n\nMarket Analyst:\n" +
+      analystReport;
+  }
+
+  const report = await callAgent(role, context);
+
+  if (role === "hunter") {
+    hunterReport = report;
+
+    // Older analysis and products no longer
+    // match the latest research.
+    analystReport = "";
+    $("analystOutput").textContent =
+      "Run Market Analyst for this research.";
+
+    clearProduct();
+
+    $("hunterOutput").textContent = report;
+  }
+
+  if (role === "analyst") {
+    analystReport = report;
+
+    clearProduct();
+
+    $("analystOutput").textContent = report;
+  }
+
+  if (role === "developer") {
+    developerReport = report;
+
+    resetApproval();
+
+    $("developerOutput").textContent = report;
+    $("approve").disabled = false;
+  }
+}
+
+async function runWorkflow() {
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+    await executeRole("hunter");
+    await executeRole("analyst");
+    await executeRole("developer");
+
+    status(
+      "✅ Workflow finished! Review your product."
+    );
+
+  } catch (error) {
+    status(
+      error.name === "AbortError"
+        ? "🛑 Workflow stopped."
+        : "❌ Workflow stopped: " + error.message
+    );
+
+  } finally {
+    controller = null;
+    setBusy(false);
+  }
+}
+
+function csvEscape(value) {
+  let text = String(value).trim();
+
+  // Prevent spreadsheet formula execution.
+  if (/^[=+\-@\t\r]/.test(text)) {
+    text = "'" + text;
+  }
+
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function buildCSV(tsv) {
+  const rows = tsv.trim().split(/\r?\n/);
+
+  const parsed = rows.map(row =>
+    row.split("\t")
+  );
+
+  if (
+    parsed.length < 21 ||
+    parsed.length > 31 ||
+    parsed[0].join("|") !==
+      "Area|Task|Priority|Notes" ||
+    parsed.some(row => row.length !== 4)
+  ) {
+    throw new Error(
+      "Checklist format is invalid. Regenerate it."
+    );
+  }
+
+  return parsed.map(row =>
+    row.map(csvEscape).join(",")
+  ).join("\r\n");
+}
+
+function downloadProduct() {
+  if (!approved || !developerReport) return;
+
+  try {
+    const csv = buildCSV(developerReport);
+
+    const blob = new Blob(
+      ["\uFEFF" + csv],
+      { type: "text/csv;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download =
+      "airbnb-turnover-checklist.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+    status("📦 Checklist download started.");
+
+  } catch (error) {
+    status("❌ " + error.message);
+  }
+}
+
+$("checkBackend").addEventListener(
   "click",
   checkBackend
 );
 
-$("runHunter").addEventListener(
+$("hunter").addEventListener(
   "click",
-  () => runAgent("hunter")
+  () => runRole("hunter")
 );
 
-$("runAnalyst").addEventListener(
+$("analyst").addEventListener(
   "click",
-  () => runAgent("analyst")
+  () => runRole("analyst")
 );
 
-$("stopAgent").addEventListener(
+$("developer").addEventListener(
+  "click",
+  () => runRole("developer")
+);
+
+$("runAll").addEventListener(
+  "click",
+  runWorkflow
+);
+
+$("stop").addEventListener(
   "click",
   () => {
-    if (activeController) {
-      activeController.abort();
+    if (controller) {
+      controller.abort();
+      status("Stopping current request...");
     } else {
-      setStatus("No active request.");
+      status("No active request.");
     }
   }
 );
 
-$("copyReport").addEventListener(
+$("approve").addEventListener(
   "click",
-  async () => {
-    if (!latestReport) {
-      setStatus("No report available.");
-      return;
-    }
+  () => {
+    if (!developerReport || busy) return;
 
-    try {
-      await navigator.clipboard.writeText(
-        latestReport
-      );
+    approved = true;
+    $("download").disabled = false;
 
-      setStatus("✅ Report copied!");
+    status(
+      "✅ Draft approved for download only."
+    );
+  }
+);
 
-    } catch {
-      setStatus(
-        "Copy unavailable. Select the report manually."
-      );
-    }
+$("download").addEventListener(
+  "click",
+  downloadProduct
+);
+
+$("mission").addEventListener(
+  "input",
+  () => {
+    hunterReport = "";
+    analystReport = "";
+
+    $("hunterOutput").textContent =
+      "Mission changed. Run research again.";
+
+    $("analystOutput").textContent =
+      "Waiting for new research.";
+
+    clearProduct();
   }
 );
 </script>
