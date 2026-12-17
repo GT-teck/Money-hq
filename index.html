@@ -7,7 +7,9 @@
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
 
-<title>Money HQ V8.1</title>
+<meta name="theme-color" content="#0b1020">
+
+<title>Money HQ V8.3</title>
 
 <style>
 * {
@@ -37,17 +39,17 @@ h1 {
   margin: 0;
 }
 
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
 .card {
   background: #192238;
   border: 1px solid #34425f;
   border-radius: 16px;
   padding: 18px;
   margin-bottom: 15px;
-}
-
-h2 {
-  font-size: 19px;
-  margin-top: 0;
 }
 
 .grid {
@@ -157,12 +159,12 @@ select:focus-visible {
 
 .message.user {
   background: #354563;
-  margin-left: 20px;
+  margin-left: 18px;
 }
 
 .message.ceo {
   background: #173e38;
-  margin-right: 20px;
+  margin-right: 18px;
 }
 
 .task {
@@ -239,13 +241,13 @@ footer {
 </section>
 
 <section class="card">
-  <p class="muted">Planned Tasks</p>
-  <div class="stat" id="plannedCount">0</div>
+  <p class="muted">Completed Tasks</p>
+  <div class="stat" id="completedCount">0</div>
 </section>
 
 <section class="card">
-  <p class="muted">Completed Tasks</p>
-  <div class="stat" id="completedCount">0</div>
+  <p class="muted">Pending Approvals</p>
+  <div class="stat" id="approvalCount">0</div>
 </section>
 
 </div>
@@ -285,7 +287,7 @@ Money HQ Access Password
 
 <p class="muted">
   Talk naturally to your CEO.
-  It reads company records before responding.
+  It reads company records and workflow status.
 </p>
 
 <div id="chat" class="chat" aria-live="polite">
@@ -293,11 +295,13 @@ Money HQ Access Password
 <div class="message ceo">
   🧠 CEO: Welcome back, Nate.
 
-  Our execution engine is ready.
+  Our execution engine is connected.
 
-  We can create assignments,
-  execute internal tasks, and
-  track actual results.
+  I can help review the company,
+  explain progress, and recommend work.
+
+  Use the Execution Center below
+  to authorize a new workflow.
 </div>
 
 </div>
@@ -308,11 +312,15 @@ Message your CEO
 
 <textarea
   id="ceoInput"
-  placeholder="CEO, what's our next priority?"
+  placeholder="CEO, what's happening with the company?"
 ></textarea>
 
 <button id="sendCEO">
   💬 Talk to CEO
+</button>
+
+<button id="briefing" class="secondary">
+  📊 Request Company Briefing
 </button>
 
 </section>
@@ -322,39 +330,40 @@ Message your CEO
 <h2>🚀 CEO Execution Center</h2>
 
 <p class="muted">
-  Give the CEO a business goal.
+  Give Money HQ a business goal.
 
-  It will create up to three internal
-  assignments and save them to D1.
+  One launch starts the internal
+  Research, Analysis, and Quality workflow.
 </p>
 
 <label for="companyGoal">
 Business Goal
 </label>
 
-<textarea id="companyGoal">Identify three legitimate zero-cost business opportunities Money HQ could realistically deliver, then evaluate which is strongest.</textarea>
+<textarea id="companyGoal">Research and evaluate realistic zero-cost business opportunities Money HQ could deliver. Compare website development, AI automation, and digital products. Recommend the strongest starting opportunity.</textarea>
 
-<button id="createPlan">
-  🧠 CEO: Create Assignments
+<button id="launchWorkflow" class="approve">
+  🚀 Authorize & Launch Workflow
 </button>
 
-<button id="runNext">
-  ▶️ Run Next Employee Task
+<button id="checkWorkflow" class="secondary">
+  🔄 Check Workflow Progress
 </button>
 
-<button id="runBatch" class="approve">
-  ⚡ Run Up to 3 Tasks
+<button id="stopWorkflow" class="danger">
+  🛑 Emergency Stop
 </button>
 
 <p class="warning">
-  Each task may consume Gemini API quota.
+  Each workflow can consume up to
+  three Gemini requests.
 
-  Batch execution stops after a failure.
-  No external actions are authorized.
+  No purchases, customer outreach,
+  or public publishing.
 </p>
 
-<div id="executionOutput" class="output">
-  No execution yet.
+<div id="workflowOutput" class="output">
+  No workflow status loaded.
 </div>
 
 </section>
@@ -373,6 +382,25 @@ Business Goal
 
 <h2>📁 Projects</h2>
 
+<label for="projectName">
+Project Name
+</label>
+
+<input
+  id="projectName"
+  placeholder="New business project"
+>
+
+<label for="projectDescription">
+Project Description
+</label>
+
+<textarea id="projectDescription"></textarea>
+
+<button id="createProject">
+  ➕ Create Project
+</button>
+
 <div id="projectsList">
   No projects loaded.
 </div>
@@ -384,14 +412,69 @@ Business Goal
 <h2>✅ Approval Center</h2>
 
 <p class="muted">
-  Approvals record your decision.
-  They do not automatically publish,
-  spend money, or contact customers.
+  Approval records your decision.
+  It does not automatically publish
+  or spend money.
 </p>
 
 <div id="approvalsList">
   No approvals loaded.
 </div>
+
+</section>
+
+<section class="card">
+
+<h2>🤖 Specialist Agents</h2>
+
+<label for="agentRole">
+Choose Employee
+</label>
+
+<select id="agentRole">
+  <option value="hunter">Opportunity Hunter</option>
+  <option value="analyst">Market Analyst</option>
+  <option value="developer">Product Developer</option>
+  <option value="designer">Product Designer</option>
+  <option value="tester">Quality Tester</option>
+</select>
+
+<label for="agentMission">
+Assignment
+</label>
+
+<textarea
+  id="agentMission"
+  placeholder="Describe the assignment."
+></textarea>
+
+<button id="runAgent">
+  🤖 Run Selected Agent
+</button>
+
+<div id="agentOutput" class="output">
+  No specialist report yet.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>🏪 Gumroad</h2>
+
+<button id="checkGumroad" class="secondary">
+  🏪 Check Store Connection
+</button>
+
+<p id="gumroadStatus" class="status">
+  Not checked.
+</p>
+
+<p class="warning">
+  Existing Gumroad products are preserved.
+
+  Public publishing is disabled.
+</p>
 
 </section>
 
@@ -409,26 +492,25 @@ Business Goal
 
 <h2>🛡️ Safety Controls</h2>
 
+<p>✅ One active Workflow</p>
+<p>✅ Maximum three AI departments per run</p>
 <p>✅ No automatic purchases</p>
-<p>✅ No automatic public publishing</p>
+<p>✅ No automatic publishing</p>
 <p>✅ No unauthorized customer outreach</p>
 <p>✅ D1 company memory</p>
-<p>✅ Recorded execution results</p>
-<p>✅ Conditional task claiming</p>
+<p>✅ Emergency stop</p>
 
 <p class="warning">
-  This is controlled internal execution.
-
-  Background scheduling and external
-  tool execution are not enabled.
+  Workflow approval requests are
+  review records, not publication commands.
 </p>
 
 </section>
 
 <footer>
-  MONEY HQ V8.1
+  MONEY HQ V8.3
   <br>
-  CEO Execution Engine
+  CEO Command Center
   <br>
   Built for Nate
 </footer>
@@ -461,17 +543,21 @@ function setBusy(value) {
 
   for (const id of [
     "sendCEO",
-    "createPlan",
-    "runNext",
-    "runBatch",
-    "refresh"
+    "briefing",
+    "launchWorkflow",
+    "checkWorkflow",
+    "stopWorkflow",
+    "refresh",
+    "createProject",
+    "runAgent",
+    "checkGumroad"
   ]) {
     $(id).disabled = value;
   }
 
   status(
     value
-      ? "● EMPLOYEES WORKING"
+      ? "● PROCESSING"
       : "● SYSTEM READY"
   );
 }
@@ -487,24 +573,14 @@ async function api(payload) {
 
   const response = await fetch(WORKER_URL, {
     method: "POST",
-
     headers: {
       "Content-Type": "application/json",
       "X-Money-HQ-Password": password
     },
-
     body: JSON.stringify(payload)
   });
 
-  let data;
-
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error(
-      "Backend returned unreadable JSON."
-    );
-  }
+  const data = await response.json();
 
   if (!response.ok) {
     throw new Error(
@@ -529,15 +605,10 @@ async function runSafely(task) {
   }
 }
 
-// ----------------------------------
-// CEO CHAT
-// ----------------------------------
-
 function addMessage(role, text) {
   const message = document.createElement("div");
 
-  message.className =
-    "message " + role;
+  message.className = "message " + role;
 
   message.textContent =
     (role === "ceo" ? "🧠 CEO: " : "👤 Nate: ") +
@@ -549,14 +620,10 @@ function addMessage(role, text) {
     $("chat").scrollHeight;
 }
 
-$("sendCEO").addEventListener(
-  "click",
-  () => runSafely(async () => {
-    const message =
-      $("ceoInput").value.trim();
+async function sendCEO(message) {
+  if (!message.trim()) return;
 
-    if (!message) return;
-
+  await runSafely(async () => {
     addMessage("user", message);
 
     $("ceoInput").value = "";
@@ -569,12 +636,22 @@ $("sendCEO").addEventListener(
     addMessage("ceo", result.reply);
 
     await refreshCompany();
-  })
+  });
+}
+
+$("sendCEO").addEventListener(
+  "click",
+  () => sendCEO($("ceoInput").value)
 );
 
-// ----------------------------------
-// COMPANY SNAPSHOT
-// ----------------------------------
+$("briefing").addEventListener(
+  "click",
+  () => sendCEO(
+    "CEO, give me a briefing based on actual " +
+    "company records and workflow progress. " +
+    "What is completed, blocked, or awaiting approval?"
+  )
+);
 
 async function refreshCompany() {
   company = await api({
@@ -586,14 +663,14 @@ async function refreshCompany() {
   renderApprovals();
   renderActivity();
 
-  $("plannedCount").textContent =
-    company.tasks.filter(
-      task => task.status === "planned"
-    ).length;
-
   $("completedCount").textContent =
     company.tasks.filter(
       task => task.status === "completed"
+    ).length;
+
+  $("approvalCount").textContent =
+    company.approvals.filter(
+      approval => approval.status === "pending"
     ).length;
 }
 
@@ -602,11 +679,26 @@ $("refresh").addEventListener(
   () => runSafely(refreshCompany)
 );
 
-// ----------------------------------
-// CEO PLANNING
-// ----------------------------------
+async function checkWorkflow() {
+  const result = await api({
+    action: "workflow_status"
+  });
 
-$("createPlan").addEventListener(
+  $("workflowOutput").textContent =
+    JSON.stringify(result, null, 2);
+
+  return result;
+}
+
+$("checkWorkflow").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    await checkWorkflow();
+    await refreshCompany();
+  })
+);
+
+$("launchWorkflow").addEventListener(
   "click",
   () => runSafely(async () => {
     const goal =
@@ -618,74 +710,40 @@ $("createPlan").addEventListener(
       );
     }
 
-    $("executionOutput").textContent =
-      "CEO is creating assignments...";
+    if (!confirm(
+      "Launch one internal AI workflow? " +
+      "This may use up to three Gemini requests."
+    )) return;
 
     const result = await api({
-      action: "ceo_plan",
+      action: "launch_workflow",
       goal
     });
 
-    $("executionOutput").textContent =
-      result.summary +
-      "\n\nTasks created: " +
-      result.tasksCreated +
-      "\nTasks executed: 0";
-
-    await refreshCompany();
-  })
-);
-
-// ----------------------------------
-// RUN NEXT TASK
-// ----------------------------------
-
-$("runNext").addEventListener(
-  "click",
-  () => runSafely(async () => {
-    $("executionOutput").textContent =
-      "Running next employee task...";
-
-    const result = await api({
-      action: "run_next_task"
-    });
-
-    $("executionOutput").textContent =
+    $("workflowOutput").textContent =
       JSON.stringify(result, null, 2);
 
     await refreshCompany();
   })
 );
 
-// ----------------------------------
-// RUN TASK BATCH
-// ----------------------------------
-
-$("runBatch").addEventListener(
+$("stopWorkflow").addEventListener(
   "click",
   () => runSafely(async () => {
     if (!confirm(
-      "Run up to three internal AI tasks? " +
-      "This will consume Gemini API requests."
+      "Request emergency stop for the active workflow?"
     )) return;
 
-    $("executionOutput").textContent =
-      "Executing employee assignments...";
-
     const result = await api({
-      action: "run_task_batch"
+      action: "stop_workflow"
     });
 
-    $("executionOutput").textContent =
+    $("workflowOutput").textContent =
       JSON.stringify(result, null, 2);
 
     await refreshCompany();
   })
 );
-
-// ----------------------------------
-// TASK BOARD
-// ----------------------------------
 
 function renderTasks() {
   const container = $("taskList");
@@ -699,75 +757,33 @@ function renderTasks() {
 
   for (const task of company.tasks) {
     const card = document.createElement("div");
-
     card.className = "task";
 
     const title = document.createElement("div");
-
     title.className = "task-title";
     title.textContent = task.title;
 
     const meta = document.createElement("div");
-
     meta.className = "task-meta";
-
     meta.textContent =
       task.department + " | " + task.status;
 
-    const description =
-      document.createElement("p");
-
+    const description = document.createElement("p");
     description.className = "muted";
-    description.textContent =
-      task.description;
+    description.textContent = task.description;
 
-    card.append(
-      title,
-      meta,
-      description
-    );
+    card.append(title, meta, description);
 
     if (task.result) {
-      const output =
-        document.createElement("div");
-
+      const output = document.createElement("div");
       output.className = "output";
       output.textContent = task.result;
-
       card.appendChild(output);
-    }
-
-    if (task.status === "planned") {
-      const button =
-        document.createElement("button");
-
-      button.textContent = "▶️ Execute Task";
-
-      button.addEventListener(
-        "click",
-        () => runSafely(async () => {
-          const result = await api({
-            action: "execute_task",
-            id: task.id
-          });
-
-          $("executionOutput").textContent =
-            JSON.stringify(result, null, 2);
-
-          await refreshCompany();
-        })
-      );
-
-      card.appendChild(button);
     }
 
     container.appendChild(card);
   }
 }
-
-// ----------------------------------
-// PROJECTS
-// ----------------------------------
 
 function renderProjects() {
   const container = $("projectsList");
@@ -781,30 +797,44 @@ function renderProjects() {
 
   for (const project of company.projects) {
     const card = document.createElement("div");
-
     card.className = "task";
 
     const title = document.createElement("div");
-
     title.className = "task-title";
     title.textContent = project.name;
 
-    const description =
-      document.createElement("p");
-
+    const description = document.createElement("p");
     description.className = "muted";
     description.textContent =
       project.description;
 
     card.append(title, description);
-
     container.appendChild(card);
   }
 }
 
-// ----------------------------------
-// APPROVALS
-// ----------------------------------
+$("createProject").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const name = $("projectName").value.trim();
+
+    if (!name) {
+      throw new Error("Enter a project name.");
+    }
+
+    await api({
+      action: "create_project",
+      name,
+      description:
+        $("projectDescription").value.trim()
+    });
+
+    $("projectName").value = "";
+    $("projectDescription").value = "";
+
+    await refreshCompany();
+  })
+);
 
 function renderApprovals() {
   const container = $("approvalsList");
@@ -819,41 +849,29 @@ function renderApprovals() {
 
   for (const approval of company.approvals) {
     const card = document.createElement("div");
-
     card.className = "task";
 
     const title = document.createElement("div");
-
     title.className = "task-title";
     title.textContent = approval.title;
 
-    const description =
-      document.createElement("p");
-
+    const description = document.createElement("p");
     description.className = "muted";
     description.textContent =
       approval.description;
 
-    const statusText =
-      document.createElement("p");
+    const meta = document.createElement("div");
+    meta.className = "task-meta";
+    meta.textContent = approval.status;
 
-    statusText.className = "task-meta";
-    statusText.textContent =
-      approval.status;
-
-    card.append(
-      title,
-      description,
-      statusText
-    );
+    card.append(title, description, meta);
 
     if (approval.status === "pending") {
       for (const decision of [
         "approved",
         "rejected"
       ]) {
-        const button =
-          document.createElement("button");
+        const button = document.createElement("button");
 
         button.className =
           decision === "approved"
@@ -868,6 +886,10 @@ function renderApprovals() {
         button.addEventListener(
           "click",
           () => runSafely(async () => {
+            if (!confirm(
+              "Record decision: " + decision + "?"
+            )) return;
+
             await api({
               action: "decide_approval",
               id: approval.id,
@@ -886,10 +908,6 @@ function renderApprovals() {
   }
 }
 
-// ----------------------------------
-// ACTIVITY
-// ----------------------------------
-
 function renderActivity() {
   const container = $("activityList");
 
@@ -903,13 +921,10 @@ function renderActivity() {
 
   for (const event of company.activity) {
     const item = document.createElement("div");
-
     item.className = "activity";
 
     item.textContent =
-      new Date(
-        event.created_at
-      ).toLocaleString() +
+      new Date(event.created_at).toLocaleString() +
       "\n" +
       event.message;
 
@@ -917,9 +932,48 @@ function renderActivity() {
   }
 }
 
-// ----------------------------------
-// BACKEND STATUS
-// ----------------------------------
+$("runAgent").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const mission =
+      $("agentMission").value.trim();
+
+    if (!mission) {
+      throw new Error(
+        "Enter an assignment."
+      );
+    }
+
+    $("agentOutput").textContent =
+      "Running specialist...";
+
+    const result = await api({
+      action: "agent",
+      role: $("agentRole").value,
+      mission,
+      context: ""
+    });
+
+    $("agentOutput").textContent =
+      result.report;
+
+    await refreshCompany();
+  })
+);
+
+$("checkGumroad").addEventListener(
+  "click",
+  () => runSafely(async () => {
+    const result = await api({
+      action: "gumroad_test"
+    });
+
+    $("gumroadStatus").textContent =
+      "✅ Gumroad connected.\n" +
+      "Products returned: " +
+      result.productCount;
+  })
+);
 
 $("checkBackend").addEventListener(
   "click",
@@ -933,7 +987,7 @@ $("checkBackend").addEventListener(
       const data = await response.json();
 
       $("connectionStatus").textContent =
-        "✅ Backend online | Version " +
+        "✅ Money HQ Brain V" +
         data.version;
 
     } catch (error) {
