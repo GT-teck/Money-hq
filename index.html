@@ -2,160 +2,240 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080e1c">
-<title>Money HQ V9.1</title>
+<title>Money HQ V9.1.1</title>
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;background:#080e1c;color:#f2f6ff;
- font-family:system-ui,-apple-system,sans-serif;
+margin:0;
+background:#080e1c;
+color:#f2f6ff;
+font-family:system-ui,-apple-system,sans-serif
 }
 header{
- padding:18px;background:#101a2d;
- border-bottom:1px solid #283852;
+padding:18px;
+background:#101a2d;
+border-bottom:1px solid #283852
 }
-h1{margin:0;font-size:24px;color:#75f0c2}
+h1{
+margin:0;
+font-size:24px;
+color:#75f0c2
+}
 h2{font-size:21px;margin:0 0 15px}
 h3{font-size:17px;margin:0 0 10px}
 p{line-height:1.5}
 small,.muted{color:#b6c5dc}
 main{
- max-width:850px;margin:auto;
- padding:18px 15px 125px;
+max-width:850px;
+margin:auto;
+padding:18px 15px 125px
 }
 .page{display:none}
 .page.active{display:block}
 .card{
- background:#172339;border:1px solid #30425f;
- border-radius:18px;padding:17px;margin-bottom:15px;
+background:#172339;
+border:1px solid #30425f;
+border-radius:18px;
+padding:17px;
+margin-bottom:15px
 }
 .grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px
 }
 .metric{
- font-size:27px;font-weight:800;
- margin-top:7px;overflow-wrap:anywhere;
+font-size:27px;
+font-weight:800;
+margin-top:7px;
+overflow-wrap:anywhere
 }
 .green{color:#75f0c2}
 .red{color:#ff8296}
 .gold{color:#ffcf79}
 label{
- display:block;margin:12px 0 6px;
- font-weight:600;
+display:block;
+margin:12px 0 6px;
+font-weight:600
 }
 input,textarea,select{
- width:100%;padding:13px;border-radius:11px;
- border:1px solid #536684;background:#0d1729;
- color:white;font:inherit;
+width:100%;
+padding:13px;
+border-radius:11px;
+border:1px solid #536684;
+background:#0d1729;
+color:white;
+font:inherit
 }
 textarea{min-height:95px}
 button{
- border:0;border-radius:11px;padding:12px;
- background:#596dff;color:white;font:inherit;
- font-weight:650;cursor:pointer;
+border:0;
+border-radius:11px;
+padding:12px;
+background:#596dff;
+color:white;
+font:inherit;
+font-weight:650;
+cursor:pointer
 }
 button:disabled{opacity:.45}
-button:focus-visible,input:focus-visible,
-textarea:focus-visible,select:focus-visible{
- outline:3px solid #75f0c2;outline-offset:2px;
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+outline:3px solid #75f0c2;
+outline-offset:2px
 }
 .wide{width:100%;margin-top:10px}
 .secondary{background:#354864}
 .danger{background:#a92f50}
 .success{background:#147d5b}
 .listitem{
- background:#0c172a;border:1px solid #2d4260;
- border-radius:12px;padding:13px;margin:9px 0;
- overflow-wrap:anywhere;
+background:#0c172a;
+border:1px solid #2d4260;
+border-radius:12px;
+padding:13px;
+margin:9px 0;
+overflow-wrap:anywhere
 }
 details{
- background:#101c30;border-radius:12px;
- padding:13px;margin-top:12px;
+background:#101c30;
+border-radius:12px;
+padding:13px;
+margin-top:12px
 }
 summary{cursor:pointer;font-weight:650}
 pre{
- white-space:pre-wrap;overflow-wrap:anywhere;
- font-size:12px;line-height:1.5;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+font-size:12px;
+line-height:1.5
 }
 .chat{
- height:280px;overflow-y:auto;
- background:#0b1628;border-radius:13px;padding:12px;
+height:280px;
+overflow-y:auto;
+background:#0b1628;
+border-radius:13px;
+padding:12px
 }
 .message{
- white-space:pre-wrap;overflow-wrap:anywhere;
- background:#1c3440;padding:12px;border-radius:12px;
- margin-bottom:10px;line-height:1.5;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+background:#1c3440;
+padding:12px;
+border-radius:12px;
+margin-bottom:10px;
+line-height:1.5
 }
 .message.user{background:#303f65}
 .nav{
- position:fixed;bottom:0;left:0;right:0;
- display:grid;grid-template-columns:repeat(6,1fr);
- background:#111e33;border-top:1px solid #33445e;
- padding:8px 3px max(8px,env(safe-area-inset-bottom));
- z-index:20;
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:grid;
+grid-template-columns:repeat(6,1fr);
+background:#111e33;
+border-top:1px solid #33445e;
+padding:8px 3px max(8px,env(safe-area-inset-bottom));
+z-index:20
 }
 .nav button{
- background:transparent;padding:8px 1px;
- font-size:10px;border-radius:9px;
+background:transparent;
+padding:8px 1px;
+font-size:10px;
+border-radius:9px
 }
 .nav button.active{
- background:#294e55;color:#83ffd0;
+background:#294e55;
+color:#83ffd0
 }
 .nav span{
- display:block;font-size:19px;margin-bottom:3px;
+display:block;
+font-size:19px;
+margin-bottom:3px
 }
 .department{
- width:100%;text-align:left;
- margin-bottom:9px;background:#233650;
+width:100%;
+text-align:left;
+margin-bottom:9px;
+background:#233650
 }
 #preview{
- width:100%;height:390px;
- border:1px solid #536684;
- border-radius:12px;background:white;
+width:100%;
+height:390px;
+border:1px solid #536684;
+border-radius:12px;
+background:white
 }
 .hidden{display:none!important}
 .notice{font-size:13px;color:#ffd58b}
 .statusline{
- font-size:13px;color:#75f0c2;
- margin-top:10px;white-space:pre-wrap;
- overflow-wrap:anywhere;
+font-size:13px;
+color:#75f0c2;
+margin-top:10px;
+white-space:pre-wrap;
+overflow-wrap:anywhere
 }
 .empty{
- color:#b6c5dc;padding:14px;text-align:center;
+color:#b6c5dc;
+padding:14px;
+text-align:center
 }
 .team-message{
- background:#12263b;
- border-left:3px solid #75f0c2;
- border-radius:10px;
- padding:13px;margin:10px 0;
+background:#12263b;
+border-left:3px solid #75f0c2;
+border-radius:10px;
+padding:13px;
+margin:10px 0
 }
 .team-route{
- color:#75f0c2;font-weight:700;
- margin-bottom:7px;
+color:#75f0c2;
+font-weight:700;
+margin-bottom:7px
 }
 .team-time{
- color:#a9b9d0;font-size:12px;
- margin-top:8px;
+color:#a9b9d0;
+font-size:12px;
+margin-top:8px
 }
 .storage-bar{
- width:100%;height:15px;
- background:#34425f;border-radius:20px;
- overflow:hidden;
+width:100%;
+height:15px;
+background:#34425f;
+border-radius:20px;
+overflow:hidden
 }
 .storage-fill{
- height:100%;width:0%;
- background:#75f0c2;
- transition:width .3s;
+height:100%;
+width:0%;
+background:#75f0c2;
+transition:width .3s
 }
 .provider{
- background:#0c172a;
- border:1px solid #2d4260;
- border-radius:12px;
- padding:14px;margin:10px 0;
+background:#0c172a;
+border:1px solid #2d4260;
+border-radius:12px;
+padding:14px;
+margin:10px 0
+}
+.error{
+color:#ff9aab;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+.badge{
+display:inline-block;
+background:#28435a;
+color:#a7f4d8;
+padding:5px 9px;
+border-radius:20px;
+font-size:12px
 }
 </style>
 </head>
@@ -164,13 +244,15 @@ pre{
 
 <header>
 <h1>🏢 MONEY HQ</h1>
-<small>Nate's Live Business Headquarters · V9.1</small>
+<small>Nate's Live Business Headquarters · V9.1.1</small>
 <div id="liveIndicator" class="statusline">
 ● LIVE MODE READY
 </div>
 </header>
 
 <main>
+
+<!-- CASH -->
 
 <section id="cash" class="page active">
 <h2>💵 Cash</h2>
@@ -202,10 +284,10 @@ pre{
 
 <div class="card">
 <h3>🎯 Weekly Goal</h3>
-<div id="goalText">$0 / $100</div>
+<div id="goalText">$0.00 / $100.00</div>
 <progress id="goalProgress"
- max="100" value="0"
- style="width:100%"></progress>
+max="100" value="0"
+style="width:100%"></progress>
 </div>
 
 <div class="card">
@@ -219,77 +301,136 @@ pre{
 
 <label for="amount">Amount</label>
 <input id="amount" type="number"
- min="0.01" step="0.01">
+min="0.01" step="0.01">
 
 <label for="description">Description</label>
 <input id="description">
 
-<button id="addTransaction" class="wide success">
+<button id="addTransaction"
+class="wide success" type="button">
 Save Transaction
 </button>
 
-<ms-copilot-details-accordion summaryBase64="VmlldyBUcmFuc2FjdGlvbiBIaXN0b3J5" contentBase64="CjxkaXYgaWQ9InRyYW5zYWN0aW9ucyI+PC9kaXY+Cg==">accordion</ms-copilot-details-accordion>
+<button id="toggleTransactions"
+class="wide secondary" type="button"
+aria-expanded="false">
+📜 Show Transaction History
+</button>
+
+<div id="transactionPanel" class="hidden">
+<div id="transactions"></div>
+</div>
+
+<p id="cashStatus" class="statusline"></p>
 </div>
 </section>
+
+<!-- AI CENTER -->
 
 <section id="ai" class="page">
 <h2>🧠 AI Center</h2>
 
 <div class="card">
-<h3>API Usage</h3>
-<div id="providerCards">Not loaded.</div>
+<h3>⚡ API Usage</h3>
 
-<button id="refreshUsage" class="wide secondary">
-Refresh Usage
+<p class="muted">
+Provider activity updates automatically.
+Remaining credits are shown only when reported.
+</p>
+
+<div id="providerCards">
+Connect to load usage.
+</div>
+
+<button id="refreshUsage"
+class="wide secondary" type="button">
+🔄 Refresh Usage
 </button>
 
-<button id="toggleUsage" class="wide secondary">
-Show Detailed Usage
+<button id="toggleUsage"
+class="wide secondary" type="button"
+aria-expanded="false">
+🔍 Show Detailed Usage
 </button>
 
 <div id="usageDetails" class="hidden">
-<pre id="usageRaw"></pre>
+<div class="card">
+<h3>Provider Breakdown</h3>
+<div id="usageBreakdown"></div>
+
+<button id="toggleRaw"
+class="wide secondary" type="button"
+aria-expanded="false">
+Show Raw Data
+</button>
+
+<pre id="usageRaw" class="hidden"></pre>
 </div>
+</div>
+
+<p id="usageStatus" class="statusline"></p>
 </div>
 
 <div class="card">
 <h3>👔 CEO Chat</h3>
 
-<div id="chat" class="chat">
+<div id="chat" class="chat" aria-live="polite">
 <div class="message">
-CEO: Welcome back, Nate.
+CEO: Welcome back, Nate. What are we working on?
 </div>
 </div>
 
 <label for="ceoInput">Message</label>
-<textarea id="ceoInput"></textarea>
+<textarea id="ceoInput"
+placeholder="CEO, what's happening with the company?"></textarea>
 
-<button id="sendCEO" class="wide">
-Send Message
+<button id="sendCEO" class="wide" type="button">
+💬 Send Message
 </button>
 
 <p class="notice">
-Use "Start workflow:" to authorize work.
+Use "Start workflow:" to authorize new work.
 </p>
 </div>
 </section>
 
+<!-- OPERATIONS -->
+
 <section id="operations" class="page">
 <h2>🏭 Operations</h2>
+
+<p class="muted">
+Choose a department to view its assignments.
+</p>
 
 <div id="departmentMenu"></div>
 
 <div id="departmentWorkspace" class="card hidden">
-<button id="backDepartments" class="secondary">
+<button id="backDepartments"
+class="secondary" type="button">
 ← Departments
 </button>
 
-<h2 id="departmentTitle"></h2>
+<h2 id="departmentTitle"
+style="margin-top:18px"></h2>
+
 <div id="departmentTasks"></div>
 
-<ms-copilot-details-accordion summaryBase64="Q29tcGxldGVkIFdvcms=" contentBase64="CjxkaXYgaWQ9ImRlcGFydG1lbnRIaXN0b3J5Ij48L2Rpdj4K">accordion</ms-copilot-details-accordion>
+<button id="toggleDepartmentHistory"
+class="wide secondary" type="button"
+aria-expanded="false">
+Show Completed Work
+</button>
+
+<div id="departmentHistoryPanel" class="hidden">
+<div id="departmentHistory"></div>
 </div>
+</div>
+
+<p id="operationsStatus" class="statusline"></p>
 </section>
+
+<!-- TEAM LIVE -->
 
 <section id="team" class="page">
 <h2>💬 Team Live</h2>
@@ -298,42 +439,62 @@ Use "Start workflow:" to authorize work.
 <h3>AI Department Communication</h3>
 
 <p class="muted">
-Actual recorded Workflow handoffs.
-Updates automatically while this page is open.
+Real recorded department handoffs.
+This page updates automatically while open.
 </p>
 
 <div id="teamFeed">
 No messages loaded.
 </div>
 
-<button id="refreshTeam" class="wide secondary">
-Refresh Team Feed
+<button id="refreshTeam"
+class="wide secondary" type="button">
+🔄 Refresh Team Feed
 </button>
 
-<ms-copilot-details-accordion summaryBase64="T2xkZXIgTWVzc2FnZXM=" contentBase64="CjxkaXYgaWQ9InRlYW1IaXN0b3J5Ij48L2Rpdj4K">accordion</ms-copilot-details-accordion>
+<button id="toggleTeamHistory"
+class="wide secondary" type="button"
+aria-expanded="false">
+📜 Show Older Messages
+</button>
+
+<div id="teamHistoryPanel" class="hidden">
+<div id="teamHistory"></div>
+</div>
+
+<p id="teamStatus" class="statusline"></p>
 </div>
 </section>
+
+<!-- PRODUCTS -->
 
 <section id="products" class="page">
 <h2>📦 Products</h2>
 
 <div class="card">
 <h3>Saved Deliverables</h3>
-<div id="productsList">Not loaded.</div>
+<div id="productsList">
+Connect to load products.
+</div>
+<p id="productsStatus" class="statusline"></p>
 </div>
 
 <div id="productViewer" class="card hidden">
 <h3 id="productName"></h3>
 <p id="productStatus" class="muted"></p>
 
-<iframe id="preview" sandbox=""
- title="Product preview"></iframe>
+<iframe id="preview"
+sandbox=""
+title="Product preview"></iframe>
 
-<button id="download" class="wide success">
-Download HTML
+<button id="download"
+class="wide success" type="button">
+📥 Download HTML
 </button>
 </div>
 </section>
+
+<!-- CONTROL -->
 
 <section id="control" class="page">
 <h2>⚙️ Control</h2>
@@ -343,9 +504,10 @@ Download HTML
 
 <label for="password">Money HQ Password</label>
 <input id="password" type="password"
- autocomplete="off">
+autocomplete="off">
 
-<button id="connect" class="wide">
+<button id="connect"
+class="wide" type="button">
 Connect
 </button>
 
@@ -359,21 +521,25 @@ Not connected.
 
 <label for="workflowGoal">Business Goal</label>
 
-<textarea id="workflowGoal">Build a professional responsive website for a fictional local business. Include a clear design, service descriptions, and mobile-friendly navigation.</textarea>
+<textarea id="workflowGoal">Build a professional responsive website for a fictional local business. Include clear design, service descriptions, and mobile-friendly navigation.</textarea>
 
-<button id="launch" class="wide success">
+<button id="launch"
+class="wide success" type="button">
 Launch Workflow
 </button>
 
-<button id="checkProgress" class="wide secondary">
+<button id="checkProgress"
+class="wide secondary" type="button">
 Check Progress
 </button>
 
-<button id="stop" class="wide danger">
+<button id="stop"
+class="wide danger" type="button">
 Emergency Stop
 </button>
 
-<button id="resume" class="wide secondary">
+<button id="resume"
+class="wide secondary" type="button">
 Reset Emergency Stop
 </button>
 
@@ -393,11 +559,13 @@ Storage status unavailable.
 <div id="storageFill" class="storage-fill"></div>
 </div>
 
-<button id="lockStorage" class="wide danger">
+<button id="lockStorage"
+class="wide danger" type="button">
 Lock Uploads
 </button>
 
-<button id="unlockStorage" class="wide secondary">
+<button id="unlockStorage"
+class="wide secondary" type="button">
 Unlock Uploads
 </button>
 
@@ -409,830 +577,1077 @@ This is not a guaranteed Cloudflare billing cap.
 
 <div class="card">
 <h3>✅ Pending Approvals</h3>
-<div id="approvals"></div>
+<div id="approvals">
+Connect to load approvals.
+</div>
 </div>
 
-<ms-copilot-details-accordion summaryBase64="QWR2YW5jZWQgQ29tcGFueSBIaXN0b3J5" contentBase64="CjxkaXYgaWQ9ImFjdGl2aXR5Ij48L2Rpdj4K">accordion</ms-copilot-details-accordion>
+<div class="card">
+<button id="toggleActivity"
+class="wide secondary" type="button"
+aria-expanded="false">
+🗂️ Show Company History
+</button>
+
+<div id="activityPanel" class="hidden">
+<div id="activity"></div>
+</div>
+</div>
+
 </section>
 
 </main>
 
 <nav class="nav" aria-label="Main navigation">
-<button class="active" data-page="cash">
+
+<button class="active" data-page="cash"
+type="button">
 <span>💵</span>Cash
 </button>
-<button data-page="ai">
+
+<button data-page="ai" type="button">
 <span>🧠</span>AI
 </button>
-<button data-page="operations">
+
+<button data-page="operations" type="button">
 <span>🏭</span>Ops
 </button>
-<button data-page="team">
+
+<button data-page="team" type="button">
 <span>💬</span>Team
 </button>
-<button data-page="products">
+
+<button data-page="products" type="button">
 <span>📦</span>Products
 </button>
-<button data-page="control">
+
+<button data-page="control" type="button">
 <span>⚙️</span>Control
 </button>
+
 </nav>
 
 <script>
 "use strict";
 
 const API =
-  "https://money-hq-brain.m7rw7y7sfz.workers.dev";
+"https://money-hq-brain.m7rw7y7sfz.workers.dev";
 
 const $ = id => document.getElementById(id);
 
 const departments = [
-  "Research",
-  "Analysis",
-  "Design",
-  "Development",
-  "Quality",
-  "Marketing",
-  "Sales",
-  "Operations"
+"Research",
+"Analysis",
+"Design",
+"Development",
+"Quality",
+"Marketing",
+"Sales",
+"Operations"
+];
+
+const providerNames = [
+"gemini",
+"groq",
+"cloudflare",
+"openrouter"
 ];
 
 let connected = false;
 let activePage = "cash";
 let selectedProduct = null;
 let currentDepartment = null;
-let lastRefresh = 0;
-let refreshing = false;
 let busy = false;
+let refreshing = false;
+let refreshTimer = null;
+let consecutiveErrors = 0;
+let latestUsage = null;
 
 let company = {
-  tasks: [],
-  approvals: [],
-  activity: [],
-  deliverables: []
+tasks: [],
+approvals: [],
+activity: [],
+deliverables: []
 };
 
-function money(cents) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD"
-  }).format((Number(cents) || 0) / 100);
+function text(id,value){
+const element=$(id);
+if(!element)return false;
+element.textContent=String(value??"");
+return true;
 }
 
-function text(id, value) {
-  const element = $(id);
-  if (element) element.textContent = String(value ?? "");
+function clear(id){
+const element=$(id);
+if(!element){
+console.warn("Missing container:",id);
+return null;
+}
+element.replaceChildren();
+return element;
 }
 
-function clear(id) {
-  const element = $(id);
-  if (!element) return null;
-  element.replaceChildren();
-  return element;
+function money(cents){
+return new Intl.NumberFormat("en-US",{
+style:"currency",
+currency:"USD"
+}).format((Number(cents)||0)/100);
 }
 
-function makeItem(title, description, meta = "") {
-  const box = document.createElement("div");
-  box.className = "listitem";
-
-  const heading = document.createElement("strong");
-  heading.textContent = title || "Untitled";
-
-  const detail = document.createElement("p");
-  detail.className = "muted";
-  detail.textContent = description || "";
-
-  const small = document.createElement("small");
-  small.textContent = meta;
-
-  box.append(heading, detail, small);
-  return box;
+function number(value){
+const n=Number(value);
+return Number.isFinite(n)?n:0;
 }
 
-async function api(payload) {
-  const password = $("password").value;
-
-  if (!password) {
-    throw Error("Enter your password in Control.");
-  }
-
-  const response = await fetch(API, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Money-HQ-Password": password
-    },
-    body: JSON.stringify(payload)
-  });
-
-  const data = await response.json();
-
-  if (!response.ok || data.success === false) {
-    throw Error(data.error || "Request failed");
-  }
-
-  return data.result;
+function dateText(value){
+const d=new Date(value);
+return Number.isNaN(d.getTime())
+?"Date unavailable"
+:d.toLocaleString();
 }
 
-async function safe(task) {
-  if (busy) return;
-  busy = true;
-
-  try {
-    await task();
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    busy = false;
-  }
+function empty(message){
+const element=document.createElement("div");
+element.className="empty";
+element.textContent=message;
+return element;
 }
 
-function showPage(page) {
-  activePage = page;
+function makeItem(title,description,meta=""){
+const box=document.createElement("div");
+box.className="listitem";
 
-  document.querySelectorAll(".page")
-    .forEach(element => {
-      element.classList.toggle(
-        "active",
-        element.id === page
-      );
-    });
+const heading=document.createElement("strong");
+heading.textContent=title||"Untitled";
 
-  document.querySelectorAll(".nav button")
-    .forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.page === page
-      );
-    });
+const body=document.createElement("p");
+body.className="muted";
+body.textContent=description||"";
 
-  window.scrollTo(0, 0);
+const small=document.createElement("small");
+small.textContent=meta||"";
 
-  if (connected) {
-    refreshVisible().catch(console.error);
-  }
+box.append(heading,body,small);
+return box;
 }
 
-document.querySelectorAll(".nav button")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      showPage(button.dataset.page);
-    });
-  });
+async function api(payload){
+const password=$("password")?.value||"";
 
-async function refreshFinance() {
-  const data = await api({ action: "finance" });
-
-  text("profit", money(data.profitCents));
-  text("income", money(data.revenueCents));
-  text("expenses", money(data.expensesCents));
-  text("today", money(data.todayNetCents));
-  text("week", money(data.weekNetCents));
-
-  text(
-    "goalText",
-    money(data.weekNetCents) + " / $100.00"
-  );
-
-  $("goalProgress").value = Math.max(
-    0,
-    Math.min(100, Number(data.weekNetCents || 0) / 100)
-  );
-
-  text("ledgerNote", data.note);
-
-  const container = clear("transactions");
-
-  for (const transaction of data.transactions || []) {
-    container.appendChild(makeItem(
-      transaction.description,
-      (transaction.type === "income" ? "+" : "-") +
-      money(transaction.amount_cents),
-      new Date(transaction.occurred_at).toLocaleString()
-    ));
-  }
+if(!password){
+throw Error("Enter your password in Control.");
 }
 
-async function refreshUsage() {
-  const data = await api({
-    action: "provider_usage"
-  });
-
-  text("usageRaw", JSON.stringify(data, null, 2));
-
-  const container = clear("providerCards");
-
-  for (const provider of [
-    "gemini",
-    "groq",
-    "cloudflare",
-    "openrouter"
-  ]) {
-    const records = (data.records || [])
-      .filter(row => row.provider === provider);
-
-    const attempts = records.reduce(
-      (sum, row) => sum + Number(row.requests || 0),
-      0
-    );
-
-    container.appendChild(makeItem(
-      provider.toUpperCase(),
-      attempts + " recorded attempts today.",
-      "Exact remaining allowance may be unavailable."
-    ));
-  }
-}
-
-$("toggleUsage").addEventListener("click", () => {
-  $("usageDetails").classList.toggle("hidden");
+const response=await fetch(API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"X-Money-HQ-Password":password
+},
+body:JSON.stringify(payload)
 });
 
+let data;
+
+try{
+data=await response.json();
+}catch{
+throw Error("Backend returned invalid JSON.");
+}
+
+if(!response.ok||data.success===false){
+throw Error(data.error||"Request failed.");
+}
+
+return data.result;
+}
+
+async function safe(task){
+if(busy)return;
+busy=true;
+
+try{
+await task();
+}catch(error){
+alert(error.message||"Unknown error");
+}finally{
+busy=false;
+}
+}
+
+function togglePanel(buttonId,panelId,showLabel,hideLabel){
+const button=$(buttonId);
+const panel=$(panelId);
+
+if(!button||!panel)return;
+
+const show=panel.classList.contains("hidden");
+
+panel.classList.toggle("hidden",!show);
+button.textContent=show?hideLabel:showLabel;
+button.setAttribute("aria-expanded",String(show));
+}
+
+function showPage(page){
+activePage=page;
+
+document.querySelectorAll(".page").forEach(el=>{
+el.classList.toggle("active",el.id===page);
+});
+
+document.querySelectorAll(".nav button").forEach(button=>{
+button.classList.toggle(
+"active",
+button.dataset.page===page
+);
+});
+
+window.scrollTo(0,0);
+
+if(connected){
+refreshVisible().catch(console.error);
+scheduleLive();
+}
+}
+
+document.querySelectorAll(".nav button").forEach(button=>{
+button.addEventListener("click",()=>{
+showPage(button.dataset.page);
+});
+});
+
+// CASH
+
+async function refreshFinance(){
+const data=await api({action:"finance"});
+
+text("profit",money(data.profitCents));
+text("income",money(data.revenueCents));
+text("expenses",money(data.expensesCents));
+text("today",money(data.todayNetCents));
+text("week",money(data.weekNetCents));
+
+text(
+"goalText",
+money(data.weekNetCents)+" / $100.00"
+);
+
+const bar=$("goalProgress");
+if(bar){
+bar.value=Math.max(
+0,
+Math.min(100,number(data.weekNetCents)/100)
+);
+}
+
+text("ledgerNote",data.note||"Recorded ledger only.");
+
+const container=clear("transactions");
+if(!container)return;
+
+const rows=Array.isArray(data.transactions)
+?data.transactions:[];
+
+for(const transaction of rows){
+container.appendChild(makeItem(
+transaction.description,
+(transaction.type==="income"?"+":"-")+
+money(transaction.amount_cents),
+dateText(transaction.occurred_at)
+));
+}
+
+if(!rows.length){
+container.appendChild(empty("No transactions recorded."));
+}
+
+text("cashStatus","● Updated "+new Date().toLocaleTimeString());
+}
+
+$("addTransaction").addEventListener("click",()=>safe(async()=>{
+const amount=Number($("amount").value);
+const description=$("description").value.trim();
+
+if(!Number.isFinite(amount)||amount<=0||!description){
+throw Error("Enter a valid amount and description.");
+}
+
+await api({
+action:"add_transaction",
+type:$("transactionType").value,
+amount,
+description
+});
+
+$("amount").value="";
+$("description").value="";
+
+await refreshFinance();
+}));
+
+$("toggleTransactions").addEventListener("click",()=>{
+togglePanel(
+"toggleTransactions",
+"transactionPanel",
+"📜 Show Transaction History",
+"📜 Hide Transaction History"
+);
+});
+
+// API USAGE
+
+function normalizeUsage(raw){
+const source=raw&&typeof raw==="object"?raw:{};
+
+return {
+records:Array.isArray(source.records)?source.records:[],
+cooldowns:Array.isArray(source.cooldowns)?source.cooldowns:[],
+openrouter:source.openrouter||null,
+dateUTC:source.dateUTC||"",
+localDailyCap:source.localDailyCap??null,
+perProviderCap:source.perProviderCap??null
+};
+}
+
+function providerStats(data,provider){
+const rows=data.records.filter(
+r=>r.provider===provider
+);
+
+let attempts=0;
+let success=0;
+let failed=0;
+let input=0;
+let output=0;
+
+for(const row of rows){
+const count=Math.max(0,number(row.requests));
+attempts+=count;
+
+if(String(row.status).toLowerCase()==="success"){
+success+=count;
+}else{
+failed+=count;
+}
+
+input+=number(row.input_tokens);
+output+=number(row.output_tokens);
+}
+
+return {attempts,success,failed,input,output,rows};
+}
+
+function renderUsage(data){
+const cards=clear("providerCards");
+const breakdown=clear("usageBreakdown");
+
+if(!cards||!breakdown)return;
+
+for(const provider of providerNames){
+const stats=providerStats(data,provider);
+
+let detail=
+stats.attempts+" recorded attempts today.\n"+
+stats.success+" successful · "+
+stats.failed+" failed.";
+
+if(
+provider==="openrouter"&&
+data.openrouter?.freeModelDaily
+){
+detail+="\nFree requests remaining: "+
+String(data.openrouter.freeModelDaily.remaining??"Unknown");
+}else{
+detail+="\nExact remaining allowance: Unknown.";
+}
+
+cards.appendChild(makeItem(
+provider.toUpperCase(),
+detail,
+"Money HQ local cap: "+
+String(data.perProviderCap??"Unknown")
+));
+
+const box=makeItem(
+provider.toUpperCase(),
+"Successful: "+stats.success+
+"\nFailed: "+stats.failed+
+"\nInput tokens: "+stats.input+
+"\nOutput tokens: "+stats.output,
+"Recorded provider responses"
+);
+
+for(const row of stats.rows){
+const line=document.createElement("p");
+line.className="muted";
+line.textContent=
+String(row.status)+": "+
+String(row.requests)+" attempt(s)";
+box.appendChild(line);
+}
+
+breakdown.appendChild(box);
+}
+
+text("usageRaw",JSON.stringify(data,null,2));
+}
+
+async function refreshUsage(){
+const raw=await api({action:"provider_usage"});
+latestUsage=normalizeUsage(raw);
+renderUsage(latestUsage);
+
+text(
+"usageStatus",
+"● Updated "+new Date().toLocaleTimeString()
+);
+}
+
 $("refreshUsage").addEventListener(
-  "click",
-  () => safe(refreshUsage)
+"click",()=>safe(refreshUsage)
 );
 
-function addChat(role, message) {
-  const box = document.createElement("div");
-  box.className =
-    "message" + (role === "user" ? " user" : "");
-
-  box.textContent =
-    (role === "user" ? "Nate: " : "CEO: ") +
-    message;
-
-  $("chat").appendChild(box);
-  $("chat").scrollTop = $("chat").scrollHeight;
-}
-
-$("sendCEO").addEventListener(
-  "click",
-  () => safe(async () => {
-    const message = $("ceoInput").value.trim();
-    if (!message) return;
-
-    addChat("user", message);
-    $("ceoInput").value = "";
-
-    const result = await api({
-      action: "ceo_chat",
-      message
-    });
-
-    addChat("ceo", result.reply || "No response");
-  })
+$("toggleUsage").addEventListener("click",()=>{
+togglePanel(
+"toggleUsage",
+"usageDetails",
+"🔍 Show Detailed Usage",
+"🔼 Hide Detailed Usage"
 );
 
-async function refreshCompany() {
-  const result = await api({
-    action: "company_snapshot"
-  });
+if(latestUsage){
+renderUsage(latestUsage);
+}
+});
 
-  company = {
-    tasks: Array.isArray(result.tasks)
-      ? result.tasks : [],
-    approvals: Array.isArray(result.approvals)
-      ? result.approvals : [],
-    activity: Array.isArray(result.activity)
-      ? result.activity : [],
-    deliverables: Array.isArray(result.deliverables)
-      ? result.deliverables : []
-  };
+$("toggleRaw").addEventListener("click",()=>{
+togglePanel(
+"toggleRaw",
+"usageRaw",
+"Show Raw Data",
+"Hide Raw Data"
+);
+});
 
-  renderDepartments();
-  renderProducts();
-  renderApprovals();
-  renderActivity();
+// CEO CHAT
+
+function addChat(role,message){
+const box=document.createElement("div");
+box.className="message"+(role==="user"?" user":"");
+
+box.textContent=
+(role==="user"?"Nate: ":"CEO: ")+message;
+
+$("chat").appendChild(box);
+$("chat").scrollTop=$("chat").scrollHeight;
 }
 
-function renderDepartments() {
-  const container = clear("departmentMenu");
+$("sendCEO").addEventListener("click",()=>safe(async()=>{
+const message=$("ceoInput").value.trim();
+if(!message)return;
 
-  for (const department of departments) {
-    const button = document.createElement("button");
-    button.className = "department";
-    button.textContent = "▸ " + department;
+addChat("user",message);
 
-    button.addEventListener("click", () => {
-      currentDepartment = department;
+const result=await api({
+action:"ceo_chat",
+message
+});
 
-      text("departmentTitle", department);
+$("ceoInput").value="";
+addChat("ceo",result.reply||"No response returned.");
+}));
 
-      $("departmentMenu").classList.add("hidden");
-      $("departmentWorkspace").classList.remove("hidden");
+// COMPANY
 
-      renderDepartmentTasks();
-    });
+async function refreshCompany(){
+const result=await api({action:"company_snapshot"});
 
-    container.appendChild(button);
-  }
+company={
+tasks:Array.isArray(result?.tasks)?result.tasks:[],
+approvals:Array.isArray(result?.approvals)?result.approvals:[],
+activity:Array.isArray(result?.activity)?result.activity:[],
+deliverables:Array.isArray(result?.deliverables)
+?result.deliverables:[]
+};
 
-  if (currentDepartment) renderDepartmentTasks();
+renderDepartments();
+renderProducts();
+renderApprovals();
+renderActivity();
 }
 
-function renderDepartmentTasks() {
-  const active = clear("departmentTasks");
-  const history = clear("departmentHistory");
+function renderDepartments(){
+const container=clear("departmentMenu");
+if(!container)return;
 
-  for (const task of company.tasks.filter(
-    row => row.department === currentDepartment
-  )) {
-    const box = makeItem(
-      task.title,
-      task.description,
-      task.status
-    );
+for(const department of departments){
+const button=document.createElement("button");
+button.className="department";
+button.type="button";
+button.textContent="▸ "+department;
 
-    if (task.status === "completed") {
-      const details = document.createElement("details");
-      const summary = document.createElement("summary");
-      summary.textContent = "View Report";
+button.addEventListener("click",()=>{
+currentDepartment=department;
+text("departmentTitle",department);
 
-      const pre = document.createElement("pre");
-      pre.textContent = task.result || "";
+$("departmentMenu").classList.add("hidden");
+$("departmentWorkspace").classList.remove("hidden");
 
-      details.append(summary, pre);
-      box.appendChild(details);
-      history.appendChild(box);
-    } else {
-      active.appendChild(box);
-    }
-  }
+renderDepartmentTasks();
+});
 
-  if (!active.children.length) {
-    active.textContent = "No active assignments.";
-  }
-
-  if (!history.children.length) {
-    history.textContent = "No completed work.";
-  }
+container.appendChild(button);
 }
 
-$("backDepartments").addEventListener(
-  "click",
-  () => {
-    currentDepartment = null;
-    $("departmentWorkspace").classList.add("hidden");
-    $("departmentMenu").classList.remove("hidden");
-  }
+if(currentDepartment)renderDepartmentTasks();
+}
+
+function renderDepartmentTasks(){
+const active=clear("departmentTasks");
+const history=clear("departmentHistory");
+
+if(!active||!history)return;
+
+const tasks=company.tasks.filter(
+t=>t.department===currentDepartment
 );
 
-async function refreshTeam() {
-  const messages = await api({
-    action: "team_feed",
-    limit: 50
-  });
+for(const task of tasks){
+const box=makeItem(
+task.title,
+task.description,
+task.status
+);
 
-  const container = clear("teamFeed");
-  const history = clear("teamHistory");
+if(task.status==="completed"){
+const button=document.createElement("button");
+button.type="button";
+button.className="wide secondary";
+button.textContent="View Report";
 
-  const current = messages.slice(0, 10);
-  const older = messages.slice(10);
+const report=document.createElement("pre");
+report.className="hidden";
+report.textContent=task.result||"";
 
-  function render(target, rows) {
-    for (const row of rows) {
-      const box = document.createElement("div");
-      box.className = "team-message";
+button.addEventListener("click",()=>{
+report.classList.toggle("hidden");
+});
 
-      const route = document.createElement("div");
-      route.className = "team-route";
-      route.textContent =
-        row.sender + " → " + row.recipient;
+box.append(button,report);
+history.appendChild(box);
+}else{
+active.appendChild(box);
+}
+}
 
-      const body = document.createElement("div");
-      body.textContent = row.message;
+if(!active.children.length){
+active.appendChild(empty("No active assignments."));
+}
 
-      const time = document.createElement("div");
-      time.className = "team-time";
-      time.textContent =
-        new Date(row.created_at).toLocaleString();
+if(!history.children.length){
+history.appendChild(empty("No completed work."));
+}
 
-      box.append(route, body, time);
-      target.appendChild(box);
-    }
-  }
+text("operationsStatus","● Updated "+new Date().toLocaleTimeString());
+}
 
-  render(container, current);
-  render(history, older);
+$("backDepartments").addEventListener("click",()=>{
+currentDepartment=null;
+$("departmentWorkspace").classList.add("hidden");
+$("departmentMenu").classList.remove("hidden");
+});
 
-  if (!messages.length) {
-    container.textContent =
-      "No recorded department handoffs yet.";
-  }
+$("toggleDepartmentHistory").addEventListener("click",()=>{
+togglePanel(
+"toggleDepartmentHistory",
+"departmentHistoryPanel",
+"Show Completed Work",
+"Hide Completed Work"
+);
+});
+
+// TEAM LIVE
+
+function teamCard(row){
+const box=document.createElement("div");
+box.className="team-message";
+
+const route=document.createElement("div");
+route.className="team-route";
+route.textContent=
+String(row.sender||"Unknown")+
+" → "+
+String(row.recipient||"Unknown");
+
+const body=document.createElement("div");
+body.textContent=row.message||"";
+
+const time=document.createElement("div");
+time.className="team-time";
+time.textContent=dateText(row.created_at);
+
+box.append(route,body,time);
+return box;
+}
+
+async function refreshTeam(){
+const result=await api({
+action:"team_feed",
+limit:50
+});
+
+const messages=Array.isArray(result)?result:[];
+
+const current=clear("teamFeed");
+const history=clear("teamHistory");
+
+if(!current||!history)return;
+
+for(const row of messages.slice(0,10)){
+current.appendChild(teamCard(row));
+}
+
+for(const row of messages.slice(10)){
+history.appendChild(teamCard(row));
+}
+
+if(!messages.length){
+current.appendChild(
+empty("No recorded department handoffs yet.")
+);
+}
+
+if(messages.length<=10){
+history.appendChild(
+empty("No older messages.")
+);
+}
+
+text(
+"teamStatus",
+"● Updated "+new Date().toLocaleTimeString()
+);
 }
 
 $("refreshTeam").addEventListener(
-  "click",
-  () => safe(refreshTeam)
+"click",()=>safe(refreshTeam)
 );
 
-function renderProducts() {
-  const container = clear("productsList");
+$("toggleTeamHistory").addEventListener("click",()=>{
+togglePanel(
+"toggleTeamHistory",
+"teamHistoryPanel",
+"📜 Show Older Messages",
+"📜 Hide Older Messages"
+);
+});
 
-  for (const product of company.deliverables) {
-    const box = makeItem(
-      product.name,
-      product.description,
-      product.status
-    );
+// PRODUCTS
 
-    const button = document.createElement("button");
-    button.className = "wide secondary";
-    button.textContent = "Open Product";
+function renderProducts(){
+const container=clear("productsList");
+if(!container)return;
 
-    button.addEventListener(
-      "click",
-      () => safe(async () => {
-        selectedProduct = await api({
-          action: "get_deliverable",
-          id: product.id
-        });
-
-        text("productName", selectedProduct.name);
-        text("productStatus", selectedProduct.status);
-
-        $("preview").srcdoc =
-          selectedProduct.content || "";
-
-        $("productViewer").classList.remove("hidden");
-      })
-    );
-
-    box.appendChild(button);
-    container.appendChild(box);
-  }
-
-  if (!company.deliverables.length) {
-    container.textContent = "No saved products.";
-  }
-}
-
-$("download").addEventListener(
-  "click",
-  () => {
-    if (!selectedProduct) return;
-
-    const blob = new Blob(
-      [selectedProduct.content || ""],
-      { type: "text/html;charset=utf-8" }
-    );
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "money-hq-product.html";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
+for(const product of company.deliverables){
+const box=makeItem(
+product.name,
+product.description,
+product.status
 );
 
-function renderApprovals() {
-  const container = clear("approvals");
+const button=document.createElement("button");
+button.type="button";
+button.className="wide secondary";
+button.textContent="Open Product";
 
-  const pending = company.approvals.filter(
-    row => row.status === "pending"
-  );
+button.addEventListener("click",()=>safe(async()=>{
+selectedProduct=await api({
+action:"get_deliverable",
+id:product.id
+});
 
-  for (const approval of pending) {
-    const box = makeItem(
-      approval.title,
-      approval.description,
-      approval.status
-    );
+text("productName",selectedProduct.name);
+text("productStatus",selectedProduct.status);
 
-    for (const decision of [
-      "approved",
-      "rejected"
-    ]) {
-      const button = document.createElement("button");
+$("preview").srcdoc=selectedProduct.content||"";
+$("productViewer").classList.remove("hidden");
+}));
 
-      button.textContent =
-        decision === "approved" ? "Approve" : "Reject";
-
-      button.className =
-        decision === "approved" ? "success" : "danger";
-
-      button.addEventListener(
-        "click",
-        () => safe(async () => {
-          if (!confirm("Record " + decision + "?")) {
-            return;
-          }
-
-          await api({
-            action: "decide_approval",
-            id: approval.id,
-            decision
-          });
-
-          await refreshCompany();
-        })
-      );
-
-      box.appendChild(button);
-    }
-
-    container.appendChild(box);
-  }
-
-  if (!pending.length) {
-    container.textContent =
-      "Nothing awaiting approval.";
-  }
+box.appendChild(button);
+container.appendChild(box);
 }
 
-function renderActivity() {
-  const container = clear("activity");
-
-  for (const event of company.activity) {
-    container.appendChild(makeItem(
-      event.event_type,
-      event.message,
-      new Date(event.created_at).toLocaleString()
-    ));
-  }
+if(!company.deliverables.length){
+container.appendChild(empty("No saved products."));
 }
 
-async function refreshStorage() {
-  const result = await api({
-    action: "storage_status"
-  });
-
-  const usedGB =
-    result.usedBytes / (1024 ** 3);
-
-  const limitGB =
-    result.limitBytes / (1024 ** 3);
-
-  text(
-    "storageStatus",
-    usedGB.toFixed(3) + " GB tracked / " +
-    limitGB.toFixed(1) + " GB limit\n" +
-    (result.locked ? "UPLOADS LOCKED" : "Uploads enabled") +
-    (result.warning ? "\nStorage warning active" : "")
-  );
-
-  const percent = Math.max(
-    0,
-    Math.min(
-      100,
-      (result.usedBytes + result.reservedBytes) /
-      result.limitBytes * 100
-    )
-  );
-
-  $("storageFill").style.width = percent + "%";
+text(
+"productsStatus",
+"● Updated "+new Date().toLocaleTimeString()
+);
 }
 
-$("lockStorage").addEventListener(
-  "click",
-  () => safe(async () => {
-    await api({
-      action: "storage_lock",
-      locked: true
-    });
+$("download").addEventListener("click",()=>{
+if(!selectedProduct)return;
 
-    await refreshStorage();
-  })
+const blob=new Blob(
+[selectedProduct.content||""],
+{type:"text/html;charset=utf-8"}
 );
 
-$("unlockStorage").addEventListener(
-  "click",
-  () => safe(async () => {
-    if (!confirm("Allow new uploads again?")) return;
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
 
-    await api({
-      action: "storage_lock",
-      locked: false
-    });
+link.href=url;
+link.download="money-hq-product.html";
 
-    await refreshStorage();
-  })
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+// APPROVALS
+
+function renderApprovals(){
+const container=clear("approvals");
+if(!container)return;
+
+const pending=company.approvals.filter(
+a=>a.status==="pending"
 );
 
-async function refreshProgress() {
-  const result = await api({
-    action: "workflow_status"
-  });
+for(const approval of pending){
+const box=makeItem(
+approval.title,
+approval.description,
+approval.status
+);
 
-  text(
-    "workflowStatus",
-    JSON.stringify(result, null, 2)
-  );
+for(const decision of ["approved","rejected"]){
+const button=document.createElement("button");
+button.type="button";
+button.className=decision==="approved"
+?"success":"danger";
+button.style.margin="6px";
+button.textContent=decision==="approved"
+?"Approve":"Reject";
+
+button.addEventListener("click",()=>safe(async()=>{
+if(!confirm("Record "+decision+"?"))return;
+
+await api({
+action:"decide_approval",
+id:approval.id,
+decision
+});
+
+await refreshCompany();
+}));
+
+box.appendChild(button);
+}
+
+container.appendChild(box);
+}
+
+if(!pending.length){
+container.appendChild(
+empty("Nothing awaiting approval.")
+);
+}
+}
+
+function renderActivity(){
+const container=clear("activity");
+if(!container)return;
+
+for(const event of company.activity){
+container.appendChild(makeItem(
+event.event_type,
+event.message,
+dateText(event.created_at)
+));
+}
+
+if(!company.activity.length){
+container.appendChild(empty("No activity recorded."));
+}
+}
+
+$("toggleActivity").addEventListener("click",()=>{
+togglePanel(
+"toggleActivity",
+"activityPanel",
+"🗂️ Show Company History",
+"🗂️ Hide Company History"
+);
+});
+
+// STORAGE
+
+async function refreshStorage(){
+const result=await api({
+action:"storage_status"
+});
+
+const used=number(result.usedBytes);
+const reserved=number(result.reservedBytes);
+const limit=number(result.limitBytes);
+
+const usedGB=used/(1024**3);
+const limitGB=limit/(1024**3);
+
+text(
+"storageStatus",
+usedGB.toFixed(3)+" GB tracked / "+
+limitGB.toFixed(1)+" GB limit\n"+
+(result.locked?"UPLOADS LOCKED":"Uploads enabled")+
+(result.warning?"\nStorage warning active":"")
+);
+
+const percent=limit>0
+?Math.min(100,(used+reserved)/limit*100)
+:0;
+
+$("storageFill").style.width=percent+"%";
+}
+
+$("lockStorage").addEventListener("click",()=>safe(async()=>{
+await api({
+action:"storage_lock",
+locked:true
+});
+
+await refreshStorage();
+}));
+
+$("unlockStorage").addEventListener("click",()=>safe(async()=>{
+if(!confirm("Allow new uploads again?"))return;
+
+await api({
+action:"storage_lock",
+locked:false
+});
+
+await refreshStorage();
+}));
+
+// WORKFLOWS
+
+async function refreshProgress(){
+const result=await api({
+action:"workflow_status"
+});
+
+text(
+"workflowStatus",
+JSON.stringify(result,null,2)
+);
 }
 
 $("checkProgress").addEventListener(
-  "click",
-  () => safe(refreshProgress)
+"click",()=>safe(refreshProgress)
 );
 
-$("launch").addEventListener(
-  "click",
-  () => safe(async () => {
-    const goal = $("workflowGoal").value.trim();
+$("launch").addEventListener("click",()=>safe(async()=>{
+const goal=$("workflowGoal").value.trim();
 
-    if (!goal) throw Error("Enter a goal.");
+if(!goal)throw Error("Enter a goal.");
 
-    if (!confirm("Launch one AI production workflow?")) {
-      return;
-    }
-
-    const result = await api({
-      action: "launch_workflow",
-      goal
-    });
-
-    text(
-      "workflowStatus",
-      JSON.stringify(result, null, 2)
-    );
-  })
-);
-
-$("stop").addEventListener(
-  "click",
-  () => safe(async () => {
-    if (!confirm("Stop active execution?")) return;
-
-    const result = await api({
-      action: "stop_workflow"
-    });
-
-    text(
-      "workflowStatus",
-      JSON.stringify(result, null, 2)
-    );
-  })
-);
-
-$("resume").addEventListener(
-  "click",
-  () => safe(async () => {
-    const result = await api({
-      action: "reset_stop"
-    });
-
-    text(
-      "workflowStatus",
-      JSON.stringify(result, null, 2)
-    );
-  })
-);
-
-$("addTransaction").addEventListener(
-  "click",
-  () => safe(async () => {
-    const amount = Number($("amount").value);
-    const description =
-      $("description").value.trim();
-
-    if (
-      !Number.isFinite(amount) ||
-      amount <= 0 ||
-      !description
-    ) {
-      throw Error("Invalid transaction");
-    }
-
-    await api({
-      action: "add_transaction",
-      type: $("transactionType").value,
-      amount,
-      description
-    });
-
-    $("amount").value = "";
-    $("description").value = "";
-
-    await refreshFinance();
-  })
-);
-
-// ----------------------------------
-// AUTOMATIC LIVE UPDATES
-// ----------------------------------
-
-async function refreshVisible() {
-  if (
-    !connected ||
-    document.hidden ||
-    refreshing
-  ) return;
-
-  refreshing = true;
-
-  try {
-    if (activePage === "cash") {
-      await refreshFinance();
-    }
-
-    if (activePage === "ai") {
-      await refreshUsage();
-    }
-
-    if (activePage === "team") {
-      await refreshTeam();
-    }
-
-    if (
-      activePage === "operations" ||
-      activePage === "products"
-    ) {
-      await refreshCompany();
-    }
-
-    if (activePage === "control") {
-      await refreshProgress();
-      await refreshStorage();
-      await refreshCompany();
-    }
-
-    lastRefresh = Date.now();
-
-    text(
-      "liveIndicator",
-      "● LIVE · Updated " +
-      new Date().toLocaleTimeString()
-    );
-
-  } catch (error) {
-    text(
-      "liveIndicator",
-      "● UPDATE ERROR · " + error.message
-    );
-  } finally {
-    refreshing = false;
-  }
+if(!confirm("Launch one AI production workflow?")){
+return;
 }
 
-let timer = null;
+const result=await api({
+action:"launch_workflow",
+goal
+});
 
-function scheduleLiveUpdates() {
-  if (timer) clearTimeout(timer);
+text(
+"workflowStatus",
+JSON.stringify(result,null,2)
+);
+}));
 
-  const interval =
-    activePage === "team" ||
-    activePage === "control"
-      ? 15000
-      : 60000;
+$("stop").addEventListener("click",()=>safe(async()=>{
+if(!confirm("Stop active execution?"))return;
 
-  timer = setTimeout(async () => {
-    await refreshVisible();
-    scheduleLiveUpdates();
-  }, interval);
+const result=await api({
+action:"stop_workflow"
+});
+
+text(
+"workflowStatus",
+JSON.stringify(result,null,2)
+);
+}));
+
+$("resume").addEventListener("click",()=>safe(async()=>{
+const result=await api({
+action:"reset_stop"
+});
+
+text(
+"workflowStatus",
+JSON.stringify(result,null,2)
+);
+}));
+
+// INDEPENDENT REFRESH
+
+async function loadSection(name,loader){
+try{
+await loader();
+return null;
+}catch(error){
+console.error(name+" failed:",error);
+return name+": "+(error.message||"Unknown error");
+}
 }
 
-document.addEventListener(
-  "visibilitychange",
-  () => {
-    if (!document.hidden && connected) {
-      refreshVisible().catch(console.error);
-    }
-  }
+async function refreshVisible(){
+if(!connected||document.hidden||refreshing)return;
+
+refreshing=true;
+
+try{
+const loaders={
+cash:[["Cash",refreshFinance]],
+ai:[["API Usage",refreshUsage]],
+operations:[["Company",refreshCompany]],
+team:[["Team Live",refreshTeam]],
+products:[["Products",refreshCompany]],
+control:[
+["Workflow",refreshProgress],
+["Storage",refreshStorage],
+["Company",refreshCompany]
+]
+};
+
+const errors=[];
+
+for(const [name,loader] of loaders[activePage]||[]){
+const error=await loadSection(name,loader);
+if(error)errors.push(error);
+}
+
+if(errors.length){
+consecutiveErrors++;
+
+text(
+"liveIndicator",
+"● UPDATE ISSUE · "+errors.join("; ")
 );
+}else{
+consecutiveErrors=0;
 
-$("connect").addEventListener(
-  "click",
-  () => safe(async () => {
-    const checks = [
-      refreshFinance,
-      refreshUsage,
-      refreshCompany,
-      refreshStorage,
-      refreshTeam
-    ];
-
-    const errors = [];
-
-    for (const check of checks) {
-      try {
-        await check();
-      } catch (error) {
-        errors.push(error.message);
-      }
-    }
-
-    connected = errors.length === 0;
-
-    text(
-      "connectionStatus",
-      connected
-        ? "✅ Connected. Live updates enabled."
-        : "⚠️ Some sections failed: " +
-          errors.join("; ")
-    );
-
-    if (connected) {
-      scheduleLiveUpdates();
-    }
-  })
+text(
+"liveIndicator",
+"● LIVE · Updated "+
+new Date().toLocaleTimeString()
 );
+}
+
+}finally{
+refreshing=false;
+}
+}
+
+function scheduleLive(){
+if(refreshTimer){
+clearTimeout(refreshTimer);
+refreshTimer=null;
+}
+
+if(!connected||document.hidden)return;
+
+let delay;
+
+if(activePage==="team"||activePage==="control"){
+delay=15000;
+}else if(activePage==="operations"||activePage==="products"){
+delay=30000;
+}else{
+delay=60000;
+}
+
+if(consecutiveErrors>=3){
+delay=120000;
+}
+
+refreshTimer=setTimeout(async()=>{
+await refreshVisible();
+scheduleLive();
+},delay);
+}
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden){
+if(refreshTimer){
+clearTimeout(refreshTimer);
+refreshTimer=null;
+}
+text("liveIndicator","● LIVE PAUSED");
+}else if(connected){
+refreshVisible().finally(scheduleLive);
+}
+});
+
+// CONNECTION
+
+$("connect").addEventListener("click",()=>safe(async()=>{
+const password=$("password").value;
+
+if(!password){
+throw Error("Enter your Money HQ password.");
+}
+
+const sections=[
+["Cash",refreshFinance],
+["API Usage",refreshUsage],
+["Company",refreshCompany],
+["Storage",refreshStorage],
+["Team",refreshTeam],
+["Workflow",refreshProgress]
+];
+
+const errors=[];
+let loaded=0;
+
+for(const [name,loader] of sections){
+const error=await loadSection(name,loader);
+
+if(error){
+errors.push(error);
+}else{
+loaded++;
+}
+}
+
+connected=loaded>0;
+
+if(errors.length){
+text(
+"connectionStatus",
+"⚠️ Loaded "+loaded+"/"+sections.length+
+" sections.\n"+errors.join("\n")
+);
+}else{
+text(
+"connectionStatus",
+"✅ Connected. All sections loaded."
+);
+}
+
+if(connected){
+text("liveIndicator","● LIVE MODE ACTIVE");
+scheduleLive();
+}
+}));
+
+// DEFAULT SCREEN
 
 showPage("cash");
 </script>
