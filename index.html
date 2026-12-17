@@ -6,7 +6,7 @@
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
 
-<title>Money HQ V8.4</title>
+<title>Money HQ V8.5</title>
 
 <style>
 * {
@@ -36,17 +36,17 @@ h1 {
   margin: 0;
 }
 
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
 .card {
   background: #192238;
   border: 1px solid #34425f;
   border-radius: 16px;
   padding: 18px;
   margin-bottom: 15px;
-}
-
-h2 {
-  font-size: 19px;
-  margin-top: 0;
 }
 
 .grid {
@@ -193,6 +193,15 @@ textarea:focus-visible {
   line-height: 1.5;
 }
 
+iframe {
+  width: 100%;
+  height: 440px;
+  background: white;
+  border: 1px solid #53617d;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
 footer {
   text-align: center;
   color: #8290ac;
@@ -234,8 +243,8 @@ footer {
 </section>
 
 <section class="card">
-  <p class="muted">Pending Approvals</p>
-  <div class="stat" id="approvalCount">0</div>
+  <p class="muted">Website Drafts</p>
+  <div class="stat" id="websiteCount">0</div>
 </section>
 
 </div>
@@ -271,26 +280,18 @@ footer {
 
 <h2>🧠 AI CEO</h2>
 
-<p class="muted">
-  Talk to your CEO or issue an explicit command.
-</p>
-
 <div id="chat" class="chat" aria-live="polite">
 
 <div class="message ceo">
 🧠 CEO: Welcome back, Nate.
 
-Money HQ V8.4 is ready.
+Money HQ V8.5 Production Studio is ready.
 
-You can ask about company progress or use:
+We can coordinate internal AI workflows
+and generate website drafts.
 
-Start workflow: followed by your business goal
-
-Status
-
-Stop
-
-Resume
+Use the Production Studio to build
+your first website.
 </div>
 
 </div>
@@ -314,11 +315,76 @@ Resume
 
 <section class="card">
 
+<h2>🌐 Production Studio</h2>
+
+<p class="muted">
+  Generate a complete single-file HTML website.
+  The result is saved as a draft.
+</p>
+
+<label for="websiteName">
+Website Name
+</label>
+
+<input
+  id="websiteName"
+  value="Modern Local Business Website"
+>
+
+<label for="websiteDescription">
+Website Requirements
+</label>
+
+<textarea id="websiteDescription">Create a modern, responsive website for a local service business. Include a navigation menu, hero section, services, about section, clear call to action, and footer. Use professional styling and mobile-friendly layouts.</textarea>
+
+<button id="generateWebsite" class="good">
+  🌐 Generate Website
+</button>
+
+<button id="refreshDeliverables" class="secondary">
+  🔄 Refresh Deliverables
+</button>
+
+<div id="productionStatus" class="output">
+  No website generated yet.
+</div>
+
+<h3>📦 Saved Deliverables</h3>
+
+<div id="deliverables">
+  No deliverables loaded.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>👀 Website Preview</h2>
+
+<p class="warning">
+  Preview is sandboxed.
+  Generated scripts are not executed here.
+</p>
+
+<iframe
+  id="websitePreview"
+  sandbox=""
+  title="Generated website preview"
+></iframe>
+
+<button id="downloadWebsite" class="good" disabled>
+  📥 Download HTML Website
+</button>
+
+</section>
+
+<section class="card">
+
 <h2>🚀 Live Operations</h2>
 
 <label for="goal">Business Goal</label>
 
-<textarea id="goal">Research and evaluate realistic zero-cost business opportunities Money HQ could deliver. Compare website development, AI automation, and digital products.</textarea>
+<textarea id="goal">Research and evaluate realistic zero-cost business opportunities Money HQ could deliver.</textarea>
 
 <button id="launch" class="good">
   🚀 Launch Internal Workflow
@@ -383,11 +449,6 @@ Recurring Business Goal
 
 <h2>✅ Approval Center</h2>
 
-<p class="muted">
-  Review completed work.
-  Approval never automatically publishes.
-</p>
-
 <div id="approvals">
   No approvals loaded.
 </div>
@@ -424,19 +485,20 @@ Recurring Business Goal
 <p>✅ One active Workflow</p>
 <p>✅ Persistent company memory</p>
 <p>✅ Emergency stop</p>
-<p>✅ Approval tracking</p>
+<p>✅ Draft website generation</p>
 
 <p class="warning">
-  Live web research is not connected yet.
-  AI-generated market claims remain unverified.
+  Generated websites require functional,
+  accessibility, and security testing
+  before customer delivery.
 </p>
 
 </section>
 
 <footer>
-  MONEY HQ V8.4
+  MONEY HQ V8.5
   <br>
-  Autonomous CEO Foundation
+  Production Studio
   <br>
   Built for Nate
 </footer>
@@ -452,12 +514,14 @@ const API =
 const $ = id => document.getElementById(id);
 
 let busy = false;
+let selectedWebsite = null;
 
 let company = {
   projects: [],
   tasks: [],
   approvals: [],
-  activity: []
+  activity: [],
+  deliverables: []
 };
 
 function say(text) {
@@ -473,6 +537,11 @@ function setBusy(value) {
         button.disabled = value;
       }
     });
+
+  if (!value) {
+    $("downloadWebsite").disabled =
+      !selectedWebsite;
+  }
 
   say(value ? "● PROCESSING" : "● SYSTEM READY");
 }
@@ -557,8 +626,7 @@ $("briefing").addEventListener(
   "click",
   () => sendCEO(
     "CEO, give me a briefing based on actual " +
-    "company records. What is completed, " +
-    "blocked, and awaiting approval?"
+    "company records and production activity."
   )
 );
 
@@ -571,15 +639,16 @@ async function refreshCompany() {
   renderApprovals();
   renderProjects();
   renderActivity();
+  renderDeliverables();
 
   $("completedCount").textContent =
     company.tasks.filter(
       task => task.status === "completed"
     ).length;
 
-  $("approvalCount").textContent =
-    company.approvals.filter(
-      item => item.status === "pending"
+  $("websiteCount").textContent =
+    company.deliverables.filter(
+      item => item.type === "website"
     ).length;
 }
 
@@ -588,6 +657,151 @@ $("refresh").addEventListener(
   () => safely(refreshCompany)
 );
 
+// ----------------------------------
+// PRODUCTION STUDIO
+// ----------------------------------
+
+$("generateWebsite").addEventListener(
+  "click",
+  () => safely(async () => {
+    const name =
+      $("websiteName").value.trim();
+
+    const description =
+      $("websiteDescription").value.trim();
+
+    if (!name || !description) {
+      throw Error(
+        "Enter website name and requirements."
+      );
+    }
+
+    if (!confirm(
+      "Generate one website draft using Gemini?"
+    )) return;
+
+    $("productionStatus").textContent =
+      "Generating website draft...";
+
+    const result = await api({
+      action: "generate_website",
+      name,
+      description
+    });
+
+    $("productionStatus").textContent =
+      JSON.stringify(result, null, 2);
+
+    await refreshCompany();
+
+    await loadWebsite(result.id);
+  })
+);
+
+$("refreshDeliverables").addEventListener(
+  "click",
+  () => safely(async () => {
+    await refreshCompany();
+  })
+);
+
+function renderDeliverables() {
+  const container = $("deliverables");
+
+  container.replaceChildren();
+
+  if (!company.deliverables.length) {
+    container.textContent =
+      "No deliverables yet.";
+    return;
+  }
+
+  for (const item of company.deliverables) {
+    const card = document.createElement("div");
+    card.className = "item";
+
+    const title = document.createElement("div");
+    title.className = "item-title";
+    title.textContent = item.name;
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent =
+      item.type + " | " + item.status;
+
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = "👀 Open Website";
+
+    button.addEventListener(
+      "click",
+      () => safely(
+        () => loadWebsite(item.id)
+      )
+    );
+
+    card.append(title, meta, button);
+    container.appendChild(card);
+  }
+}
+
+async function loadWebsite(id) {
+  const item = await api({
+    action: "get_deliverable",
+    id
+  });
+
+  selectedWebsite = item;
+
+  // Scripts are disabled inside the preview.
+  $("websitePreview").srcdoc = item.content;
+
+  $("downloadWebsite").disabled = false;
+
+  $("productionStatus").textContent =
+    "Loaded: " + item.name +
+    "\nStatus: " + item.status +
+    "\n\nValidation:\n" +
+    JSON.stringify(item.validation, null, 2);
+}
+
+$("downloadWebsite").addEventListener(
+  "click",
+  () => {
+    if (!selectedWebsite) return;
+
+    const blob = new Blob(
+      [selectedWebsite.content],
+      { type: "text/html;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+
+    link.download =
+      selectedWebsite.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") +
+      ".html";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(
+      () => URL.revokeObjectURL(url),
+      1000
+    );
+  }
+);
+
+// ----------------------------------
+// WORKFLOW OPERATIONS
+// ----------------------------------
+
 async function showProgress() {
   const result = await api({
     action: "workflow_status"
@@ -595,8 +809,6 @@ async function showProgress() {
 
   $("workflowOutput").textContent =
     JSON.stringify(result, null, 2);
-
-  return result;
 }
 
 $("progress").addEventListener(
@@ -617,8 +829,7 @@ $("launch").addEventListener(
     }
 
     if (!confirm(
-      "Launch one internal AI workflow? " +
-      "This can use up to three Gemini requests."
+      "Launch one internal AI workflow?"
     )) return;
 
     const result = await api({
@@ -628,8 +839,6 @@ $("launch").addEventListener(
 
     $("workflowOutput").textContent =
       JSON.stringify(result, null, 2);
-
-    await refreshCompany();
   })
 );
 
@@ -637,7 +846,7 @@ $("stop").addEventListener(
   "click",
   () => safely(async () => {
     if (!confirm(
-      "Enable emergency stop and terminate active work?"
+      "Enable emergency stop?"
     )) return;
 
     const result = await api({
@@ -652,10 +861,6 @@ $("stop").addEventListener(
 $("resume").addEventListener(
   "click",
   () => safely(async () => {
-    if (!confirm(
-      "Allow manual execution again?"
-    )) return;
-
     const result = await api({
       action: "reset_stop"
     });
@@ -666,7 +871,8 @@ $("resume").addEventListener(
 );
 
 async function saveSchedule(enabled) {
-  const goal = $("scheduleGoal").value.trim();
+  const goal =
+    $("scheduleGoal").value.trim();
 
   if (!goal) {
     throw Error("Enter a recurring goal.");
@@ -696,6 +902,10 @@ $("disableSchedule").addEventListener(
   )
 );
 
+// ----------------------------------
+// COMPANY RECORDS
+// ----------------------------------
+
 function makeItem(title, description, meta) {
   const item = document.createElement("div");
   item.className = "item";
@@ -721,11 +931,6 @@ function renderTasks() {
   const container = $("tasks");
   container.replaceChildren();
 
-  if (!company.tasks.length) {
-    container.textContent = "No tasks.";
-    return;
-  }
-
   for (const task of company.tasks) {
     const item = makeItem(
       task.title,
@@ -742,16 +947,15 @@ function renderTasks() {
 
     container.appendChild(item);
   }
+
+  if (!company.tasks.length) {
+    container.textContent = "No tasks.";
+  }
 }
 
 function renderApprovals() {
   const container = $("approvals");
   container.replaceChildren();
-
-  if (!company.approvals.length) {
-    container.textContent = "No approvals.";
-    return;
-  }
 
   for (const approval of company.approvals) {
     const item = makeItem(
@@ -768,7 +972,9 @@ function renderApprovals() {
         const button = document.createElement("button");
 
         button.className =
-          decision === "approved" ? "good" : "danger";
+          decision === "approved"
+            ? "good"
+            : "danger";
 
         button.textContent =
           decision === "approved"
@@ -795,9 +1001,11 @@ function renderApprovals() {
         item.appendChild(button);
       }
 
-      const revision = document.createElement("textarea");
+      const revision =
+        document.createElement("textarea");
+
       revision.placeholder =
-        "Explain what needs improvement.";
+        "Describe what needs improvement.";
 
       const reviseButton =
         document.createElement("button");
@@ -809,15 +1017,14 @@ function renderApprovals() {
       reviseButton.addEventListener(
         "click",
         () => safely(async () => {
-          const instructions = revision.value.trim();
+          const instructions =
+            revision.value.trim();
 
           if (!instructions) {
-            throw Error("Enter revision instructions.");
+            throw Error(
+              "Enter revision instructions."
+            );
           }
-
-          if (!confirm(
-            "Request a new AI review workflow?"
-          )) return;
 
           const result = await api({
             action: "request_revision",
@@ -837,16 +1044,15 @@ function renderApprovals() {
 
     container.appendChild(item);
   }
+
+  if (!company.approvals.length) {
+    container.textContent = "No approvals.";
+  }
 }
 
 function renderProjects() {
   const container = $("projects");
   container.replaceChildren();
-
-  if (!company.projects.length) {
-    container.textContent = "No projects.";
-    return;
-  }
 
   for (const project of company.projects) {
     container.appendChild(
@@ -857,25 +1063,30 @@ function renderProjects() {
       )
     );
   }
+
+  if (!company.projects.length) {
+    container.textContent = "No projects.";
+  }
 }
 
 function renderActivity() {
   const container = $("activity");
   container.replaceChildren();
 
-  if (!company.activity.length) {
-    container.textContent = "No activity.";
-    return;
-  }
-
   for (const event of company.activity) {
     container.appendChild(
       makeItem(
         event.event_type,
         event.message,
-        new Date(event.created_at).toLocaleString()
+        new Date(
+          event.created_at
+        ).toLocaleString()
       )
     );
+  }
+
+  if (!company.activity.length) {
+    container.textContent = "No activity.";
   }
 }
 
