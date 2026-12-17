@@ -2,115 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080e1c">
 <title>Money HQ V9.0</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080e1c;color:#f2f6ff;
- font-family:system-ui,-apple-system,sans-serif;
-}
-header{
- padding:20px 18px 12px;
- background:#101a2d;
- border-bottom:1px solid #283852;
-}
+body{margin:0;background:#080e1c;color:#f2f6ff;font-family:system-ui,-apple-system,sans-serif}
+header{padding:20px 18px 12px;background:#101a2d;border-bottom:1px solid #283852}
 h1{font-size:23px;margin:0;color:#75f0c2}
 h2{font-size:21px;margin:0 0 15px}
 h3{font-size:16px;margin:0 0 10px}
 p{line-height:1.5}
 small,.muted{color:#b6c5dc}
-main{
- max-width:850px;margin:auto;
- padding:18px 15px 110px;
-}
+main{max-width:850px;margin:auto;padding:18px 15px 110px}
 .page{display:none}
 .page.active{display:block}
-.card{
- background:#172339;border:1px solid #30425f;
- border-radius:18px;padding:17px;margin-bottom:15px;
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.metric{font-size:27px;font-weight:800;margin-top:7px}
+.card{background:#172339;border:1px solid #30425f;border-radius:18px;padding:17px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric{font-size:27px;font-weight:800;margin-top:7px;overflow-wrap:anywhere}
 .green{color:#75f0c2}
 .red{color:#ff8296}
 .gold{color:#ffcf79}
 label{display:block;margin:12px 0 6px;font-weight:600}
-input,textarea,select{
- width:100%;padding:13px;border-radius:11px;
- border:1px solid #536684;background:#0d1729;
- color:white;font:inherit;
-}
+input,textarea,select{width:100%;padding:13px;border-radius:11px;border:1px solid #536684;background:#0d1729;color:white;font:inherit}
 textarea{min-height:95px}
-button{
- border:0;border-radius:11px;padding:12px 15px;
- background:#596dff;color:white;font:inherit;
- font-weight:650;cursor:pointer;
-}
+button{border:0;border-radius:11px;padding:12px 15px;background:#596dff;color:white;font:inherit;font-weight:650;cursor:pointer}
 button:disabled{opacity:.45}
-button:focus-visible,input:focus-visible,
-textarea:focus-visible,select:focus-visible{
- outline:3px solid #75f0c2;outline-offset:2px;
-}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #75f0c2;outline-offset:2px}
 .wide{width:100%;margin-top:10px}
 .secondary{background:#354864}
 .danger{background:#a92f50}
 .success{background:#147d5b}
 .row{display:flex;gap:9px;flex-wrap:wrap}
 .row button{flex:1}
-.listitem{
- background:#0c172a;border:1px solid #2d4260;
- border-radius:12px;padding:13px;margin:9px 0;
- overflow-wrap:anywhere;
-}
-details{
- background:#101c30;border-radius:12px;
- padding:13px;margin-top:12px;
-}
+.listitem{background:#0c172a;border:1px solid #2d4260;border-radius:12px;padding:13px;margin:9px 0;overflow-wrap:anywhere}
+details{background:#101c30;border-radius:12px;padding:13px;margin-top:12px}
 summary{cursor:pointer;font-weight:650}
-pre{
- white-space:pre-wrap;overflow-wrap:anywhere;
- font-size:12px;line-height:1.5;
-}
-.chat{
- height:280px;overflow-y:auto;background:#0b1628;
- border-radius:13px;padding:12px;
-}
-.message{
- white-space:pre-wrap;overflow-wrap:anywhere;
- background:#1c3440;padding:12px;border-radius:12px;
- margin-bottom:10px;line-height:1.5;
-}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5}
+.chat{height:280px;overflow-y:auto;background:#0b1628;border-radius:13px;padding:12px}
+.message{white-space:pre-wrap;overflow-wrap:anywhere;background:#1c3440;padding:12px;border-radius:12px;margin-bottom:10px;line-height:1.5}
 .message.user{background:#303f65}
-.nav{
- position:fixed;bottom:0;left:0;right:0;
- display:grid;grid-template-columns:repeat(5,1fr);
- background:#111e33;border-top:1px solid #33445e;
- padding:8px 4px max(8px,env(safe-area-inset-bottom));
- z-index:20;
-}
-.nav button{
- background:transparent;padding:8px 2px;
- font-size:11px;border-radius:9px;
-}
+.nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#111e33;border-top:1px solid #33445e;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:20}
+.nav button{background:transparent;padding:8px 2px;font-size:11px;border-radius:9px}
 .nav button.active{background:#294e55;color:#83ffd0}
 .nav span{display:block;font-size:20px;margin-bottom:3px}
-.department{
- width:100%;text-align:left;margin-bottom:9px;
- background:#233650;
-}
-#preview{
- width:100%;height:390px;border:1px solid #536684;
- border-radius:12px;background:white;
-}
+.department{width:100%;text-align:left;margin-bottom:9px;background:#233650}
+#preview{width:100%;height:390px;border:1px solid #536684;border-radius:12px;background:white}
 .hidden{display:none!important}
 .notice{font-size:13px;color:#ffd58b}
+.statusline{font-size:13px;color:#75f0c2;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:#b6c5dc;padding:14px;text-align:center}
 </style>
 </head>
 
@@ -123,6 +65,7 @@ pre{
 
 <main>
 
+<!-- CASH -->
 <section id="cash" class="page active">
 <h2>💵 Cash</h2>
 <p class="muted">Recorded finances, not estimated earnings.</p>
@@ -130,180 +73,122 @@ pre{
 <div class="card">
 <small>Recorded net profit</small>
 <div id="profit" class="metric green">$0.00</div>
-<small id="ledgerNote">Loading financial records...</small>
+<small id="ledgerNote">Connect to load financial records.</small>
 </div>
 
 <div class="grid">
-<div class="card">
-<small>Income</small>
-<div id="income" class="metric">$0.00</div>
-</div>
-<div class="card">
-<small>Expenses</small>
-<div id="expenses" class="metric red">$0.00</div>
-</div>
-<div class="card">
-<small>Today</small>
-<div id="today" class="metric">$0.00</div>
-</div>
-<div class="card">
-<small>This week</small>
-<div id="week" class="metric">$0.00</div>
-</div>
+<div class="card"><small>Income</small><div id="income" class="metric">$0.00</div></div>
+<div class="card"><small>Expenses</small><div id="expenses" class="metric red">$0.00</div></div>
+<div class="card"><small>Today</small><div id="today" class="metric">$0.00</div></div>
+<div class="card"><small>This week</small><div id="week" class="metric">$0.00</div></div>
 </div>
 
 <div class="card">
 <h3>🎯 Weekly Goal</h3>
-<div id="goalText">$0 / $100</div>
-<progress id="goalProgress" max="100" value="0"
- style="width:100%;height:17px"></progress>
+<div id="goalText">$0.00 / $100.00</div>
+<progress id="goalProgress" max="100" value="0" style="width:100%;height:17px"></progress>
 </div>
 
 <div class="card">
 <h3>➕ Record Money</h3>
-
 <label for="transactionType">Transaction</label>
 <select id="transactionType">
 <option value="income">Money earned</option>
 <option value="expense">Money spent</option>
 </select>
-
 <label for="amount">Amount in USD</label>
-<input id="amount" type="number" min="0.01"
- step="0.01" placeholder="25.00">
-
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="25.00">
 <label for="description">What was it for?</label>
-<input id="description"
- placeholder="Website service, subscription, etc.">
-
-<button id="addTransaction" class="wide success">
-Save Transaction
-</button>
+<input id="description" placeholder="Website service, subscription, etc.">
+<button id="addTransaction" class="wide success">Save Transaction</button>
 
 <ms-copilot-details-accordion summaryBase64="8J+TnCBWaWV3IFRyYW5zYWN0aW9uIEhpc3Rvcnk=" contentBase64="CjxkaXYgaWQ9InRyYW5zYWN0aW9ucyI+PC9kaXY+Cg==">accordion</ms-copilot-details-accordion>
 </div>
 </section>
 
+<!-- AI CENTER -->
 <section id="ai" class="page">
 <h2>🧠 AI Center</h2>
 
 <div class="card">
 <h3>API Usage</h3>
-<p class="muted">
-Actual provider data where available.
-Local usage estimates are labeled.
-</p>
-<div id="providerCards">Loading...</div>
-<button id="refreshUsage" class="wide secondary">
-Refresh API Usage
-</button>
+<p class="muted">Provider balances are shown when available. Local estimates are labeled.</p>
+<div id="providerCards">Connect to load API usage.</div>
+<button id="refreshUsage" class="wide secondary">Refresh API Usage</button>
 <ms-copilot-details-accordion summaryBase64="QWR2YW5jZWQgQVBJIERldGFpbHM=" contentBase64="CjxwcmUgaWQ9InVzYWdlRGV0YWlscyI+PC9wcmU+Cg==">accordion</ms-copilot-details-accordion>
 </div>
 
 <div class="card">
 <h3>👔 CEO Chat</h3>
 <div id="chat" class="chat" aria-live="polite">
-<div class="message">
-CEO: Welcome back, Nate. What are we working on?
+<div class="message">CEO: Welcome back, Nate. What are we working on?</div>
 </div>
-</div>
-
 <label for="ceoInput">Message your CEO</label>
-<textarea id="ceoInput"
- placeholder="CEO, how's business?"></textarea>
-
-<button id="sendCEO" class="wide">
-Send Message
-</button>
-
-<p class="notice">
-To authorize work, use:
-Start workflow: followed by your goal.
-</p>
+<textarea id="ceoInput" placeholder="CEO, how's business?"></textarea>
+<button id="sendCEO" class="wide">Send Message</button>
+<p class="notice">To authorize work, use: Start workflow: followed by your goal.</p>
 </div>
 </section>
 
+<!-- OPERATIONS -->
 <section id="operations" class="page">
 <h2>🏭 Operations</h2>
-<p class="muted">
-Choose a department to open its workspace.
-</p>
+<p class="muted">Choose a department to open its workspace.</p>
 
 <div id="departmentMenu"></div>
 
 <div id="departmentWorkspace" class="card hidden">
-<button id="backDepartments" class="secondary">
-← All Departments
-</button>
-<h2 id="departmentTitle"></h2>
+<button id="backDepartments" class="secondary">← All Departments</button>
+<h2 id="departmentTitle" style="margin-top:18px"></h2>
 <p id="departmentDescription" class="muted"></p>
 <div id="departmentTasks"></div>
 <ms-copilot-details-accordion summaryBase64="Q29tcGxldGVkIFdvcms=" contentBase64="CjxkaXYgaWQ9ImRlcGFydG1lbnRIaXN0b3J5Ij48L2Rpdj4K">accordion</ms-copilot-details-accordion>
 </div>
 </section>
 
+<!-- PRODUCTS -->
 <section id="products" class="page">
 <h2>📦 Products</h2>
 
 <div class="card">
 <h3>Saved Deliverables</h3>
-<div id="productsList"></div>
+<div id="productsList">Connect to load products.</div>
 </div>
 
 <div id="productViewer" class="card hidden">
 <h3 id="productName"></h3>
 <p id="productStatus" class="muted"></p>
-<iframe id="preview" sandbox=""
- title="Website preview"></iframe>
-<button id="download" class="wide success">
-Download HTML
-</button>
+<iframe id="preview" sandbox="" title="Website preview"></iframe>
+<button id="download" class="wide success">Download HTML</button>
 </div>
 </section>
 
+<!-- CONTROL -->
 <section id="control" class="page">
 <h2>⚙️ Control Center</h2>
 
 <div class="card">
 <h3>🔐 Connection</h3>
 <label for="password">Money HQ Password</label>
-<input id="password" type="password"
- autocomplete="off" placeholder="Private password">
-
-<button id="connect" class="wide">
-Connect & Refresh
-</button>
-<p id="connectionStatus" class="muted">
-Not connected.
-</p>
+<input id="password" type="password" autocomplete="off" placeholder="Private password">
+<button id="connect" class="wide">Connect & Refresh</button>
+<p id="connectionStatus" class="statusline">Not connected.</p>
 </div>
 
 <div class="card">
 <h3>🚀 Active Operation</h3>
 <label for="workflowGoal">Business Goal</label>
-<textarea id="workflowGoal">
-Research realistic zero-cost business opportunities for Money HQ.
-</textarea>
-
-<button id="launch" class="wide success">
-Launch Workflow
-</button>
-<button id="checkProgress" class="wide secondary">
-Check Progress
-</button>
-<button id="stop" class="wide danger">
-Emergency Stop
-</button>
-<button id="resume" class="wide secondary">
-Reset Emergency Stop
-</button>
-
+<textarea id="workflowGoal">Research realistic zero-cost business opportunities for Money HQ.</textarea>
+<button id="launch" class="wide success">Launch Workflow</button>
+<button id="checkProgress" class="wide secondary">Check Progress</button>
+<button id="stop" class="wide danger">Emergency Stop</button>
+<button id="resume" class="wide secondary">Reset Emergency Stop</button>
 <pre id="workflowStatus">No status loaded.</pre>
 </div>
 
 <div class="card">
 <h3>✅ Pending Approvals</h3>
-<div id="approvals"></div>
+<div id="approvals">Connect to load approvals.</div>
 </div>
 
 <ms-copilot-details-accordion summaryBase64="8J+Xgu+4jyBBZHZhbmNlZDogQ29tcGFueSBIaXN0b3J5" contentBase64="CjxkaXYgaWQ9ImFjdGl2aXR5Ij48L2Rpdj4K">accordion</ms-copilot-details-accordion>
@@ -312,29 +197,17 @@ Reset Emergency Stop
 </main>
 
 <nav class="nav" aria-label="Main navigation">
-<button class="active" data-page="cash">
-<span>💵</span>Cash
-</button>
-<button data-page="ai">
-<span>🧠</span>AI
-</button>
-<button data-page="operations">
-<span>🏭</span>Ops
-</button>
-<button data-page="products">
-<span>📦</span>Products
-</button>
-<button data-page="control">
-<span>⚙️</span>Control
-</button>
+<button class="active" data-page="cash"><span>💵</span>Cash</button>
+<button data-page="ai"><span>🧠</span>AI</button>
+<button data-page="operations"><span>🏭</span>Ops</button>
+<button data-page="products"><span>📦</span>Products</button>
+<button data-page="control"><span>⚙️</span>Control</button>
 </nav>
 
 <script>
 "use strict";
 
-const API =
-  "https://money-hq-brain.m7rw7y7sfz.workers.dev";
-
+const API = "https://money-hq-brain.m7rw7y7sfz.workers.dev";
 const $ = id => document.getElementById(id);
 
 const departments = {
@@ -349,26 +222,48 @@ const departments = {
 };
 
 let company = {
-  tasks: [], approvals: [], activity: [],
-  projects: [], deliverables: []
+  tasks: [],
+  approvals: [],
+  activity: [],
+  projects: [],
+  deliverables: []
 };
 
 let selectedProduct = null;
 let currentDepartment = null;
 let busy = false;
 
-const money = cents =>
-  new Intl.NumberFormat("en-US", {
+function money(cents) {
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD"
   }).format((Number(cents) || 0) / 100);
+}
 
 function message(text) {
-  $("connectionStatus").textContent = text;
+  const element = $("connectionStatus");
+  if (element) element.textContent = text;
+}
+
+function clearElement(id) {
+  const element = $(id);
+  if (!element) {
+    console.warn("Missing element:", id);
+    return null;
+  }
+  element.replaceChildren();
+  return element;
+}
+
+function makeEmpty(text) {
+  const element = document.createElement("div");
+  element.className = "empty";
+  element.textContent = text;
+  return element;
 }
 
 async function api(payload) {
-  const password = $("password").value;
+  const password = $("password")?.value || "";
 
   if (!password) {
     throw Error("Enter your password in Control.");
@@ -383,9 +278,15 @@ async function api(payload) {
     body: JSON.stringify(payload)
   });
 
-  const data = await response.json();
+  let data;
 
-  if (!response.ok) {
+  try {
+    data = await response.json();
+  } catch {
+    throw Error("Backend returned invalid JSON.");
+  }
+
+  if (!response.ok || data.success === false) {
     throw Error(data.error || "Request failed");
   }
 
@@ -399,8 +300,9 @@ async function safe(task) {
   try {
     await task();
   } catch (error) {
-    message("❌ " + error.message);
-    alert(error.message);
+    const text = error?.message || "Unknown error";
+    message("❌ " + text);
+    alert(text);
   } finally {
     busy = false;
   }
@@ -411,71 +313,69 @@ function item(title, detail, meta = "") {
   box.className = "listitem";
 
   const heading = document.createElement("strong");
-  heading.textContent = title;
+  heading.textContent = title || "Untitled";
 
   const body = document.createElement("p");
   body.className = "muted";
   body.textContent = detail || "";
 
   const small = document.createElement("small");
-  small.textContent = meta;
+  small.textContent = meta || "";
 
   box.append(heading, body, small);
   return box;
 }
 
 function showPage(page) {
-  document.querySelectorAll(".page")
-    .forEach(el => {
-      el.classList.toggle("active", el.id === page);
-    });
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.toggle("active", el.id === page);
+  });
 
-  document.querySelectorAll(".nav button")
-    .forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.page === page
-      );
-    });
+  document.querySelectorAll(".nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
 
   window.scrollTo(0, 0);
 }
 
-document.querySelectorAll(".nav button")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      showPage(button.dataset.page);
-    });
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
   });
+});
 
 async function refreshFinance() {
   const result = await api({ action: "finance" });
 
   $("profit").textContent = money(result.profitCents);
   $("income").textContent = money(result.revenueCents);
-  $("expenses").textContent =
-    money(result.expensesCents);
-  $("today").textContent =
-    money(result.todayNetCents);
-  $("week").textContent =
-    money(result.weekNetCents);
+  $("expenses").textContent = money(result.expensesCents);
+  $("today").textContent = money(result.todayNetCents);
+  $("week").textContent = money(result.weekNetCents);
 
   const progress = Math.max(
     0,
-    Math.min(100, result.weekNetCents / 100)
+    Math.min(100, Number(result.weekNetCents || 0) / 100)
   );
 
   $("goalProgress").value = progress;
-
   $("goalText").textContent =
     money(result.weekNetCents) + " / $100.00";
 
-  $("ledgerNote").textContent = result.note;
+  $("ledgerNote").textContent =
+    result.note || "Recorded transactions only.";
 
-  const container = $("transactions");
-  container.replaceChildren();
+  const container = clearElement("transactions");
+  if (!container) return;
 
-  for (const t of result.transactions) {
+  const transactions = Array.isArray(result.transactions)
+    ? result.transactions
+    : [];
+
+  for (const t of transactions) {
     container.appendChild(item(
       t.description,
       (t.type === "income" ? "+" : "-") +
@@ -484,60 +384,58 @@ async function refreshFinance() {
     ));
   }
 
-  if (!result.transactions.length) {
-    container.textContent =
-      "No recorded transactions yet.";
+  if (!transactions.length) {
+    container.appendChild(
+      makeEmpty("No recorded transactions yet.")
+    );
   }
 }
 
-$("addTransaction").addEventListener(
-  "click",
-  () => safe(async () => {
-    const amount = Number($("amount").value);
-    const description =
-      $("description").value.trim();
+$("addTransaction").addEventListener("click", () => safe(async () => {
+  const amount = Number($("amount").value);
+  const description = $("description").value.trim();
 
-    if (
-      !Number.isFinite(amount) ||
-      amount <= 0 ||
-      !description
-    ) {
-      throw Error("Enter a valid amount and description.");
-    }
+  if (!Number.isFinite(amount) || amount <= 0 || !description) {
+    throw Error("Enter a valid amount and description.");
+  }
 
-    await api({
-      action: "add_transaction",
-      type: $("transactionType").value,
-      amount,
-      description
-    });
+  await api({
+    action: "add_transaction",
+    type: $("transactionType").value,
+    amount,
+    description
+  });
 
-    $("amount").value = "";
-    $("description").value = "";
+  $("amount").value = "";
+  $("description").value = "";
 
-    await refreshFinance();
-  })
-);
+  await refreshFinance();
+}));
 
 async function refreshUsage() {
-  const data = await api({
-    action: "provider_usage"
-  });
+  const data = await api({ action: "provider_usage" });
 
   $("usageDetails").textContent =
     JSON.stringify(data, null, 2);
 
-  const container = $("providerCards");
-  container.replaceChildren();
+  const container = clearElement("providerCards");
+  if (!container) return;
+
+  const records = Array.isArray(data.records)
+    ? data.records
+    : [];
 
   for (const provider of [
-    "gemini", "groq", "cloudflare", "openrouter"
+    "gemini",
+    "groq",
+    "cloudflare",
+    "openrouter"
   ]) {
-    const records = data.records.filter(
+    const matching = records.filter(
       r => r.provider === provider
     );
 
-    const used = records.reduce(
+    const used = matching.reduce(
       (sum, r) => sum + Number(r.requests || 0),
       0
     );
@@ -550,6 +448,7 @@ async function refreshUsage() {
       data.openrouter?.freeModelDaily
     ) {
       const free = data.openrouter.freeModelDaily;
+
       detail +=
         "\nFree requests remaining: " +
         String(free.remaining ?? "Unknown");
@@ -561,7 +460,7 @@ async function refreshUsage() {
     container.appendChild(item(
       provider.toUpperCase(),
       detail,
-      "Local cap: " + data.perProviderCap
+      "Local cap: " + (data.perProviderCap ?? "Unknown")
     ));
   }
 }
@@ -578,28 +477,37 @@ function addChat(role, text) {
   $("chat").scrollTop = $("chat").scrollHeight;
 }
 
-$("sendCEO").addEventListener(
-  "click",
-  () => safe(async () => {
-    const text = $("ceoInput").value.trim();
-    if (!text) return;
+$("sendCEO").addEventListener("click", () => safe(async () => {
+  const text = $("ceoInput").value.trim();
+  if (!text) return;
 
-    addChat("user", text);
-    $("ceoInput").value = "";
+  addChat("user", text);
+  $("ceoInput").value = "";
 
-    const result = await api({
-      action: "ceo_chat",
-      message: text
-    });
+  const result = await api({
+    action: "ceo_chat",
+    message: text
+  });
 
-    addChat("ceo", result.reply);
-  })
-);
+  addChat("ceo", result.reply || "No response returned.");
+}));
 
 async function refreshCompany() {
-  company = await api({
+  const result = await api({
     action: "company_snapshot"
   });
+
+  company = {
+    tasks: Array.isArray(result?.tasks) ? result.tasks : [],
+    approvals: Array.isArray(result?.approvals)
+      ? result.approvals : [],
+    activity: Array.isArray(result?.activity)
+      ? result.activity : [],
+    projects: Array.isArray(result?.projects)
+      ? result.projects : [],
+    deliverables: Array.isArray(result?.deliverables)
+      ? result.deliverables : []
+  };
 
   renderDepartments();
   renderProducts();
@@ -608,38 +516,42 @@ async function refreshCompany() {
 }
 
 function renderDepartments() {
-  const menu = $("departmentMenu");
-  menu.replaceChildren();
+  const menu = clearElement("departmentMenu");
+  if (!menu) return;
 
   for (const [name, description] of
        Object.entries(departments)) {
+
     const button = document.createElement("button");
     button.className = "department";
     button.textContent = "▸ " + name;
 
     button.addEventListener("click", () => {
       currentDepartment = name;
+
       $("departmentTitle").textContent = name;
       $("departmentDescription").textContent =
         description;
 
       $("departmentMenu").classList.add("hidden");
-      $("departmentWorkspace")
-        .classList.remove("hidden");
+      $("departmentWorkspace").classList.remove("hidden");
 
       renderDepartmentTasks();
     });
 
     menu.appendChild(button);
   }
+
+  if (currentDepartment) {
+    renderDepartmentTasks();
+  }
 }
 
 function renderDepartmentTasks() {
-  const active = $("departmentTasks");
-  const history = $("departmentHistory");
+  const active = clearElement("departmentTasks");
+  const history = clearElement("departmentHistory");
 
-  active.replaceChildren();
-  history.replaceChildren();
+  if (!active || !history) return;
 
   const tasks = company.tasks.filter(
     t => t.department === currentDepartment
@@ -669,25 +581,27 @@ function renderDepartmentTasks() {
   }
 
   if (!active.children.length) {
-    active.textContent = "No active assignments.";
+    active.appendChild(
+      makeEmpty("No active assignments.")
+    );
   }
 
   if (!history.children.length) {
-    history.textContent = "No completed work.";
+    history.appendChild(
+      makeEmpty("No completed work.")
+    );
   }
 }
 
-$("backDepartments").addEventListener(
-  "click",
-  () => {
-    $("departmentWorkspace").classList.add("hidden");
-    $("departmentMenu").classList.remove("hidden");
-  }
-);
+$("backDepartments").addEventListener("click", () => {
+  $("departmentWorkspace").classList.add("hidden");
+  $("departmentMenu").classList.remove("hidden");
+  currentDepartment = null;
+});
 
 function renderProducts() {
-  const container = $("productsList");
-  container.replaceChildren();
+  const container = clearElement("productsList");
+  if (!container) return;
 
   for (const product of company.deliverables) {
     const box = item(
@@ -700,100 +614,94 @@ function renderProducts() {
     button.textContent = "Open Product";
     button.className = "wide secondary";
 
-    button.addEventListener(
-      "click",
-      () => safe(async () => {
-        selectedProduct = await api({
-          action: "get_deliverable",
-          id: product.id
-        });
+    button.addEventListener("click", () => safe(async () => {
+      selectedProduct = await api({
+        action: "get_deliverable",
+        id: product.id
+      });
 
-        $("productName").textContent =
-          selectedProduct.name;
+      $("productName").textContent =
+        selectedProduct.name || "Untitled";
 
-        $("productStatus").textContent =
-          selectedProduct.status;
+      $("productStatus").textContent =
+        selectedProduct.status || "";
 
-        $("preview").srcdoc =
-          selectedProduct.content;
+      $("preview").srcdoc =
+        selectedProduct.content || "";
 
-        $("productViewer").classList.remove("hidden");
-      })
-    );
+      $("productViewer").classList.remove("hidden");
+    }));
 
     box.appendChild(button);
     container.appendChild(box);
   }
 
   if (!company.deliverables.length) {
-    container.textContent = "No products yet.";
+    container.appendChild(
+      makeEmpty("No products yet.")
+    );
   }
 }
 
-$("download").addEventListener(
-  "click",
-  () => {
-    if (!selectedProduct) return;
+$("download").addEventListener("click", () => {
+  if (!selectedProduct) return;
 
-    const blob = new Blob(
-      [selectedProduct.content],
-      { type: "text/html;charset=utf-8" }
-    );
+  const blob = new Blob(
+    [selectedProduct.content || ""],
+    { type: "text/html;charset=utf-8" }
+  );
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
 
-    link.href = url;
-    link.download = "money-hq-website.html";
+  link.href = url;
+  link.download = "money-hq-website.html";
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 
-    setTimeout(
-      () => URL.revokeObjectURL(url),
-      1000
-    );
-  }
-);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 
 function renderApprovals() {
-  const container = $("approvals");
-  container.replaceChildren();
+  const container = clearElement("approvals");
+  if (!container) return;
 
-  for (const approval of company.approvals.filter(
+  const pending = company.approvals.filter(
     a => a.status === "pending"
-  )) {
+  );
+
+  for (const approval of pending) {
     const box = item(
       approval.title,
       approval.description,
       approval.status
     );
 
-    for (const decision of ["approved", "rejected"]) {
+    for (const decision of [
+      "approved",
+      "rejected"
+    ]) {
       const button = document.createElement("button");
+
       button.textContent =
         decision === "approved" ? "Approve" : "Reject";
 
       button.className =
-        decision === "approved"
-          ? "success"
-          : "danger";
+        decision === "approved" ? "success" : "danger";
 
-      button.addEventListener(
-        "click",
-        () => safe(async () => {
-          if (!confirm("Record " + decision + "?")) return;
+      button.addEventListener("click", () => safe(async () => {
+        if (!confirm("Record " + decision + "?")) return;
 
-          await api({
-            action: "decide_approval",
-            id: approval.id,
-            decision
-          });
+        await api({
+          action: "decide_approval",
+          id: approval.id,
+          decision
+        });
 
-          await refreshCompany();
-        })
-      );
+        await refreshCompany();
+      }));
 
       box.appendChild(button);
     }
@@ -801,14 +709,16 @@ function renderApprovals() {
     container.appendChild(box);
   }
 
-  if (!container.children.length) {
-    container.textContent = "Nothing awaiting approval.";
+  if (!pending.length) {
+    container.appendChild(
+      makeEmpty("Nothing awaiting approval.")
+    );
   }
 }
 
 function renderActivity() {
-  const container = $("activity");
-  container.replaceChildren();
+  const container = clearElement("activity");
+  if (!container) return;
 
   for (const event of company.activity) {
     container.appendChild(item(
@@ -819,7 +729,9 @@ function renderActivity() {
   }
 
   if (!company.activity.length) {
-    container.textContent = "No activity recorded.";
+    container.appendChild(
+      makeEmpty("No activity recorded.")
+    );
   }
 }
 
@@ -832,72 +744,83 @@ async function checkProgress() {
     JSON.stringify(result, null, 2);
 }
 
-$("launch").addEventListener(
-  "click",
-  () => safe(async () => {
-    const goal = $("workflowGoal").value.trim();
-    if (!goal) throw Error("Enter a goal.");
+$("launch").addEventListener("click", () => safe(async () => {
+  const goal = $("workflowGoal").value.trim();
 
-    if (!confirm(
-      "Launch one internal AI workflow?"
-    )) return;
+  if (!goal) throw Error("Enter a goal.");
 
-    const result = await api({
-      action: "launch_workflow",
-      goal
-    });
+  if (!confirm("Launch one internal AI workflow?")) return;
 
-    $("workflowStatus").textContent =
-      JSON.stringify(result, null, 2);
-  })
-);
+  const result = await api({
+    action: "launch_workflow",
+    goal
+  });
+
+  $("workflowStatus").textContent =
+    JSON.stringify(result, null, 2);
+}));
 
 $("checkProgress").addEventListener(
   "click",
   () => safe(checkProgress)
 );
 
-$("stop").addEventListener(
-  "click",
-  () => safe(async () => {
-    if (!confirm("Stop active execution?")) return;
+$("stop").addEventListener("click", () => safe(async () => {
+  if (!confirm("Stop active execution?")) return;
 
-    const result = await api({
-      action: "stop_workflow"
-    });
+  const result = await api({
+    action: "stop_workflow"
+  });
 
-    $("workflowStatus").textContent =
-      JSON.stringify(result, null, 2);
-  })
-);
+  $("workflowStatus").textContent =
+    JSON.stringify(result, null, 2);
+}));
 
-$("resume").addEventListener(
-  "click",
-  () => safe(async () => {
-    const result = await api({
-      action: "reset_stop"
-    });
+$("resume").addEventListener("click", () => safe(async () => {
+  const result = await api({
+    action: "reset_stop"
+  });
 
-    $("workflowStatus").textContent =
-      JSON.stringify(result, null, 2);
-  })
-);
+  $("workflowStatus").textContent =
+    JSON.stringify(result, null, 2);
+}));
 
 $("refreshUsage").addEventListener(
   "click",
   () => safe(refreshUsage)
 );
 
-$("connect").addEventListener(
-  "click",
-  () => safe(async () => {
-    await refreshFinance();
-    await refreshUsage();
-    await refreshCompany();
+$("connect").addEventListener("click", () => safe(async () => {
+  const errors = [];
+  let successes = 0;
 
-    message("✅ Money HQ connected.");
-  })
-);
+  // Load sections independently so one error
+  // cannot prevent the other sections from loading.
+  const sections = [
+    ["Cash", refreshFinance],
+    ["API Usage", refreshUsage],
+    ["Company Records", refreshCompany]
+  ];
+
+  for (const [name, loader] of sections) {
+    try {
+      await loader();
+      successes++;
+    } catch (error) {
+      errors.push(name + ": " + error.message);
+      console.error(name + " failed:", error);
+    }
+  }
+
+  if (errors.length) {
+    message(
+      "⚠️ Loaded " + successes + "/3 sections.\n" +
+      errors.join("\n")
+    );
+  } else {
+    message("✅ Money HQ connected. All sections loaded.");
+  }
+}));
 
 async function checkBackend() {
   const response = await fetch(
@@ -905,17 +828,17 @@ async function checkBackend() {
     { cache: "no-store" }
   );
 
+  if (!response.ok) {
+    throw Error("Backend unavailable.");
+  }
+
   const data = await response.json();
 
-  message(
-    "Backend: V" + data.version
-  );
+  message("Backend: V" + (data.version || "Unknown"));
 }
 
-// Cash is the default screen.
-// No automatic API calls are made until
-// the owner enters the password.
-
+// Cash opens first.
+// No authenticated API calls until password entry.
 checkBackend().catch(() => {
   message("Backend check unavailable.");
 });
