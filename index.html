@@ -1,509 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
-
-<title>Money HQ V8.5</title>
+<meta name="theme-color" content="#080e1c">
+<title>Money HQ V9.0</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e1c;color:#f2f6ff;
+ font-family:system-ui,-apple-system,sans-serif;
 }
-
-body {
-  margin: 0;
-  padding: 15px;
-  background: #0b1020;
-  color: #f1f5ff;
-  font-family: system-ui, sans-serif;
+header{
+ padding:20px 18px 12px;
+ background:#101a2d;
+ border-bottom:1px solid #283852;
 }
-
-main {
-  max-width: 900px;
-  margin: auto;
+h1{font-size:23px;margin:0;color:#75f0c2}
+h2{font-size:21px;margin:0 0 15px}
+h3{font-size:16px;margin:0 0 10px}
+p{line-height:1.5}
+small,.muted{color:#b6c5dc}
+main{
+ max-width:850px;margin:auto;
+ padding:18px 15px 110px;
 }
-
-header {
-  text-align: center;
-  padding: 20px 0;
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:#172339;border:1px solid #30425f;
+ border-radius:18px;padding:17px;margin-bottom:15px;
 }
-
-h1 {
-  color: #70f5c3;
-  margin: 0;
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
 }
-
-h2 {
-  font-size: 19px;
-  margin-top: 0;
+.metric{font-size:27px;font-weight:800;margin-top:7px}
+.green{color:#75f0c2}
+.red{color:#ff8296}
+.gold{color:#ffcf79}
+label{display:block;margin:12px 0 6px;font-weight:600}
+input,textarea,select{
+ width:100%;padding:13px;border-radius:11px;
+ border:1px solid #536684;background:#0d1729;
+ color:white;font:inherit;
 }
-
-.card {
-  background: #192238;
-  border: 1px solid #34425f;
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 15px;
+textarea{min-height:95px}
+button{
+ border:0;border-radius:11px;padding:12px 15px;
+ background:#596dff;color:white;font:inherit;
+ font-weight:650;cursor:pointer;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(135px, 1fr));
-  gap: 12px;
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+ outline:3px solid #75f0c2;outline-offset:2px;
 }
-
-.stat {
-  font-size: 27px;
-  font-weight: bold;
-  color: #70f5c3;
+.wide{width:100%;margin-top:10px}
+.secondary{background:#354864}
+.danger{background:#a92f50}
+.success{background:#147d5b}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row button{flex:1}
+.listitem{
+ background:#0c172a;border:1px solid #2d4260;
+ border-radius:12px;padding:13px;margin:9px 0;
+ overflow-wrap:anywhere;
 }
-
-.muted {
-  color: #b5c2db;
-  font-size: 14px;
-  line-height: 1.5;
+details{
+ background:#101c30;border-radius:12px;
+ padding:13px;margin-top:12px;
 }
-
-.status {
-  color: #70f5c3;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+summary{cursor:pointer;font-weight:650}
+pre{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ font-size:12px;line-height:1.5;
 }
-
-.warning {
-  color: #ffd18a;
-  font-size: 14px;
+.chat{
+ height:280px;overflow-y:auto;background:#0b1628;
+ border-radius:13px;padding:12px;
 }
-
-label {
-  display: block;
-  margin: 12px 0 6px;
-  font-weight: 600;
+.message{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ background:#1c3440;padding:12px;border-radius:12px;
+ margin-bottom:10px;line-height:1.5;
 }
-
-input, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #53617d;
-  border-radius: 10px;
-  background: #0b1426;
-  color: white;
-  font: inherit;
+.message.user{background:#303f65}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:grid;grid-template-columns:repeat(5,1fr);
+ background:#111e33;border-top:1px solid #33445e;
+ padding:8px 4px max(8px,env(safe-area-inset-bottom));
+ z-index:20;
 }
-
-textarea {
-  min-height: 95px;
+.nav button{
+ background:transparent;padding:8px 2px;
+ font-size:11px;border-radius:9px;
 }
-
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 10px;
-  background: #596dff;
-  color: white;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
+.nav button.active{background:#294e55;color:#83ffd0}
+.nav span{display:block;font-size:20px;margin-bottom:3px}
+.department{
+ width:100%;text-align:left;margin-bottom:9px;
+ background:#233650;
 }
-
-button.secondary {
-  background: #354563;
+#preview{
+ width:100%;height:390px;border:1px solid #536684;
+ border-radius:12px;background:white;
 }
-
-button.good {
-  background: #13845f;
-}
-
-button.danger {
-  background: #ae3453;
-}
-
-button:disabled {
-  opacity: 0.45;
-}
-
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid #70f5c3;
-  outline-offset: 2px;
-}
-
-.chat {
-  background: #0a1324;
-  border-radius: 12px;
-  padding: 14px;
-  min-height: 190px;
-  max-height: 450px;
-  overflow-y: auto;
-}
-
-.message {
-  padding: 12px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-}
-
-.message.user {
-  background: #354563;
-  margin-left: 18px;
-}
-
-.message.ceo {
-  background: #173e38;
-  margin-right: 18px;
-}
-
-.item {
-  background: #0b1426;
-  border: 1px solid #354563;
-  border-radius: 12px;
-  padding: 14px;
-  margin-top: 12px;
-}
-
-.item-title {
-  font-weight: bold;
-}
-
-.meta {
-  color: #b5c2db;
-  font-size: 13px;
-  margin-top: 6px;
-}
-
-.output {
-  background: #0a1324;
-  border-radius: 10px;
-  padding: 13px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 350px;
-  overflow-y: auto;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-iframe {
-  width: 100%;
-  height: 440px;
-  background: white;
-  border: 1px solid #53617d;
-  border-radius: 12px;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  color: #8290ac;
-  font-size: 12px;
-  padding: 20px;
-}
+.hidden{display:none!important}
+.notice{font-size:13px;color:#ffd58b}
 </style>
 </head>
 
 <body>
 
-<main>
-
 <header>
-  <h1>🏢 MONEY HQ</h1>
-  <p class="muted">
-    Nate's AI Company Headquarters
-  </p>
-  <p id="status" class="status">
-    ● SYSTEM READY
-  </p>
+<h1>🏢 MONEY HQ</h1>
+<small>Nate's Business Command Center · V9.0</small>
 </header>
 
+<main>
+
+<section id="cash" class="page active">
+<h2>💵 Cash</h2>
+<p class="muted">Recorded finances, not estimated earnings.</p>
+
+<div class="card">
+<small>Recorded net profit</small>
+<div id="profit" class="metric green">$0.00</div>
+<small id="ledgerNote">Loading financial records...</small>
+</div>
+
 <div class="grid">
-
-<section class="card">
-  <p class="muted">Starting Budget</p>
-  <div class="stat">$0</div>
-</section>
-
-<section class="card">
-  <p class="muted">Weekly Goal</p>
-  <div class="stat">$100</div>
-</section>
-
-<section class="card">
-  <p class="muted">Completed Tasks</p>
-  <div class="stat" id="completedCount">0</div>
-</section>
-
-<section class="card">
-  <p class="muted">Website Drafts</p>
-  <div class="stat" id="websiteCount">0</div>
-</section>
-
+<div class="card">
+<small>Income</small>
+<div id="income" class="metric">$0.00</div>
+</div>
+<div class="card">
+<small>Expenses</small>
+<div id="expenses" class="metric red">$0.00</div>
+</div>
+<div class="card">
+<small>Today</small>
+<div id="today" class="metric">$0.00</div>
+</div>
+<div class="card">
+<small>This week</small>
+<div id="week" class="metric">$0.00</div>
+</div>
 </div>
 
-<section class="card">
+<div class="card">
+<h3>🎯 Weekly Goal</h3>
+<div id="goalText">$0 / $100</div>
+<progress id="goalProgress" max="100" value="0"
+ style="width:100%;height:17px"></progress>
+</div>
 
-<h2>🔐 Company Connection</h2>
+<div class="card">
+<h3>➕ Record Money</h3>
 
-<label for="password">Access Password</label>
+<label for="transactionType">Transaction</label>
+<select id="transactionType">
+<option value="income">Money earned</option>
+<option value="expense">Money spent</option>
+</select>
 
-<input
-  id="password"
-  type="password"
-  autocomplete="off"
-  placeholder="Money HQ password"
->
+<label for="amount">Amount in USD</label>
+<input id="amount" type="number" min="0.01"
+ step="0.01" placeholder="25.00">
 
-<button id="checkBackend" class="secondary">
-  🌐 Check Backend
+<label for="description">What was it for?</label>
+<input id="description"
+ placeholder="Website service, subscription, etc.">
+
+<button id="addTransaction" class="wide success">
+Save Transaction
 </button>
 
-<button id="refresh" class="secondary">
-  🔄 Refresh Company
-</button>
+<ms-copilot-details-accordion summaryBase64="8J+TnCBWaWV3IFRyYW5zYWN0aW9uIEhpc3Rvcnk=" contentBase64="CjxkaXYgaWQ9InRyYW5zYWN0aW9ucyI+PC9kaXY+Cg==">accordion</ms-copilot-details-accordion>
+</div>
+</section>
 
-<p id="connection" class="status">
-  Not connected.
+<section id="ai" class="page">
+<h2>🧠 AI Center</h2>
+
+<div class="card">
+<h3>API Usage</h3>
+<p class="muted">
+Actual provider data where available.
+Local usage estimates are labeled.
 </p>
-
-</section>
-
-<section class="card">
-
-<h2>🧠 AI CEO</h2>
-
-<div id="chat" class="chat" aria-live="polite">
-
-<div class="message ceo">
-🧠 CEO: Welcome back, Nate.
-
-Money HQ V8.5 Production Studio is ready.
-
-We can coordinate internal AI workflows
-and generate website drafts.
-
-Use the Production Studio to build
-your first website.
+<div id="providerCards">Loading...</div>
+<button id="refreshUsage" class="wide secondary">
+Refresh API Usage
+</button>
+<ms-copilot-details-accordion summaryBase64="QWR2YW5jZWQgQVBJIERldGFpbHM=" contentBase64="CjxwcmUgaWQ9InVzYWdlRGV0YWlscyI+PC9wcmU+Cg==">accordion</ms-copilot-details-accordion>
 </div>
 
+<div class="card">
+<h3>👔 CEO Chat</h3>
+<div id="chat" class="chat" aria-live="polite">
+<div class="message">
+CEO: Welcome back, Nate. What are we working on?
+</div>
 </div>
 
 <label for="ceoInput">Message your CEO</label>
+<textarea id="ceoInput"
+ placeholder="CEO, how's business?"></textarea>
 
-<textarea
-  id="ceoInput"
-  placeholder="CEO, what's our next priority?"
-></textarea>
-
-<button id="sendCEO">
-  💬 Send Message
+<button id="sendCEO" class="wide">
+Send Message
 </button>
 
-<button id="briefing" class="secondary">
-  📊 Company Briefing
-</button>
-
+<p class="notice">
+To authorize work, use:
+Start workflow: followed by your goal.
+</p>
+</div>
 </section>
 
-<section class="card">
-
-<h2>🌐 Production Studio</h2>
-
+<section id="operations" class="page">
+<h2>🏭 Operations</h2>
 <p class="muted">
-  Generate a complete single-file HTML website.
-  The result is saved as a draft.
+Choose a department to open its workspace.
 </p>
 
-<label for="websiteName">
-Website Name
-</label>
+<div id="departmentMenu"></div>
 
-<input
-  id="websiteName"
-  value="Modern Local Business Website"
->
-
-<label for="websiteDescription">
-Website Requirements
-</label>
-
-<textarea id="websiteDescription">Create a modern, responsive website for a local service business. Include a navigation menu, hero section, services, about section, clear call to action, and footer. Use professional styling and mobile-friendly layouts.</textarea>
-
-<button id="generateWebsite" class="good">
-  🌐 Generate Website
+<div id="departmentWorkspace" class="card hidden">
+<button id="backDepartments" class="secondary">
+← All Departments
 </button>
-
-<button id="refreshDeliverables" class="secondary">
-  🔄 Refresh Deliverables
-</button>
-
-<div id="productionStatus" class="output">
-  No website generated yet.
+<h2 id="departmentTitle"></h2>
+<p id="departmentDescription" class="muted"></p>
+<div id="departmentTasks"></div>
+<ms-copilot-details-accordion summaryBase64="Q29tcGxldGVkIFdvcms=" contentBase64="CjxkaXYgaWQ9ImRlcGFydG1lbnRIaXN0b3J5Ij48L2Rpdj4K">accordion</ms-copilot-details-accordion>
 </div>
-
-<h3>📦 Saved Deliverables</h3>
-
-<div id="deliverables">
-  No deliverables loaded.
-</div>
-
 </section>
 
-<section class="card">
+<section id="products" class="page">
+<h2>📦 Products</h2>
 
-<h2>👀 Website Preview</h2>
+<div class="card">
+<h3>Saved Deliverables</h3>
+<div id="productsList"></div>
+</div>
 
-<p class="warning">
-  Preview is sandboxed.
-  Generated scripts are not executed here.
+<div id="productViewer" class="card hidden">
+<h3 id="productName"></h3>
+<p id="productStatus" class="muted"></p>
+<iframe id="preview" sandbox=""
+ title="Website preview"></iframe>
+<button id="download" class="wide success">
+Download HTML
+</button>
+</div>
+</section>
+
+<section id="control" class="page">
+<h2>⚙️ Control Center</h2>
+
+<div class="card">
+<h3>🔐 Connection</h3>
+<label for="password">Money HQ Password</label>
+<input id="password" type="password"
+ autocomplete="off" placeholder="Private password">
+
+<button id="connect" class="wide">
+Connect & Refresh
+</button>
+<p id="connectionStatus" class="muted">
+Not connected.
 </p>
-
-<iframe
-  id="websitePreview"
-  sandbox=""
-  title="Generated website preview"
-></iframe>
-
-<button id="downloadWebsite" class="good" disabled>
-  📥 Download HTML Website
-</button>
-
-</section>
-
-<section class="card">
-
-<h2>🚀 Live Operations</h2>
-
-<label for="goal">Business Goal</label>
-
-<textarea id="goal">Research and evaluate realistic zero-cost business opportunities Money HQ could deliver.</textarea>
-
-<button id="launch" class="good">
-  🚀 Launch Internal Workflow
-</button>
-
-<button id="progress" class="secondary">
-  📡 Check Live Progress
-</button>
-
-<button id="stop" class="danger">
-  🛑 Emergency Stop
-</button>
-
-<button id="resume" class="secondary">
-  🔓 Reset Emergency Stop
-</button>
-
-<div id="workflowOutput" class="output">
-  No workflow loaded.
 </div>
 
-</section>
+<div class="card">
+<h3>🚀 Active Operation</h3>
+<label for="workflowGoal">Business Goal</label>
+<textarea id="workflowGoal">
+Research realistic zero-cost business opportunities for Money HQ.
+</textarea>
 
-<section class="card">
-
-<h2>⏰ Scheduling Controls</h2>
-
-<p class="warning">
-  Scheduling requires a Cloudflare Cron Trigger.
-  Saving a preference alone does not activate it.
-</p>
-
-<label for="scheduleGoal">
-Recurring Business Goal
-</label>
-
-<textarea id="scheduleGoal">Research legitimate zero-cost business opportunities and prepare internal findings for owner review.</textarea>
-
-<button id="enableSchedule" class="good">
-  ✅ Save Scheduling Preference
+<button id="launch" class="wide success">
+Launch Workflow
+</button>
+<button id="checkProgress" class="wide secondary">
+Check Progress
+</button>
+<button id="stop" class="wide danger">
+Emergency Stop
+</button>
+<button id="resume" class="wide secondary">
+Reset Emergency Stop
 </button>
 
-<button id="disableSchedule" class="secondary">
-  ⏸️ Disable Scheduling
-</button>
-
-<div id="settingsOutput" class="output">
-  Scheduling not checked.
+<pre id="workflowStatus">No status loaded.</pre>
 </div>
 
-</section>
-
-<section class="card">
-
-<h2>📋 Employee Task Board</h2>
-
-<div id="tasks">No tasks loaded.</div>
-
-</section>
-
-<section class="card">
-
-<h2>✅ Approval Center</h2>
-
-<div id="approvals">
-  No approvals loaded.
+<div class="card">
+<h3>✅ Pending Approvals</h3>
+<div id="approvals"></div>
 </div>
 
+<ms-copilot-details-accordion summaryBase64="8J+Xgu+4jyBBZHZhbmNlZDogQ29tcGFueSBIaXN0b3J5" contentBase64="CjxkaXYgaWQ9ImFjdGl2aXR5Ij48L2Rpdj4K">accordion</ms-copilot-details-accordion>
 </section>
-
-<section class="card">
-
-<h2>📁 Projects</h2>
-
-<div id="projects">
-  No projects loaded.
-</div>
-
-</section>
-
-<section class="card">
-
-<h2>📝 Company Activity</h2>
-
-<div id="activity">
-  No activity loaded.
-</div>
-
-</section>
-
-<section class="card">
-
-<h2>🛡️ Owner Controls</h2>
-
-<p>✅ No automatic purchases</p>
-<p>✅ No public publishing</p>
-<p>✅ No unauthorized customer outreach</p>
-<p>✅ One active Workflow</p>
-<p>✅ Persistent company memory</p>
-<p>✅ Emergency stop</p>
-<p>✅ Draft website generation</p>
-
-<p class="warning">
-  Generated websites require functional,
-  accessibility, and security testing
-  before customer delivery.
-</p>
-
-</section>
-
-<footer>
-  MONEY HQ V8.5
-  <br>
-  Production Studio
-  <br>
-  Built for Nate
-</footer>
 
 </main>
+
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="cash">
+<span>💵</span>Cash
+</button>
+<button data-page="ai">
+<span>🧠</span>AI
+</button>
+<button data-page="operations">
+<span>🏭</span>Ops
+</button>
+<button data-page="products">
+<span>📦</span>Products
+</button>
+<button data-page="control">
+<span>⚙️</span>Control
+</button>
+</nav>
 
 <script>
 "use strict";
@@ -513,44 +337,41 @@ const API =
 
 const $ = id => document.getElementById(id);
 
-let busy = false;
-let selectedWebsite = null;
-
-let company = {
-  projects: [],
-  tasks: [],
-  approvals: [],
-  activity: [],
-  deliverables: []
+const departments = {
+  Research: "Investigate opportunities and requirements.",
+  Analysis: "Evaluate feasibility and risks.",
+  Development: "Build websites and digital products.",
+  Design: "Prepare visual designs and specifications.",
+  Quality: "Review and validate deliverables.",
+  Marketing: "Prepare promotional materials.",
+  Sales: "Manage sales opportunities and storefronts.",
+  Operations: "Coordinate company workflows."
 };
 
-function say(text) {
-  $("status").textContent = text;
-}
+let company = {
+  tasks: [], approvals: [], activity: [],
+  projects: [], deliverables: []
+};
 
-function setBusy(value) {
-  busy = value;
+let selectedProduct = null;
+let currentDepartment = null;
+let busy = false;
 
-  document.querySelectorAll("button")
-    .forEach(button => {
-      if (button.id !== "checkBackend") {
-        button.disabled = value;
-      }
-    });
+const money = cents =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format((Number(cents) || 0) / 100);
 
-  if (!value) {
-    $("downloadWebsite").disabled =
-      !selectedWebsite;
-  }
-
-  say(value ? "● PROCESSING" : "● SYSTEM READY");
+function message(text) {
+  $("connectionStatus").textContent = text;
 }
 
 async function api(payload) {
   const password = $("password").value;
 
   if (!password) {
-    throw Error("Enter your Money HQ password.");
+    throw Error("Enter your password in Control.");
   }
 
   const response = await fetch(API, {
@@ -571,63 +392,208 @@ async function api(payload) {
   return data.result;
 }
 
-async function safely(task) {
+async function safe(task) {
   if (busy) return;
-
-  setBusy(true);
+  busy = true;
 
   try {
     await task();
   } catch (error) {
-    say("❌ " + error.message);
+    message("❌ " + error.message);
+    alert(error.message);
   } finally {
-    setBusy(false);
+    busy = false;
   }
 }
 
-function addMessage(role, text) {
-  const element = document.createElement("div");
+function item(title, detail, meta = "") {
+  const box = document.createElement("div");
+  box.className = "listitem";
 
-  element.className = "message " + role;
+  const heading = document.createElement("strong");
+  heading.textContent = title;
 
-  element.textContent =
-    (role === "ceo" ? "🧠 CEO: " : "👤 Nate: ") +
-    text;
+  const body = document.createElement("p");
+  body.className = "muted";
+  body.textContent = detail || "";
 
-  $("chat").appendChild(element);
-  $("chat").scrollTop = $("chat").scrollHeight;
+  const small = document.createElement("small");
+  small.textContent = meta;
+
+  box.append(heading, body, small);
+  return box;
 }
 
-async function sendCEO(message) {
-  if (!message.trim()) return;
-
-  await safely(async () => {
-    addMessage("user", message);
-
-    $("ceoInput").value = "";
-
-    const result = await api({
-      action: "ceo_chat",
-      message
+function showPage(page) {
+  document.querySelectorAll(".page")
+    .forEach(el => {
+      el.classList.toggle("active", el.id === page);
     });
 
-    addMessage("ceo", result.reply);
+  document.querySelectorAll(".nav button")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === page
+      );
+    });
 
-    await refreshCompany();
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll(".nav button")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.page);
+    });
   });
+
+async function refreshFinance() {
+  const result = await api({ action: "finance" });
+
+  $("profit").textContent = money(result.profitCents);
+  $("income").textContent = money(result.revenueCents);
+  $("expenses").textContent =
+    money(result.expensesCents);
+  $("today").textContent =
+    money(result.todayNetCents);
+  $("week").textContent =
+    money(result.weekNetCents);
+
+  const progress = Math.max(
+    0,
+    Math.min(100, result.weekNetCents / 100)
+  );
+
+  $("goalProgress").value = progress;
+
+  $("goalText").textContent =
+    money(result.weekNetCents) + " / $100.00";
+
+  $("ledgerNote").textContent = result.note;
+
+  const container = $("transactions");
+  container.replaceChildren();
+
+  for (const t of result.transactions) {
+    container.appendChild(item(
+      t.description,
+      (t.type === "income" ? "+" : "-") +
+      money(t.amount_cents),
+      new Date(t.occurred_at).toLocaleString()
+    ));
+  }
+
+  if (!result.transactions.length) {
+    container.textContent =
+      "No recorded transactions yet.";
+  }
+}
+
+$("addTransaction").addEventListener(
+  "click",
+  () => safe(async () => {
+    const amount = Number($("amount").value);
+    const description =
+      $("description").value.trim();
+
+    if (
+      !Number.isFinite(amount) ||
+      amount <= 0 ||
+      !description
+    ) {
+      throw Error("Enter a valid amount and description.");
+    }
+
+    await api({
+      action: "add_transaction",
+      type: $("transactionType").value,
+      amount,
+      description
+    });
+
+    $("amount").value = "";
+    $("description").value = "";
+
+    await refreshFinance();
+  })
+);
+
+async function refreshUsage() {
+  const data = await api({
+    action: "provider_usage"
+  });
+
+  $("usageDetails").textContent =
+    JSON.stringify(data, null, 2);
+
+  const container = $("providerCards");
+  container.replaceChildren();
+
+  for (const provider of [
+    "gemini", "groq", "cloudflare", "openrouter"
+  ]) {
+    const records = data.records.filter(
+      r => r.provider === provider
+    );
+
+    const used = records.reduce(
+      (sum, r) => sum + Number(r.requests || 0),
+      0
+    );
+
+    let detail =
+      used + " locally recorded attempts today.";
+
+    if (
+      provider === "openrouter" &&
+      data.openrouter?.freeModelDaily
+    ) {
+      const free = data.openrouter.freeModelDaily;
+      detail +=
+        "\nFree requests remaining: " +
+        String(free.remaining ?? "Unknown");
+    } else {
+      detail +=
+        "\nExact remaining provider allowance: Unknown.";
+    }
+
+    container.appendChild(item(
+      provider.toUpperCase(),
+      detail,
+      "Local cap: " + data.perProviderCap
+    ));
+  }
+}
+
+function addChat(role, text) {
+  const el = document.createElement("div");
+  el.className =
+    "message" + (role === "user" ? " user" : "");
+
+  el.textContent =
+    (role === "user" ? "Nate: " : "CEO: ") + text;
+
+  $("chat").appendChild(el);
+  $("chat").scrollTop = $("chat").scrollHeight;
 }
 
 $("sendCEO").addEventListener(
   "click",
-  () => sendCEO($("ceoInput").value)
-);
+  () => safe(async () => {
+    const text = $("ceoInput").value.trim();
+    if (!text) return;
 
-$("briefing").addEventListener(
-  "click",
-  () => sendCEO(
-    "CEO, give me a briefing based on actual " +
-    "company records and production activity."
-  )
+    addChat("user", text);
+    $("ceoInput").value = "";
+
+    const result = await api({
+      action: "ceo_chat",
+      message: text
+    });
+
+    addChat("ceo", result.reply);
+  })
 );
 
 async function refreshCompany() {
@@ -635,157 +601,150 @@ async function refreshCompany() {
     action: "company_snapshot"
   });
 
-  renderTasks();
+  renderDepartments();
+  renderProducts();
   renderApprovals();
-  renderProjects();
   renderActivity();
-  renderDeliverables();
-
-  $("completedCount").textContent =
-    company.tasks.filter(
-      task => task.status === "completed"
-    ).length;
-
-  $("websiteCount").textContent =
-    company.deliverables.filter(
-      item => item.type === "website"
-    ).length;
 }
 
-$("refresh").addEventListener(
-  "click",
-  () => safely(refreshCompany)
-);
+function renderDepartments() {
+  const menu = $("departmentMenu");
+  menu.replaceChildren();
 
-// ----------------------------------
-// PRODUCTION STUDIO
-// ----------------------------------
+  for (const [name, description] of
+       Object.entries(departments)) {
+    const button = document.createElement("button");
+    button.className = "department";
+    button.textContent = "▸ " + name;
 
-$("generateWebsite").addEventListener(
-  "click",
-  () => safely(async () => {
-    const name =
-      $("websiteName").value.trim();
+    button.addEventListener("click", () => {
+      currentDepartment = name;
+      $("departmentTitle").textContent = name;
+      $("departmentDescription").textContent =
+        description;
 
-    const description =
-      $("websiteDescription").value.trim();
+      $("departmentMenu").classList.add("hidden");
+      $("departmentWorkspace")
+        .classList.remove("hidden");
 
-    if (!name || !description) {
-      throw Error(
-        "Enter website name and requirements."
-      );
-    }
-
-    if (!confirm(
-      "Generate one website draft using Gemini?"
-    )) return;
-
-    $("productionStatus").textContent =
-      "Generating website draft...";
-
-    const result = await api({
-      action: "generate_website",
-      name,
-      description
+      renderDepartmentTasks();
     });
 
-    $("productionStatus").textContent =
-      JSON.stringify(result, null, 2);
+    menu.appendChild(button);
+  }
+}
 
-    await refreshCompany();
+function renderDepartmentTasks() {
+  const active = $("departmentTasks");
+  const history = $("departmentHistory");
 
-    await loadWebsite(result.id);
-  })
-);
+  active.replaceChildren();
+  history.replaceChildren();
 
-$("refreshDeliverables").addEventListener(
-  "click",
-  () => safely(async () => {
-    await refreshCompany();
-  })
-);
+  const tasks = company.tasks.filter(
+    t => t.department === currentDepartment
+  );
 
-function renderDeliverables() {
-  const container = $("deliverables");
+  for (const t of tasks) {
+    const box = item(
+      t.title,
+      t.description,
+      t.status
+    );
 
-  container.replaceChildren();
+    if (t.status === "completed") {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "View Report";
 
-  if (!company.deliverables.length) {
-    container.textContent =
-      "No deliverables yet.";
-    return;
+      const pre = document.createElement("pre");
+      pre.textContent = t.result || "";
+
+      details.append(summary, pre);
+      box.appendChild(details);
+      history.appendChild(box);
+    } else {
+      active.appendChild(box);
+    }
   }
 
-  for (const item of company.deliverables) {
-    const card = document.createElement("div");
-    card.className = "item";
+  if (!active.children.length) {
+    active.textContent = "No active assignments.";
+  }
 
-    const title = document.createElement("div");
-    title.className = "item-title";
-    title.textContent = item.name;
+  if (!history.children.length) {
+    history.textContent = "No completed work.";
+  }
+}
 
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    meta.textContent =
-      item.type + " | " + item.status;
+$("backDepartments").addEventListener(
+  "click",
+  () => {
+    $("departmentWorkspace").classList.add("hidden");
+    $("departmentMenu").classList.remove("hidden");
+  }
+);
+
+function renderProducts() {
+  const container = $("productsList");
+  container.replaceChildren();
+
+  for (const product of company.deliverables) {
+    const box = item(
+      product.name,
+      product.description,
+      product.status
+    );
 
     const button = document.createElement("button");
-    button.className = "secondary";
-    button.textContent = "👀 Open Website";
+    button.textContent = "Open Product";
+    button.className = "wide secondary";
 
     button.addEventListener(
       "click",
-      () => safely(
-        () => loadWebsite(item.id)
-      )
+      () => safe(async () => {
+        selectedProduct = await api({
+          action: "get_deliverable",
+          id: product.id
+        });
+
+        $("productName").textContent =
+          selectedProduct.name;
+
+        $("productStatus").textContent =
+          selectedProduct.status;
+
+        $("preview").srcdoc =
+          selectedProduct.content;
+
+        $("productViewer").classList.remove("hidden");
+      })
     );
 
-    card.append(title, meta, button);
-    container.appendChild(card);
+    box.appendChild(button);
+    container.appendChild(box);
+  }
+
+  if (!company.deliverables.length) {
+    container.textContent = "No products yet.";
   }
 }
 
-async function loadWebsite(id) {
-  const item = await api({
-    action: "get_deliverable",
-    id
-  });
-
-  selectedWebsite = item;
-
-  // Scripts are disabled inside the preview.
-  $("websitePreview").srcdoc = item.content;
-
-  $("downloadWebsite").disabled = false;
-
-  $("productionStatus").textContent =
-    "Loaded: " + item.name +
-    "\nStatus: " + item.status +
-    "\n\nValidation:\n" +
-    JSON.stringify(item.validation, null, 2);
-}
-
-$("downloadWebsite").addEventListener(
+$("download").addEventListener(
   "click",
   () => {
-    if (!selectedWebsite) return;
+    if (!selectedProduct) return;
 
     const blob = new Blob(
-      [selectedWebsite.content],
+      [selectedProduct.content],
       { type: "text/html;charset=utf-8" }
     );
 
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
-    link.href = url;
 
-    link.download =
-      selectedWebsite.name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") +
-      ".html";
+    link.href = url;
+    link.download = "money-hq-website.html";
 
     document.body.appendChild(link);
     link.click();
@@ -798,35 +757,86 @@ $("downloadWebsite").addEventListener(
   }
 );
 
-// ----------------------------------
-// WORKFLOW OPERATIONS
-// ----------------------------------
+function renderApprovals() {
+  const container = $("approvals");
+  container.replaceChildren();
 
-async function showProgress() {
+  for (const approval of company.approvals.filter(
+    a => a.status === "pending"
+  )) {
+    const box = item(
+      approval.title,
+      approval.description,
+      approval.status
+    );
+
+    for (const decision of ["approved", "rejected"]) {
+      const button = document.createElement("button");
+      button.textContent =
+        decision === "approved" ? "Approve" : "Reject";
+
+      button.className =
+        decision === "approved"
+          ? "success"
+          : "danger";
+
+      button.addEventListener(
+        "click",
+        () => safe(async () => {
+          if (!confirm("Record " + decision + "?")) return;
+
+          await api({
+            action: "decide_approval",
+            id: approval.id,
+            decision
+          });
+
+          await refreshCompany();
+        })
+      );
+
+      box.appendChild(button);
+    }
+
+    container.appendChild(box);
+  }
+
+  if (!container.children.length) {
+    container.textContent = "Nothing awaiting approval.";
+  }
+}
+
+function renderActivity() {
+  const container = $("activity");
+  container.replaceChildren();
+
+  for (const event of company.activity) {
+    container.appendChild(item(
+      event.event_type,
+      event.message,
+      new Date(event.created_at).toLocaleString()
+    ));
+  }
+
+  if (!company.activity.length) {
+    container.textContent = "No activity recorded.";
+  }
+}
+
+async function checkProgress() {
   const result = await api({
     action: "workflow_status"
   });
 
-  $("workflowOutput").textContent =
+  $("workflowStatus").textContent =
     JSON.stringify(result, null, 2);
 }
 
-$("progress").addEventListener(
-  "click",
-  () => safely(async () => {
-    await showProgress();
-    await refreshCompany();
-  })
-);
-
 $("launch").addEventListener(
   "click",
-  () => safely(async () => {
-    const goal = $("goal").value.trim();
-
-    if (!goal) {
-      throw Error("Enter a business goal.");
-    }
+  () => safe(async () => {
+    const goal = $("workflowGoal").value.trim();
+    if (!goal) throw Error("Enter a goal.");
 
     if (!confirm(
       "Launch one internal AI workflow?"
@@ -837,279 +847,78 @@ $("launch").addEventListener(
       goal
     });
 
-    $("workflowOutput").textContent =
+    $("workflowStatus").textContent =
       JSON.stringify(result, null, 2);
   })
 );
 
+$("checkProgress").addEventListener(
+  "click",
+  () => safe(checkProgress)
+);
+
 $("stop").addEventListener(
   "click",
-  () => safely(async () => {
-    if (!confirm(
-      "Enable emergency stop?"
-    )) return;
+  () => safe(async () => {
+    if (!confirm("Stop active execution?")) return;
 
     const result = await api({
       action: "stop_workflow"
     });
 
-    $("workflowOutput").textContent =
+    $("workflowStatus").textContent =
       JSON.stringify(result, null, 2);
   })
 );
 
 $("resume").addEventListener(
   "click",
-  () => safely(async () => {
+  () => safe(async () => {
     const result = await api({
       action: "reset_stop"
     });
 
-    $("workflowOutput").textContent =
+    $("workflowStatus").textContent =
       JSON.stringify(result, null, 2);
   })
 );
 
-async function saveSchedule(enabled) {
-  const goal =
-    $("scheduleGoal").value.trim();
-
-  if (!goal) {
-    throw Error("Enter a recurring goal.");
-  }
-
-  const result = await api({
-    action: "update_schedule",
-    enabled,
-    goal
-  });
-
-  $("settingsOutput").textContent =
-    JSON.stringify(result, null, 2);
-}
-
-$("enableSchedule").addEventListener(
+$("refreshUsage").addEventListener(
   "click",
-  () => safely(
-    () => saveSchedule(true)
-  )
+  () => safe(refreshUsage)
 );
 
-$("disableSchedule").addEventListener(
+$("connect").addEventListener(
   "click",
-  () => safely(
-    () => saveSchedule(false)
-  )
+  () => safe(async () => {
+    await refreshFinance();
+    await refreshUsage();
+    await refreshCompany();
+
+    message("✅ Money HQ connected.");
+  })
 );
 
-// ----------------------------------
-// COMPANY RECORDS
-// ----------------------------------
+async function checkBackend() {
+  const response = await fetch(
+    API,
+    { cache: "no-store" }
+  );
 
-function makeItem(title, description, meta) {
-  const item = document.createElement("div");
-  item.className = "item";
+  const data = await response.json();
 
-  const heading = document.createElement("div");
-  heading.className = "item-title";
-  heading.textContent = title;
-
-  const detail = document.createElement("p");
-  detail.className = "muted";
-  detail.textContent = description || "";
-
-  const info = document.createElement("div");
-  info.className = "meta";
-  info.textContent = meta || "";
-
-  item.append(heading, detail, info);
-
-  return item;
+  message(
+    "Backend: V" + data.version
+  );
 }
 
-function renderTasks() {
-  const container = $("tasks");
-  container.replaceChildren();
+// Cash is the default screen.
+// No automatic API calls are made until
+// the owner enters the password.
 
-  for (const task of company.tasks) {
-    const item = makeItem(
-      task.title,
-      task.description,
-      task.department + " | " + task.status
-    );
-
-    if (task.result) {
-      const output = document.createElement("div");
-      output.className = "output";
-      output.textContent = task.result;
-      item.appendChild(output);
-    }
-
-    container.appendChild(item);
-  }
-
-  if (!company.tasks.length) {
-    container.textContent = "No tasks.";
-  }
-}
-
-function renderApprovals() {
-  const container = $("approvals");
-  container.replaceChildren();
-
-  for (const approval of company.approvals) {
-    const item = makeItem(
-      approval.title,
-      approval.description,
-      approval.status
-    );
-
-    if (approval.status === "pending") {
-      for (const decision of [
-        "approved",
-        "rejected"
-      ]) {
-        const button = document.createElement("button");
-
-        button.className =
-          decision === "approved"
-            ? "good"
-            : "danger";
-
-        button.textContent =
-          decision === "approved"
-            ? "✅ Approve"
-            : "❌ Reject";
-
-        button.addEventListener(
-          "click",
-          () => safely(async () => {
-            if (!confirm(
-              "Record decision: " + decision + "?"
-            )) return;
-
-            await api({
-              action: "decide_approval",
-              id: approval.id,
-              decision
-            });
-
-            await refreshCompany();
-          })
-        );
-
-        item.appendChild(button);
-      }
-
-      const revision =
-        document.createElement("textarea");
-
-      revision.placeholder =
-        "Describe what needs improvement.";
-
-      const reviseButton =
-        document.createElement("button");
-
-      reviseButton.className = "secondary";
-      reviseButton.textContent =
-        "🔄 Request Revision";
-
-      reviseButton.addEventListener(
-        "click",
-        () => safely(async () => {
-          const instructions =
-            revision.value.trim();
-
-          if (!instructions) {
-            throw Error(
-              "Enter revision instructions."
-            );
-          }
-
-          const result = await api({
-            action: "request_revision",
-            approvalId: approval.id,
-            instructions
-          });
-
-          $("workflowOutput").textContent =
-            JSON.stringify(result, null, 2);
-
-          await refreshCompany();
-        })
-      );
-
-      item.append(revision, reviseButton);
-    }
-
-    container.appendChild(item);
-  }
-
-  if (!company.approvals.length) {
-    container.textContent = "No approvals.";
-  }
-}
-
-function renderProjects() {
-  const container = $("projects");
-  container.replaceChildren();
-
-  for (const project of company.projects) {
-    container.appendChild(
-      makeItem(
-        project.name,
-        project.description,
-        project.status
-      )
-    );
-  }
-
-  if (!company.projects.length) {
-    container.textContent = "No projects.";
-  }
-}
-
-function renderActivity() {
-  const container = $("activity");
-  container.replaceChildren();
-
-  for (const event of company.activity) {
-    container.appendChild(
-      makeItem(
-        event.event_type,
-        event.message,
-        new Date(
-          event.created_at
-        ).toLocaleString()
-      )
-    );
-  }
-
-  if (!company.activity.length) {
-    container.textContent = "No activity.";
-  }
-}
-
-$("checkBackend").addEventListener(
-  "click",
-  async () => {
-    try {
-      const response = await fetch(
-        API,
-        { cache: "no-store" }
-      );
-
-      const data = await response.json();
-
-      $("connection").textContent =
-        "✅ Money HQ Brain V" + data.version;
-
-    } catch (error) {
-      $("connection").textContent =
-        "❌ " + error.message;
-    }
-  }
-);
+checkBackend().catch(() => {
+  message("Backend check unavailable.");
+});
 </script>
 
 </body>
