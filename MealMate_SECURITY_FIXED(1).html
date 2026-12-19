@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MealMate</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+        main {
+            max-width: 768px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #333;
+            margin-top: 20px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 10px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        a {
+            text-decoration: none;
+            color: #333;
+        }
+        button {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #444;
+        }
+        /* Header Styles */
+        .header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+        .header img {
+            width: 50px;
+            height: 50px;
+            margin: 10px;
+        }
+        /* Meal Planning Form Styles */
+        .meal-planning-form {
+            margin-top: 20px;
+        }
+        .meal-planning-form label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .meal-planning-form input[type="date"] {
+            width: 100%;
+            height: 40px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .meal-planning-form select {
+            width: 100%;
+            height: 40px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .meal-planning-form textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .error-message {
+            color: #d9534f;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .reset-filter-container {
+            margin-top: 10px;
+        }
+        /* Meal List Styles */
+        .meal-list {
+            margin-top: 20px;
+        }
+        .meal-list li {
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .meal-list li:hover {
+            background-color: #eee;
+        }
+        .meal-list .delete {
+            float: right;
+            background-color: #333;
+            color: #fff;
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .meal-list .delete:hover {
+            background-color: #444;
+        }
+        /* Recipe Library Styles */
+        .recipe-library {
+            margin-top: 20px;
+        }
+        .recipe-library li {
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .recipe-library li:hover {
+            background-color: #eee;
+        }
+        .recipe-library .filter {
+            float: right;
+            background-color: #333;
+            color: #fff;
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .recipe-library .filter:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="header">
+            <img src="https://via.placeholder.com/50" alt="MealMate Logo">
+            <h1>MealMate</h1>
+        </header>
+        <h2>Meal Planning</h2>
+        <form class="meal-planning-form">
+            <div id="form-error" class="error-message" style="display: none;"></div>
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date">
+            <label for="meal-type">Meal Type:</label>
+            <select id="meal-type" name="meal-type">
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+            </select>
+            <label for="ingredients">Ingredients:</label>
+            <textarea id="ingredients" name="ingredients"></textarea>
+            <button type="submit">Add Meal</button>
+        </form>
+        <h2>Meal List</h2>
+        <ul class="meal-list">
+            <li>
+                <p>Monday, March 12, 2023</p>
+                <p>Breakfast</p>
+                <p>Ingredients: eggs, toast, bacon</p>
+                <button class="delete">Delete</button>
+            </li>
+            <li>
+                <p>Tuesday, March 13, 2023</p>
+                <p>Lunch</p>
+                <p>Ingredients: chicken, rice, vegetables</p>
+                <button class="delete">Delete</button>
+            </li>
+        </ul>
+        <h2>Recipe Library</h2>
+        <div class="reset-filter-container" style="display:none;" id="reset-filter-wrap">
+            <button id="reset-filter" style="margin-bottom: 10px; font-size: 14px; padding: 6px 12px;">Show All Recipes</button>
+        </div>
+        <ul class="recipe-library">
+            <li>
+                <p>Grilled Chicken</p>
+                <p>Ingredients: chicken, olive oil, garlic, herbs</p>
+                <p>Cooking Time: 30 minutes</p>
+                <button class="filter">Filter by Ingredient</button>
+            </li>
+            <li>
+                <p>Spaghetti Bolognese</p>
+                <p>Ingredients: spaghetti, ground beef, tomato sauce, parmesan cheese</p>
+                <p>Cooking Time: 45 minutes</p>
+                <button class="filter">Filter by Ingredient</button>
+            </li>
+        </ul>
+        <footer>
+            <p>&copy; 2023 MealMate</p>
+            <p><a href="#">Documentation</a></p>
+        </footer>
+    </main>
+    <script>
+        // Form submission and validation
+        const mealForm = document.querySelector('.meal-planning-form');
+        const errorDiv = document.getElementById('form-error');
+
+        mealForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+
+            const dateVal = document.getElementById('date').value;
+            const mealTypeVal = document.getElementById('meal-type').value;
+            const ingredientsVal = document.getElementById('ingredients').value.trim();
+
+            if (!dateVal || !ingredientsVal) {
+                errorDiv.textContent = 'Please fill in all required fields (Date and Ingredients).';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Format date nicely
+            const parsedDate = new Date(dateVal + 'T00:00:00');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = isNaN(parsedDate) ? dateVal : parsedDate.toLocaleDateString('en-US', options);
+
+            const capitalizedMealType = mealTypeVal.charAt(0).toUpperCase() + mealTypeVal.slice(1);
+
+            const newLi = document.createElement('li');
+            // Treat all form values as plain text, never executable markup.
+            const addText = (value) => {
+                const p = document.createElement('p');
+                p.textContent = value;
+                newLi.appendChild(p);
+            };
+            addText(formattedDate);
+            addText(capitalizedMealType);
+            addText('Ingredients: ' + ingredientsVal);
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.className = 'delete';
+            deleteButton.textContent = 'Delete';
+            deleteButton.addEventListener('click', () => newLi.remove());
+            newLi.appendChild(deleteButton);
+
+            document.querySelector('.meal-list').appendChild(newLi);
+
+            // Reset form
+            mealForm.reset();
+        });
+
+        // Add event listener to initial delete buttons
+        document.querySelectorAll('.delete').forEach(button => {
+            button.addEventListener('click', () => {
+                const meal = button.parentNode;
+                meal.remove();
+            });
+        });
+        
+        // Add event listener to filter buttons
+        const resetFilterWrap = document.getElementById('reset-filter-wrap');
+        const resetFilterBtn = document.getElementById('reset-filter');
+
+        document.querySelectorAll('.filter').forEach(button => {
+            button.addEventListener('click', () => {
+                const recipe = button.parentNode;
+                const ingredientsText = recipe.querySelector('p:nth-child(2)').textContent;
+                const cleanIngredients = ingredientsText.replace(/^Ingredients:\s*/i, '');
+                const ingredients = cleanIngredients.split(', ').map(i => i.trim().toLowerCase());
+                
+                const filteredRecipes = document.querySelectorAll('.recipe-library li');
+                filteredRecipes.forEach(rec => {
+                    const recIngredientsText = rec.querySelector('p:nth-child(2)').textContent;
+                    const recClean = recIngredientsText.replace(/^Ingredients:\s*/i, '');
+                    const recipeIngredients = recClean.split(', ').map(i => i.trim().toLowerCase());
+                    
+                    if (ingredients.some(ingredient => recipeIngredients.includes(ingredient))) {
+                        rec.style.display = 'block';
+                    } else {
+                        rec.style.display = 'none';
+                    }
+                });
+                resetFilterWrap.style.display = 'block';
+            });
+        });
+
+        resetFilterBtn.addEventListener('click', () => {
+            document.querySelectorAll('.recipe-library li').forEach(rec => {
+                rec.style.display = 'block';
+            });
+            resetFilterWrap.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
